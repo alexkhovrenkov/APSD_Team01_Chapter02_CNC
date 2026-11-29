@@ -1,0 +1,58 @@
+{
+ "workpiece": "APSD-LATHE",
+ "case": "Mode II",
+ "simulator": {
+  "url": "https://mohammadrezaconstructor.github.io/cnc-simulator/",
+  "lab": "LatheLab",
+  "date": "2026-11-29",
+  "browser": "not recorded"
+ },
+ "settings": {
+  "stock": "bar D105 x 240, 25 mm in the jaws, Z0 = finished front face, raw face Z+1 (team setup, tooling_stock_setups.pdf)",
+  "tools_and_offsets": "team tool table T01-T10 (tooling_stock_setups.pdf)",
+  "work_offset": "G54",
+  "z_reference": "Z0 finished front face",
+  "auto_tool_comp": "as in the team setup"
+ },
+ "recorded_by": "Claude Code (claude-opus-5-5) from the team's screenshots and the team's verdicts given in the session on 2026-11-29; the results are the team's judgement",
+ "runs": [
+  {
+   "operation": "Setup 1 complete (OP10-OP80)",
+   "program": "06_AI_Mode_II_CAD/lathe/initial/20261128T151802Z_modeII_lathe/setup_01_complete.nc",
+   "program_sha256": "10d8ffa720f7ae3230eb27cebecfd3b7edd64d5e7e82a445a6d137362318c1c3",
+   "program_version": "v00_initial",
+   "result": "PASS",
+   "program_check_messages": [
+    "No problems found. (The simulation still checks for crashes while running.)",
+    "M00 at line 96: 'STOP - OP80 USES ASSUMED THREAD DEPTH A10 - CONTINUE ONLY IF G1 ACCEPTED - press CYCLE START to continue'; continued with CYCLE START"
+   ],
+   "inspection_or_check_part": "not used",
+   "remaining_material_notes": "ran to the end (DONE, cycle 32:26.0); thread, flange and bore visible",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/s1_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/s1_message.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/s1_result.jpeg"
+   ],
+   "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "date": "2026-11-29"
+  },
+  {
+   "operation": "Setup 2 complete (OP110-OP130)",
+   "program": "06_AI_Mode_II_CAD/lathe/initial/20261128T151802Z_modeII_lathe/setup_02_complete.nc",
+   "program_sha256": "ed08beaa46c2f726e20ed9de1ebebde55f00d82532cdf0cfcf3fa2a294364610",
+   "program_version": "v00_initial",
+   "result": "PARTIAL",
+   "program_check_messages": [
+    "No problems found. (The simulation still checks for crashes while running.)"
+   ],
+   "inspection_or_check_part": "not used",
+   "remaining_material_notes": "ran to the end (DONE, cycle 19:28.8); spigot end turned. D12 bore, internal thread and D13 remainder not machined: the AI left them out on purpose (stated in the program header). First facing passes cut air, as the AI planned for the real 29 mm extra length. LatheLab/MillLab start setup 2 from fresh raw stock, so only the setup 2 cuts are shown (simulator limitation).",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/s2_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/s2_result.jpeg"
+   ],
+   "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "date": "2026-11-29"
+  }
+ ]
+}

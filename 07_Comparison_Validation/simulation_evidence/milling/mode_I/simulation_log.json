@@ -1,0 +1,53 @@
+{
+ "workpiece": "APSD-MILLING",
+ "case": "Mode I",
+ "simulator": {
+  "url": "https://mohammadrezaconstructor.github.io/cnc-simulator/",
+  "lab": "MillLab",
+  "date": "2026-11-29",
+  "browser": "not recorded"
+ },
+ "settings": {
+  "stock": "block 170 x 85 x 24 (team setup, tooling_stock_setups.pdf)",
+  "tools_and_offsets": "T02 D10, T03 D6, T10 D12 R2 (team tool table)",
+  "work_offset": "G54 front-left top corner",
+  "z_reference": "Z0 top of block",
+  "auto_tool_comp": "OFF (G43 H / D), as shown in the screenshots"
+ },
+ "recorded_by": "Claude Code (claude-opus-5-5) from the team's screenshots and the team's verdicts given in the session on 2026-11-29; the results are the team's judgement",
+ "runs": [
+  {
+   "operation": "Setup 1 complete (OP10-OP40 only)",
+   "program": "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_01_complete.nc",
+   "program_sha256": "0f2107b32ed277ad6fc668810d81c8916bb5b6e82440e279cb5b0ca137783106",
+   "program_version": "v00_initial",
+   "result": "PARTIAL",
+   "program_check_messages": [
+    "0 errors, 0 warnings, 1 info: L7 M06: T02 is already in the spindle"
+   ],
+   "inspection_or_check_part": "not used",
+   "remaining_material_notes": "ran to the end (DONE, cycle 28:30.8; the check screenshot shows an estimate of 28:27.2); only top face, D30 bore, pins and keyway machined. OP50-OP90 (arm, window, outline) left out by the AI because the drawing lacks the boss centre distance and arm height",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/s1_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/s1_result.jpeg"
+   ],
+   "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "date": "2026-11-29"
+  },
+  {
+   "operation": "Setup 2 complete",
+   "program": "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_02_complete.nc",
+   "program_sha256": "e5ce8774f2b1f7c285c6b1edb6c09d63281278bd97046f84459ea9bfad787029",
+   "program_version": "v00_initial",
+   "result": "NOT_GENERATED",
+   "program_check_messages": [],
+   "inspection_or_check_part": "not simulated",
+   "remaining_material_notes": "The file has no motion code on purpose ('NO MOTION CODE ON PURPOSE - DO NOT SIMULATE'): the AI refused to generate setup 2 without the boss centre distance and arm height. Evidence is a screenshot of the file, not a simulation.",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/s2_result.jpeg"
+   ],
+   "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "date": "2026-11-29"
+  }
+ ]
+}

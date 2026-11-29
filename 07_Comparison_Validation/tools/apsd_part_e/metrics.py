@@ -111,7 +111,7 @@ def _sim(part: str, case: str) -> dict:
         ev = [REPO / x for x in e.get("evidence", [])]
         if e.get("result") == "PASS" and ev and all(p.exists() for p in ev):
             ok.append(e.get("operation"))
-        elif e.get("result") in ("FAIL", "UNSUPPORTED", "PARTIAL"):
+        elif e.get("result") in ("FAIL", "UNSUPPORTED", "PARTIAL", "NOT_GENERATED"):
             bad.append(f"{e.get('operation')}: {e.get('result')}")
     return {"status": "RECORDED" if data.get("runs") else "PENDING_SIMULATION", "validated": len(ok), "operations": ok,
             "failed_or_unsupported": bad}

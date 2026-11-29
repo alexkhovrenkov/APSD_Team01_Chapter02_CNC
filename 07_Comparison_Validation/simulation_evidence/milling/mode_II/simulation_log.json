@@ -1,0 +1,56 @@
+{
+ "workpiece": "APSD-MILLING",
+ "case": "Mode II",
+ "simulator": {
+  "url": "https://mohammadrezaconstructor.github.io/cnc-simulator/",
+  "lab": "MillLab",
+  "date": "2026-11-29",
+  "browser": "not recorded"
+ },
+ "settings": {
+  "stock": "block 170 x 85 x 24 (team setup, tooling_stock_setups.pdf)",
+  "tools_and_offsets": "T02 D10, T03 D6, T10 D12 R2 (team tool table)",
+  "work_offset": "G54 front-left top corner",
+  "z_reference": "Z0 top of block",
+  "auto_tool_comp": "OFF (G43 H / D), as shown in the screenshots"
+ },
+ "recorded_by": "Claude Code (claude-opus-5-5) from the team's screenshots and the team's verdicts given in the session on 2026-11-29; the results are the team's judgement",
+ "runs": [
+  {
+   "operation": "Setup 1 complete (OP10-OP100)",
+   "program": "06_AI_Mode_II_CAD/milling/initial/20261128T151802Z_modeII_milling/setup_01_complete.nc",
+   "program_sha256": "c86af0d50937da997beeec8ba154c863b92f06bb7df224447d0af8c345f451ef",
+   "program_version": "v00_initial",
+   "result": "PASS",
+   "program_check_messages": [
+    "No problems found. The simulation still checks for crashes while running."
+   ],
+   "inspection_or_check_part": "not used",
+   "remaining_material_notes": "ran to the end (DONE, cycle 51:36.4); whole top side machined: bosses, pins, bore, keyway, arm, window",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/mode_II/s1_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/milling/mode_II/s1_result.jpeg"
+   ],
+   "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "date": "2026-11-29"
+  },
+  {
+   "operation": "Setup 2 complete (OP110-OP180)",
+   "program": "06_AI_Mode_II_CAD/milling/initial/20261128T151802Z_modeII_milling/setup_02_complete.nc",
+   "program_sha256": "c4e888fbc05a3359ab365161cc93769cbeaa478c2e544d76dc16368a59227b5d",
+   "program_version": "v00_initial",
+   "result": "PARTIAL",
+   "program_check_messages": [
+    "No problems found. The simulation still checks for crashes while running."
+   ],
+   "inspection_or_check_part": "not used",
+   "remaining_material_notes": "ran to the end (DONE, cycle 20:37.8) without errors, but the team judged the bottom side far from complete: 'not even 1/3 done; it started doing the arms but didn't finish the whole thing' - PARTIAL, close to a fail. LatheLab/MillLab start setup 2 from fresh raw stock, so only the setup 2 cuts are shown (simulator limitation).",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/mode_II/s2_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/milling/mode_II/s2_result.jpeg"
+   ],
+   "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "date": "2026-11-29"
+  }
+ ]
+}
