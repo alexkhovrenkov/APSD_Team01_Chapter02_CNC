@@ -1,0 +1,73 @@
+{
+ "workpiece": "APSD-LATHE",
+ "case": "manual",
+ "simulator": {
+  "url": "https://mohammadrezaconstructor.github.io/cnc-simulator/",
+  "lab": "LatheLab",
+  "date": "2026-11-29",
+  "browser": "not recorded"
+ },
+ "settings": {
+  "stock": "bar D105 x 240, 25 mm in the jaws, Z0 = finished front face (team setup, tooling_stock_setups.pdf)",
+  "tools_and_offsets": "team tool table T01-T10",
+  "work_offset": "G54",
+  "z_reference": "Z0 finished front face",
+  "auto_tool_comp": "as in the team setup"
+ },
+ "baseline_files_note": "The team simulated the setup_0X_complete.nc programs (for milling: the macro programs O0004/O0005), not the op files.",
+ "recorded_by": "Claude Code (claude-opus-5-5) from Alexei Khovrenkov's screenshots and the team's verdicts given in the session on 2026-11-29; the results are the team's judgement",
+ "runs": [
+  {
+   "operation": "Setup 1 complete (O0001)",
+   "program": "03_Lathe/setup_01_complete.nc",
+   "program_sha256": "db8e5cfdfebf6f3ac4ddf71546414f06ed591295dcc5b777c10efea936dfc8e7",
+   "program_version": "final (human baseline)",
+   "result": "PASS",
+   "program_check_messages": [
+    "No problems found. (The simulation still checks for crashes while running.)"
+   ],
+   "inspection_or_check_part": "not used",
+   "remaining_material_notes": "ran to the end (DONE, cycle 31:54.5); thread, flange and D30 bore visible",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/manual/lathe_front_inspection.png"
+   ],
+   "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu; runs performed by Alexei Khovrenkov",
+   "date": "2026-11-29"
+  },
+  {
+   "operation": "Setup 2 complete (O0002)",
+   "program": "03_Lathe/setup_02_complete.nc",
+   "program_sha256": "9678b1972372de3cb33d139894b85e67f29584bc05f50f1f331844b28dca4f0a",
+   "program_version": "final (human baseline)",
+   "result": "PARTIAL",
+   "program_check_messages": [
+    "No problems found. (The simulation still checks for crashes while running.)"
+   ],
+   "inspection_or_check_part": "not used",
+   "remaining_material_notes": "ran to the end (DONE, cycle 17:29.2); spigot end turned, hole drilled through to Z-175. Internal thread M14 not machined (left out of the final program after the crash below). LatheLab starts setup 2 from fresh raw stock.",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/manual/lathe_back_inspection.png"
+   ],
+   "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu; runs performed by Alexei Khovrenkov",
+   "date": "2026-11-29"
+  },
+  {
+   "operation": "Setup 2 internal thread attempt (O0002 with internal threading M14 x 1, T09)",
+   "program": "NOT IN REPOSITORY: longer local version of 03_Lathe/setup_02_complete.nc with the internal-thread block added (lines 335-345 in the screenshot)",
+   "program_sha256": null,
+   "program_version": "local attempt, not committed",
+   "result": "FAIL",
+   "program_check_messages": [
+    "Program check: 1 info: L342 G76 generates 11 passes (thread height 0.500 mm, first cut 0.100 mm)",
+    "ALARM: CRASH: tool holder hit the workpiece. The non-cutting part of the tool touched material. Depth of cut too large for the insert, groove deeper than the blade reach, or the boring bar is too thick for the bore. Block 342: N217 G76 X14 Z-41.42 P500 Q100 F1"
+   ],
+   "inspection_or_check_part": "not used",
+   "remaining_material_notes": "stopped at 17:49.9 of 20:59.4. Recorded as the reason why the internal thread is missing from the final baseline (team decision: accepted limitation). The program file of this attempt was not committed, so no hash.",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/manual/lathe_back_error_message_internal_thread.png"
+   ],
+   "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu; runs performed by Alexei Khovrenkov",
+   "date": "2026-11-29"
+  }
+ ]
+}

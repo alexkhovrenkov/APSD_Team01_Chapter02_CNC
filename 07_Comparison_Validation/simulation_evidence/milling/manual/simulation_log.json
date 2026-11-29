@@ -1,0 +1,55 @@
+{
+ "workpiece": "APSD-MILLING",
+ "case": "manual",
+ "simulator": {
+  "url": "https://mohammadrezaconstructor.github.io/cnc-simulator/",
+  "lab": "MillLab",
+  "date": "2026-11-29",
+  "browser": "not recorded"
+ },
+ "settings": {
+  "stock": "block 170 x 85 x 24 (team setup, tooling_stock_setups.pdf)",
+  "tools_and_offsets": "team tool table (T02 D10, T10 ...)",
+  "work_offset": "G54 front-left top corner",
+  "z_reference": "Z0 finished top",
+  "auto_tool_comp": "OFF (G43 H / D), as shown in the screenshots"
+ },
+ "baseline_files_note": "The team simulated the setup_0X_complete.nc programs (for milling: the macro programs O0004/O0005), not the op files.",
+ "recorded_by": "Claude Code (claude-opus-5-5) from Alexei Khovrenkov's screenshots and the team's verdicts given in the session on 2026-11-29; the results are the team's judgement",
+ "runs": [
+  {
+   "operation": "Setup 1 complete (O0004, macro program)",
+   "program": "04_Mill/setup_01_complete.nc",
+   "program_sha256": "ade27bda1abdf184d9f77dfe3fe9a39c11f2395789442e956fa60c04f3c7ea95",
+   "program_version": "final (human baseline)",
+   "result": "PASS",
+   "program_check_messages": [
+    "No problems found. The simulation still checks for crashes while running."
+   ],
+   "inspection_or_check_part": "not used",
+   "remaining_material_notes": "ran to the end (DONE, cycle 223:05.4); whole top side machined. Thin leftover walls at the block edges beside the bosses (accepted limitation).",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/manual/milling_front_inspection.png"
+   ],
+   "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu; runs performed by Alexei Khovrenkov",
+   "date": "2026-11-29"
+  },
+  {
+   "operation": "Setup 2 complete (O0005, macro program)",
+   "program": "04_Mill/setup_02_complete.nc",
+   "program_sha256": "5f6582b10e329652c06b81130ed442c805cc68569bbc871664310b410371fad7",
+   "program_version": "final (human baseline)",
+   "result": "PASS",
+   "program_check_messages": [
+    "0 errors, 0 warnings, 1 info: L8 M06: T02 is already in the spindle"
+   ],
+   "inspection_or_check_part": "not used",
+   "remaining_material_notes": "ran to the end (DONE, cycle 137:12.1); whole bottom side machined. Leftover walls at the block edges (accepted limitation). MillLab starts setup 2 from a fresh raw block.",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/manual/milling_back_inspection.png"
+   ],
+   "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu; runs performed by Alexei Khovrenkov",
+   "date": "2026-11-29"
+  }
+ ]
+}
