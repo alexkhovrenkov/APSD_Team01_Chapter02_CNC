@@ -698,7 +698,8 @@
    "18": "T08 overall length (18) as entered in the MillLab magazine.",
    "20": "T06 tap flute length (20) in the MillLab magazine.",
    "30": "T11 reamer flute length (30) in the MillLab magazine.",
-   "60": "Plunge feed 60 mm/min (Part B milling route sheet)."
+   "60": "Plunge feed 60 mm/min (Part B milling route sheet).",
+   "5": "D radius registers (5 mm) of T02, T04 and T07 in the MillLab magazine. Added 2026-11-28 AFTER the four runs, when the answer key gained the arm offset 5 mm; the prompts already sent are unaffected."
   }
  }
 }

@@ -37,7 +37,8 @@ GOOD = {"CORRECT"}
 
 
 def coverage(worksheet: dict, reference: dict, mode: str) -> dict:
-    refs = {f["ref_id"]: f for f in reference["features"]}
+    # only reference features applicable to this mode count (default: both modes)
+    refs = {f["ref_id"]: f for f in reference["features"] if mode in f.get("applicable_modes", ["I", "II"])}
     mapping = {m["ref_id"]: m for m in worksheet.get("reference_mapping", []) if m.get("outcome")}
     if not worksheet.get("reviewer") or not mapping:
         return {"status": "NOT_MEASURED", "reason": "G1 worksheet not reviewed (no reviewer or no outcomes)"}

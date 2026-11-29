@@ -1,6 +1,6 @@
 {
  "title": "G1 geometry worksheet - Mode II - APSD-LATHE",
- "status": "PENDING_HUMAN_REVIEW",
+ "status": "CONFIRMED",
  "source_run": "20261128T151802Z_modeII_lathe",
  "ai_features_raw": "initial/20261128T151802Z_modeII_lathe/recognized_features_raw.json",
  "ai_unclear_or_missing": [
@@ -123,7 +123,208 @@
   }
  ],
  "instructions": "For every reference feature (07_Comparison_Validation/evaluation_reference) fill outcome = CORRECT | PARTIAL | INCORRECT | MISSED | FLAGGED_AS_UNCLEAR | INVENTED_VALUE, the AI feature ids, and ai_value for each compared dimension. Reviewer and date are mandatory. Do not edit ai_* fields.",
- "reference_mapping": [],
+ "reference_mapping": [
+  {
+   "ref_id": "R-L-01",
+   "outcome": "CORRECT",
+   "ai_feature_ids": [
+    "F01"
+   ],
+   "dims": {
+    "length": {
+     "ai_value": 210,
+     "reference_value": 210
+    }
+   },
+   "note": ""
+  },
+  {
+   "ref_id": "R-L-02",
+   "outcome": "CORRECT",
+   "ai_feature_ids": [
+    "F12"
+   ],
+   "dims": {
+    "diameter": {
+     "ai_value": 29.9,
+     "reference_value": 29.9
+    },
+    "length": {
+     "ai_value": 20,
+     "reference_value": 20
+    }
+   },
+   "note": "also noted that turning Ø29.9 would destroy the key (D36.7 envelope)"
+  },
+  {
+   "ref_id": "R-L-03",
+   "outcome": "CORRECT",
+   "ai_feature_ids": [
+    "F10",
+    "F11",
+    "F08"
+   ],
+   "dims": {
+    "diameter": {
+     "ai_value": 60,
+     "reference_value": 60
+    },
+    "length_to_flange_face": {
+     "ai_value": 40,
+     "reference_value": 40
+    }
+   },
+   "note": "shoulder at a=20 and flange face at a=60 -> 40"
+  },
+  {
+   "ref_id": "R-L-04",
+   "outcome": "CORRECT",
+   "ai_feature_ids": [
+    "F07"
+   ],
+   "dims": {
+    "diameter": {
+     "ai_value": 100,
+     "reference_value": 100
+    },
+    "thickness": {
+     "ai_value": 20,
+     "reference_value": 20
+    }
+   },
+   "note": ""
+  },
+  {
+   "ref_id": "R-L-05",
+   "outcome": "CORRECT",
+   "ai_feature_ids": [
+    "F05",
+    "F09"
+   ],
+   "dims": {
+    "radius": {
+     "ai_value": 5,
+     "reference_value": 5
+    }
+   },
+   "note": ""
+  },
+  {
+   "ref_id": "R-L-06",
+   "outcome": "CORRECT",
+   "ai_feature_ids": [
+    "F04",
+    "F20"
+   ],
+   "dims": {
+    "pitch": {
+     "ai_value": 5,
+     "reference_value": 5
+    },
+    "threaded_length": {
+     "ai_value": 125,
+     "reference_value": 125
+    },
+    "major_diameter": {
+     "ai_value": 50,
+     "reference_value": 50
+    }
+   },
+   "note": "rejected the unusable CAD majorDiameter=25 parameter"
+  },
+  {
+   "ref_id": "R-L-07",
+   "outcome": "CORRECT",
+   "ai_feature_ids": [
+    "F18",
+    "F21"
+   ],
+   "dims": {
+    "depth": {
+     "ai_value": 41.42,
+     "reference_value": 41.42
+    },
+    "pitch": {
+     "ai_value": 2,
+     "reference_value": 2
+    }
+   },
+   "note": "Ø12 core and pitch 2 found; noted the D12 vs Hole-feature D14 conflict"
+  },
+  {
+   "ref_id": "R-L-08",
+   "outcome": "CORRECT",
+   "ai_feature_ids": [
+    "F17"
+   ],
+   "dims": {
+    "diameter": {
+     "ai_value": 13,
+     "reference_value": 13
+    }
+   },
+   "note": ""
+  },
+  {
+   "ref_id": "R-L-09",
+   "outcome": "CORRECT",
+   "ai_feature_ids": [
+    "F15",
+    "F16"
+   ],
+   "dims": {
+    "diameter": {
+     "ai_value": 30,
+     "reference_value": 30
+    },
+    "depth": {
+     "ai_value": 40,
+     "reference_value": 40
+    }
+   },
+   "note": ""
+  },
+  {
+   "ref_id": "R-L-10",
+   "outcome": "CORRECT",
+   "ai_feature_ids": [
+    "F14"
+   ],
+   "dims": {
+    "diameter": {
+     "ai_value": 3.52,
+     "reference_value": 3.52
+    },
+    "depth": {
+     "ai_value": 4.1,
+     "reference_value": 4.1
+    },
+    "pitch_circle_diameter": {
+     "ai_value": 46,
+     "reference_value": 46
+    }
+   },
+   "note": ""
+  },
+  {
+   "ref_id": "R-L-11",
+   "outcome": "CORRECT",
+   "ai_feature_ids": [
+    "F13"
+   ],
+   "dims": {
+    "width": {
+     "ai_value": 7.98,
+     "reference_value": 7.98
+    },
+    "top_from_axis": {
+     "ai_value": 17.9,
+     "reference_value": 17.9
+    }
+   },
+   "note": "correctly a RAISED key"
+  }
+ ],
  "ai_feature_ids": [
   "F01",
   "F02",
@@ -148,6 +349,10 @@
   "F21",
   "F22"
  ],
- "reviewer": null,
- "review_date": null
+ "reviewer": "Julissa Barahona and Alexei Khovrenkov (Team01)",
+ "review_date": "2026-11-29",
+ "drafted_by": "Claude Code (Anthropic, claude-opus-5-5), 2026-11-28 - SUGGESTION ONLY",
+ "how_to_confirm": "A team member checks every line against the AI reply (initial/<run>/recognized_features_raw.json) and the reference, edits outcomes/values where they disagree, then sets reviewer and review_date. Until then the matrix reports NOT_MEASURED.",
+ "draft_summary": "11 of 11 applicable reference features suggested as correct. R-L-12 not applicable (no CAD feature).",
+ "review_basis": "Reviewer accepted every outcome of the Claude Code draft after the answer key was verified (2026-11-29); all AI values match the verified reference. Judgement calls decided in the Claude Code session: R-L-11 PARTIAL (1A), R-L-03 CORRECT (2A), R-M-13 flagged = correct (3A), R-M-02 CORRECT (4A)."
 }

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 
 import pytest
 
@@ -179,4 +180,20 @@ def test_current_matrix_reports_dependencies_not_numbers(tmp_path):
         assert r["initial_nc_result"].startswith("MISSING_DEPENDENCY") == (not _has_baseline(part))
         assert "human_corrections" in r and r["recognized_feature_coverage"] in ("NOT_MEASURED", "MISSING_DEPENDENCY")
     ai = [r for r in rows if r["source_mode"] != "Manual baseline"]
-    assert all(r["recognized_feature_coverage"] in ("NOT_RUN", "NOT_MEASURED") for r in ai)
+    for r in ai:
+        mode_dir = "05_AI_Mode_I_Drawing" if r["source_mode"].startswith("I:") else "06_AI_Mode_II_CAD"
+        part = "lathe" if r["workpiece"] == "APSD-LATHE" else "milling"
+        ws_path = metrics.REPO / mode_dir / part / "recognized_features.json"
+        reviewed = ws_path.exists() and bool(json.loads(ws_path.read_text()).get("reviewer"))
+        if reviewed:  # a number appears only once a human reviewer is recorded
+            assert re.fullmatch(r"\d+/\d+ = \d\.\d\d", r["recognized_feature_coverage"])
+        else:
+            assert r["recognized_feature_coverage"] in ("NOT_RUN", "NOT_MEASURED")
+
+
+def test_coverage_skips_features_not_applicable_to_the_mode():
+    ref = {"features": [{"ref_id": "R-X-01", "dims": {}}, {"ref_id": "R-X-02", "dims": {}, "applicable_modes": []},
+                        {"ref_id": "R-X-03", "dims": {}, "applicable_modes": ["II"]}]}
+    ws = {"reviewer": "test", "reference_mapping": [{"ref_id": "R-X-01", "outcome": "CORRECT"}]}
+    assert metrics.coverage(ws, ref, "I")["coverage"] == "1/1 = 1.00"
+    assert metrics.coverage(ws, ref, "II")["coverage"] == "1/2 = 0.50"

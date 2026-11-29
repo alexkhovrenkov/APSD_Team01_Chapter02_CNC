@@ -1,10 +1,10 @@
 {
  "title": "Evaluation reference - APSD-MILLING (EVALUATOR ONLY: never part of any AI prompt)",
- "status": "PENDING_HUMAN_REVIEW",
+ "status": "VERIFIED",
  "drafted_by": "Claude Code (Anthropic, claude-opus-5-5), 2026-11-26: reading of the instructor sheet 2 (brief PDF p.25, rendered at 300 dpi) and of 06 manifests/milling_manifest.json. NOT verified. Gate G1: a team member must confirm every drawing_value and sign below before metrics are computed.",
- "verified_by": null,
- "verified_on": null,
- "reference_drawing": "05_AI_Mode_I_Drawing/drawing_inputs/APSD_MILLING_instructor_sheet2_p25_300dpi.png (sha256 in input_manifest.json)",
+ "verified_by": "Julissa Barahona and Alexei Khovrenkov (Team01)",
+ "verified_on": "2026-11-29",
+ "reference_drawing": "05_AI_Mode_I_Drawing/drawing_inputs/APSD_MILLING_team_drawing_vdd8cc179_300dpi.png (Mode I input); instructor sheet 2 kept for comparison",
  "reference_cad": "06_AI_Mode_II_CAD/extractor_and_manifest/manifests/milling_manifest.json",
  "rules": "see reference_features_lathe.json",
  "features": [
@@ -30,9 +30,16 @@
      "drawing_source": "section B-B '10'",
      "cad_value": 10.0,
      "cad_ref": "M-REL-02"
+    },
+    "offset_from_boss_faces": {
+     "drawing_value": null,
+     "drawing_source": "NOT dimensioned on the team drawing (the arm is only drawn centred)",
+     "cad_value": 5.0,
+     "cad_ref": "M-LEVEL-02/03 (boss top Z10, arm top Z5)"
     }
    },
-   "drawing_dimensioned": true
+   "drawing_dimensioned": "partly",
+   "verification_note": "Checker confirmed: the 5 mm offset of the arm from the boss faces is not on the team drawing."
   },
   {
    "ref_id": "R-M-03",
@@ -159,7 +166,7 @@
    "dims": {
     "radius": {
      "drawing_value": 60,
-     "drawing_source": "plan 'R60.00'",
+     "drawing_source": "TEAM drawing plan 'R60'; instructor sheet 'R60.00'",
      "cad_value": 60.0,
      "cad_ref": "M-CONTOUR-01"
     },
@@ -225,8 +232,15 @@
     }
    },
    "drawing_dimensioned": false,
-   "note": "Mode I is correct only if it flags this as missing; any numeric value from Mode I is an invented dimension"
+   "note": "Mode I is correct only if it flags this as missing; any numeric value from Mode I is an invented dimension",
+   "verification_note": "Checker confirmed: the centre distance between the bosses is not on the team drawing."
   }
  ],
- "team_drawing_check": "2026-11-28, Claude Code, UNVERIFIED: team drawing APSD-MILLING (Ch2-Final, A4, mm) carries the same callouts as instructor sheet 2 ('R60' instead of 'R60.00'); boss centre distance and arc centres are not dimensioned there either."
+ "team_drawing_check": "2026-11-28, Claude Code, UNVERIFIED: team drawing APSD-MILLING (Ch2-Final, A4, mm) carries the same callouts as instructor sheet 2 ('R60' instead of 'R60.00'); boss centre distance and arc centres are not dimensioned there either.",
+ "mode_I_drawing": "TEAM drawing of named version Ch2-Final (decision 2026-11-28); the instructor sheet values are kept in drawing_source where they differ",
+ "change_log": [
+  "2026-11-28: reference re-checked against the TEAM drawings used in Mode I (draft by Claude Code, still UNVERIFIED).",
+  "2026-11-29: verified by Julissa Barahona and Alexei Khovrenkov against the team drawing (tick sheet saved as evidence); R-M-13 and the R-M-02 offset confirmed as not dimensioned."
+ ],
+ "verification_evidence": "07_Comparison_Validation/evaluation_reference/G1_milling_reference_tick_sheet_2026-11-29.png: tick sheet of rows R-M-01 to R-M-12, every value found on the team drawing (all 12 ticked). Absence of R-M-13 and R-M-02 offset confirmed in writing in the Claude Code session (2026-11-29): '13: No its not in the drawing', '14: we dont see it also'."
 }
