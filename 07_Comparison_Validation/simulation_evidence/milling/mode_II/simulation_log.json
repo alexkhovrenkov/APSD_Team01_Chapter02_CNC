@@ -39,18 +39,32 @@
    "program": "06_AI_Mode_II_CAD/milling/initial/20261128T151802Z_modeII_milling/setup_02_complete.nc",
    "program_sha256": "c4e888fbc05a3359ab365161cc93769cbeaa478c2e544d76dc16368a59227b5d",
    "program_version": "v00_initial",
-   "result": "PARTIAL",
+   "result": "PASS",
    "program_check_messages": [
     "No problems found. The simulation still checks for crashes while running."
    ],
    "inspection_or_check_part": "not used",
-   "remaining_material_notes": "ran to the end (DONE, cycle 20:37.8) without errors, but the team judged the bottom side far from complete: 'not even 1/3 done; it started doing the arms but didn't finish the whole thing' - PARTIAL, close to a fail. LatheLab/MillLab start setup 2 from fresh raw stock, so only the setup 2 cuts are shown (simulator limitation).",
+   "remaining_material_notes": "ran to the end (DONE, cycle 20:37.8) without errors. On the fresh MillLab block only the last 5.5 mm of the bottom side is visible (the rest is cut in setup 1). Team verdict changed from PARTIAL to PASS at the code review, see verdict_history.",
    "evidence": [
     "07_Comparison_Validation/simulation_evidence/milling/mode_II/s2_check.jpeg",
     "07_Comparison_Validation/simulation_evidence/milling/mode_II/s2_result.jpeg"
    ],
    "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
-   "date": "2026-11-29"
+   "date": "2026-11-29",
+   "verdict_history": [
+    {
+     "date": "2026-11-29",
+     "result": "PARTIAL",
+     "by": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+     "reason": "judged from the MillLab view: 'not even 1/3 done; it started doing the arms but didn't finish the whole thing'"
+    },
+    {
+     "date": "2026-11-29",
+     "result": "PASS",
+     "by": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+     "reason": "changed at the G2/G3 code review: setup 2 contains every bottom-side operation; setup 1 already cut window, bore, D20 hole, keyway and outline to 4.5 mm above the bottom, so setup 2 only removes the last 5.5 mm (1 mm overlap, mirrored X -> 170-X). MillLab starts setup 2 from a fresh 24 mm block and cannot show setup 1 + 2 together, which made it look unfinished. 'we did not notice this'"
+    }
+   ]
   }
  ]
 }

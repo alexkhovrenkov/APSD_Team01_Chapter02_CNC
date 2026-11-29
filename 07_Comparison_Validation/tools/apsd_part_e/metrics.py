@@ -223,14 +223,19 @@ def _fmt_effort(e: dict) -> str:
 def _final(recs: list[dict], sim: dict) -> str:
     if not recs:
         return "PENDING_HUMAN_REVIEW"
-    g4 = [r["gates"]["G4_simulation"]["status"] for r in recs]
-    if all(s == "APPROVED" for s in g4):
-        return "APPROVED (all programs passed G4)"
-    if any(s == "REJECTED" for s in g4):
-        return "REJECTED (at least one program)"
-    if sim["status"] != "RECORDED":
-        return "PENDING_SIMULATION"
-    return "PENDING_HUMAN_REVIEW"
+    # judged on the complete setup programs (the op files are pieces of them); all four gates count
+    progs = [r for r in recs if "complete" in r.get("program", "").lower()] or recs
+    gates = ("G1_geometry", "G2_process", "G3_code", "G4_simulation")
+    status = {r["program"]: [r["gates"][g]["status"] for g in gates] for r in progs}
+    if any(s.startswith("PENDING") for ss in status.values() for s in ss):
+        return "PENDING_SIMULATION" if sim["status"] != "RECORDED" else "PENDING_HUMAN_REVIEW"
+    if all(s == "APPROVED" for ss in status.values() for s in ss):
+        return f"APPROVED (all gates G1-G4, {len(status)} programs)"
+    rejected = sorted(p for p, ss in status.items() if "REJECTED" in ss)
+    to_fix = sorted(p for p, ss in status.items() if "REJECTED" not in ss and "REQUIRES_CORRECTION" in ss)
+    parts = ([f"REJECTED: {', '.join(rejected)}"] if rejected else []) + \
+            ([f"REQUIRES_CORRECTION: {', '.join(to_fix)}"] if to_fix else [])
+    return "; ".join(parts)
 
 
 def build_matrix(path: Path = MATRIX_CSV) -> list[dict]:

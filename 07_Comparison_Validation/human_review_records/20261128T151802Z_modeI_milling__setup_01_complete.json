@@ -21,44 +21,100 @@
  },
  "gates": {
   "G1_geometry": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
-   "evidence": [],
+   "evidence": [
+    "05_AI_Mode_I_Drawing/milling/recognized_features.json"
+   ],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "Derived from the confirmed G1 worksheet.",
+   "decision": "APPROVED: Confirmed G1 worksheet 13/13 (centre distance correctly flagged as not dimensioned). Team agreed with the Claude Code review draft in the session of 2026-11-29.",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   },
   "G2_process": {
-   "status": "PENDING_HUMAN_REVIEW",
-   "issues": [],
-   "evidence": [],
-   "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "status": "REQUIRES_CORRECTION",
+   "issues": [
+    {
+     "id": "I01",
+     "gate": "G2_process",
+     "severity": "major",
+     "description": "Only OP10-OP40 (top face, D30 bore, pins, keyway). Arm, window, outline, small boss, D20 hole and R2 fillets not programmed: blocked by the undimensioned boss centre distance and arm height. Flagged by the AI.",
+     "evidence": "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_01_complete.nc:1-4",
+     "recommended_correction": "dimension the centre distance and arm position on the drawing",
+     "found_by": "ai_review"
+    },
+    {
+     "id": "I02",
+     "gate": "G2_process",
+     "severity": "minor",
+     "description": "D30 bore and keyway cut to Z-24.5, 0.5 mm below the block bottom (static check: below_stock_bottom)",
+     "evidence": "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_01_complete.nc:97, 243",
+     "recommended_correction": "check parallels/fixture clearance or stop at Z-24.2",
+     "found_by": "static_check"
+    },
+    {
+     "id": "I03",
+     "gate": "G2_process",
+     "severity": "minor",
+     "description": "Straight plunges of a flat end mill into solid material",
+     "evidence": "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_01_complete.nc:57",
+     "recommended_correction": "ramp or helical entry",
+     "found_by": "ai_review"
+    },
+    {
+     "id": "I04",
+     "gate": "G2_process",
+     "severity": "minor",
+     "description": "Keyway end has R3 corners from the D6 cutter (unavoidable with milling)",
+     "evidence": "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_01_complete.nc:194",
+     "recommended_correction": "accept or note on the drawing",
+     "found_by": "ai_review"
+    }
+   ],
+   "evidence": [
+    "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_01_complete.nc"
+   ],
+   "recommended_correction": "dimension the centre distance and arm position on the drawing",
+   "ai_review_suggestion": "Claude Code review draft, agreed by the team",
+   "decision": "REQUIRES_CORRECTION: What is programmed is correct (tools, feeds, step-downs within Part B); most of the part is missing. Team agreed with the Claude Code review draft in the session of 2026-11-29.",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   },
   "G3_code": {
-   "status": "PENDING_HUMAN_REVIEW",
-   "issues": [],
-   "evidence": [],
+   "status": "APPROVED",
+   "issues": [
+    {
+     "id": "I90",
+     "gate": "G3_code",
+     "severity": "minor",
+     "description": "Program ends with M05/G49/M30 without a return to home/tool-change position",
+     "evidence": "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_01_complete.nc:252",
+     "recommended_correction": "add G28 (or G91 G28 Z0) before M30",
+     "found_by": "ai_review"
+    }
+   ],
+   "evidence": [
+    "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_01_complete.nc"
+   ],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "Claude Code review draft, agreed by the team",
+   "decision": "APPROVED: Code correct; simulator: 1 info only. Team agreed with the Claude Code review draft in the session of 2026-11-29.",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   },
   "G4_simulation": {
-   "status": "PENDING_SIMULATION",
+   "status": "REQUIRES_CORRECTION",
    "issues": [],
-   "evidence": [],
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/s1_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/s1_result.jpeg"
+   ],
    "recommended_correction": null,
    "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "decision": "REQUIRES_CORRECTION: team simulation verdict PARTIAL (simulation_log.json).",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   }
  },
  "allowed_status_values": [
@@ -76,5 +132,10 @@
   "evidence": "file:line or screenshot",
   "recommended_correction": "...",
   "found_by": "human|static_check|simulator|ai_review"
+ },
+ "review_completed": {
+  "by": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+  "date": "2026-11-29",
+  "recorded_by": "Claude Code (claude-opus-5-5) on the team's instruction; decisions are the team's"
  }
 }

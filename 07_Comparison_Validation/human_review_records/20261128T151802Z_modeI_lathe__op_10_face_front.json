@@ -21,44 +21,53 @@
  },
  "gates": {
   "G1_geometry": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
-   "evidence": [],
+   "evidence": [
+    "05_AI_Mode_I_Drawing/lathe/recognized_features.json"
+   ],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "Derived from the confirmed G1 worksheet.",
+   "decision": "APPROVED: confirmed G1 worksheet 10/11; the one PARTIAL (R-L-11 raised key read as a keyway) concerns the spigot, machined in setup 2, not in this program. Team decision (option A) in the session of 2026-11-29.",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   },
   "G2_process": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
-   "evidence": [],
+   "evidence": [
+    "05_AI_Mode_I_Drawing/lathe/initial/20261128T151802Z_modeI_lathe/setup_01_complete.nc"
+   ],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "Claude Code review draft, agreed by the team",
+   "decision": "APPROVED: Reviewed as part of setup_01_complete.nc (this op file contains only blocks of that program). Order face-rough-finish-spot-drill-bore-thread is correct; speeds/feeds equal the Part B values; drill depth limited to the T05 reach (70). Team agreed with the Claude Code review draft in the session of 2026-11-29.",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   },
   "G3_code": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
-   "evidence": [],
+   "evidence": [
+    "05_AI_Mode_I_Drawing/lathe/initial/20261128T151802Z_modeI_lathe/setup_01_complete.nc"
+   ],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "Claude Code review draft, agreed by the team",
+   "decision": "APPROVED: Reviewed as part of setup_01_complete.nc (this op file contains only blocks of that program). Modal states, T0101 format, G28+M05 before tool changes, G42/G41 on lead-ins, two-block G76, M30: correct. Simulator: 0 errors. Team agreed with the Claude Code review draft in the session of 2026-11-29.",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   },
   "G4_simulation": {
-   "status": "PENDING_SIMULATION",
+   "status": "APPROVED",
    "issues": [],
-   "evidence": [],
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_I/s1_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_I/s1_result.jpeg"
+   ],
    "recommended_correction": null,
    "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "decision": "APPROVED: Reviewed as part of setup_01_complete.nc (this op file contains only blocks of that program). team simulation verdict PASS (simulation_log.json).",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   }
  },
  "allowed_status_values": [
@@ -76,5 +85,10 @@
   "evidence": "file:line or screenshot",
   "recommended_correction": "...",
   "found_by": "human|static_check|simulator|ai_review"
+ },
+ "review_completed": {
+  "by": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+  "date": "2026-11-29",
+  "recorded_by": "Claude Code (claude-opus-5-5) on the team's instruction; decisions are the team's"
  }
 }

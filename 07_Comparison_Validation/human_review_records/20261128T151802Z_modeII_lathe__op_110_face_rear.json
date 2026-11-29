@@ -21,44 +21,53 @@
  },
  "gates": {
   "G1_geometry": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
-   "evidence": [],
+   "evidence": [
+    "06_AI_Mode_II_CAD/lathe/recognized_features.json"
+   ],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "Derived from the confirmed G1 worksheet.",
+   "decision": "APPROVED: Confirmed G1 worksheet 11/11. Team agreed with the Claude Code review draft in the session of 2026-11-29.",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   },
   "G2_process": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "REQUIRES_CORRECTION",
    "issues": [],
-   "evidence": [],
+   "evidence": [
+    "06_AI_Mode_II_CAD/lathe/initial/20261128T151802Z_modeII_lathe/setup_02_complete.nc"
+   ],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "Claude Code review draft, agreed by the team",
+   "decision": "REQUIRES_CORRECTION: Reviewed as part of setup_02_complete.nc (this op file contains only blocks of that program). Good: spigot kept at the D36.7 envelope so the raised key survives for milling; the 29 mm extra length is faced off in 12 passes. Incomplete bore/thread. Team agreed with the Claude Code review draft in the session of 2026-11-29.",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   },
   "G3_code": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
-   "evidence": [],
+   "evidence": [
+    "06_AI_Mode_II_CAD/lathe/initial/20261128T151802Z_modeII_lathe/setup_02_complete.nc"
+   ],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "Claude Code review draft, agreed by the team",
+   "decision": "APPROVED: Reviewed as part of setup_02_complete.nc (this op file contains only blocks of that program). Code correct; simulator: no problems found. Team agreed with the Claude Code review draft in the session of 2026-11-29.",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   },
   "G4_simulation": {
-   "status": "PENDING_SIMULATION",
+   "status": "REQUIRES_CORRECTION",
    "issues": [],
-   "evidence": [],
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/s2_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/s2_result.jpeg"
+   ],
    "recommended_correction": null,
    "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "decision": "REQUIRES_CORRECTION: Reviewed as part of setup_02_complete.nc (this op file contains only blocks of that program). team simulation verdict PARTIAL (simulation_log.json).",
+   "reviewer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+   "review_date": "2026-11-29"
   }
  },
  "allowed_status_values": [
@@ -76,5 +85,10 @@
   "evidence": "file:line or screenshot",
   "recommended_correction": "...",
   "found_by": "human|static_check|simulator|ai_review"
+ },
+ "review_completed": {
+  "by": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
+  "date": "2026-11-29",
+  "recorded_by": "Claude Code (claude-opus-5-5) on the team's instruction; decisions are the team's"
  }
 }
