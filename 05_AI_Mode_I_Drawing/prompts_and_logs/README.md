@@ -25,4 +25,4 @@ Each AI attempt is one folder `runs/<UTC>_mode<I|II>_<part>/`:
    output into an attempt's conversation. Corrections go in a follow-up message in the same conversation and are
    archived as a revision with `author-type AI`.
 
-Status 2026-11-26: `runs/` is empty. `build-prompt` currently stops at preflight (Part B inputs and baselines are missing).
+Status 2026-12-03: `runs/` holds the two Mode I runs of 2026-11-28. `corrections/<run>_c1/` holds correction round 1 (2026-12-03): the message pasted into a new chat (`paste_this_into_new_chat.md` = original prompt + archived reply + team corrections), `reply.txt`, the extracted NC files and `correction_meta.json`.

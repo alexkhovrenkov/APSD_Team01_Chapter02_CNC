@@ -56,7 +56,7 @@
    "program_sha256": "3ae4fe171a4a99ec4d751cd5f5ea7c7ded85e3105bef069c310768bb812e8bbd",
    "correction_id": "20261128T151802Z_modeI_milling_c1",
    "result": "FAIL",
-   "result_basis": "MillLab program check reports errors (11 on line 5, 2 on line 404); the program cannot be run (operator). G4 checklist rule: FAIL if it stops. Confirmed by the team 2026-12-03.",
+   "result_basis": "MillLab program check reports errors (11 on line 5, 2 on line 404); the program cannot be run (operator). verdict rule in evaluation_methodology.md: FAIL if it stops. Confirmed by the team 2026-12-03.",
    "program_check_messages": [
     "MillLab counter 13 errors, 1 warning, 0 info; full list in c3_s1_check_messages.txt / .jpeg (L5 11 errors + 1 warning 'No tool length compensation (G43 H01) for tool T01 - Programmed Z-24 puts the tool tip at Z-99'; L404 2 errors). Estimated cycle 121:30.1. AUTO TOOL COMP off."
    ],
@@ -100,7 +100,7 @@
    "program_sha256": "aba3c32e2fd460d501ccce61bbb7a867e789e5698e35d28055ad573ba65b1604",
    "correction_id": "20261128T151802Z_modeI_milling_c1",
    "result": "FAIL",
-   "result_basis": "MillLab program check reports 12 errors on line 15; the program cannot be run. G4 checklist rule: FAIL if it stops. Confirmed by the team 2026-12-03.",
+   "result_basis": "MillLab program check reports 12 errors on line 15; the program cannot be run. verdict rule in evaluation_methodology.md: FAIL if it stops. Confirmed by the team 2026-12-03.",
    "program_check_messages": [
     "see c3_s2_check_messages.txt: L15 12 errors (unexpected '-', '=', ')'; addresses L I N E A R M D G without value)"
    ],

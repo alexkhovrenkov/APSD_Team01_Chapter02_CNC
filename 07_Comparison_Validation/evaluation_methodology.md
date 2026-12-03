@@ -25,6 +25,20 @@ attempt, and the first imported attempt counts as the *initial* proposal. Only t
 | Development effort | minutes from `effort_log.csv`, split into `data_preparation`, `ai_generation`, `correction`, `human_review`, `simulation`. Start/end are written down **at the time** (local clock); no reconstructed times | effort log |
 | Final validation status | all G4 `APPROVED` → approved; any `REJECTED` → rejected; otherwise pending | review records |
 
+## Simulation verdicts (G4)
+Rules used for every LatheLab/MillLab run (initial runs 2026-11-29, correction round 2026-12-03):
+- The program is pasted **unchanged**. An error shown by the simulator is the result and is screenshotted; fixes are
+  made only as separate, logged revisions.
+- Stock and tools are the team's Part B values (lathe bar Ø105 × 240, 25 mm held, face allowance 1; mill block
+  170 × 85 × 24, G54 front-left top corner, Z0 = top). Each setup starts from fresh stock (simulator limitation).
+- Evidence per run: a `…_check` screenshot (program check), a `…_result` screenshot (finished part), and a `…_problem`
+  screenshot if the run crashes, stops or cuts wrongly.
+- Verdicts (decided by the team): **PASS** = ran to the end and the part looks right; **PARTIAL** = ran, but something is
+  missing or extra; **FAIL** = crashed, stopped, or could not run (program-check errors); **NOT_GENERATED** = the file
+  has no motion, nothing to simulate.
+- Mapping to gate G4: PASS → APPROVED, PARTIAL → REQUIRES_CORRECTION, FAIL / NOT_GENERATED → REJECTED.
+- Correction-round runs carry a `correction_id` and are reported separately from the initial runs.
+
 ## Severity classification
 - **critical**: the simulator would alarm or stop, or the geometry is certainly wrong (feed move without F, arc without or
   with an impossible radius, unsupported G-code, inch units, X and U in one block).

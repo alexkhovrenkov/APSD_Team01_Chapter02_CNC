@@ -81,7 +81,7 @@
    "program_sha256": "4ec1431010b46932af0e4471149fdb70d23a7d279d55d15fda7de8ae8ae5b5f9",
    "correction_id": "20261128T151802Z_modeI_lathe_c1",
    "result": "FAIL",
-   "result_basis": "crash during the run (G4 checklist rule: FAIL if it crashed); reported by the operator with the alarm screenshot Confirmed by the team 2026-12-03.",
+   "result_basis": "crash during the run (verdict rule in evaluation_methodology.md: FAIL if it crashed); reported by the operator with the alarm screenshot Confirmed by the team 2026-12-03.",
    "program_check_messages": [
     "0 errors, 0 warnings, 1 info: L140 G76 generates 12 passes (thread height 0.590 mm, first cut 0.150 mm)"
    ],

@@ -105,7 +105,7 @@
    "program_sha256": "a71927aca1cbe27ebe26fd1379d1f15a802f6c93c2bbe43c7cf5de70bb5da71b",
    "correction_id": "20261128T151802Z_modeII_lathe_c1",
    "result": "FAIL",
-   "result_basis": "crash during the run after the M00 (G4 checklist rule: FAIL if it crashed); reported by the operator with the alarm screenshot Confirmed by the team 2026-12-03.",
+   "result_basis": "crash during the run after the M00 (verdict rule in evaluation_methodology.md: FAIL if it crashed); reported by the operator with the alarm screenshot Confirmed by the team 2026-12-03.",
    "program_check_messages": [
     "No problems found. (The simulation still checks for crashes while running.)"
    ],

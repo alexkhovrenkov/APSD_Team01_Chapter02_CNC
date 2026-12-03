@@ -57,7 +57,7 @@ The AI sees its own earlier work, so this is still a correction of that attempt.
 - It archives the reply and extracts the NC files. Each corrected setup program goes to `revisions/v01_setup_0X_complete.nc`
   through `apsd_part_e revise --author-type AI`, the change is logged in `program_revision_log.csv`, and the static checks run.
 - It creates a new review record (G1–G4 PENDING) for each revision. The team reviews them, as on 29 Nov.
-- It writes a re-simulation checklist with the exact files, like `G4_SIMULATION_CHECKLIST.md`. If the AI proposed new
+- It writes a re-simulation checklist with the exact files, like the one below. If the AI proposed new
   tools, you enter them in LatheLab's tool table for the `setup_02_proposed_tools.nc` run only.
 - It logs the minutes as `correction` in `effort_log.csv`, then updates the matrix and the error analyses (steps 7–8).
 
@@ -69,7 +69,7 @@ The AI sees its own earlier work, so this is still a correction of that attempt.
 
 ## Re-simulation (G4) of the corrected programs
 
-Same rules as the [G4 checklist](simulation_evidence/G4_SIMULATION_CHECKLIST.md): paste the file **unchanged**, use the
+Same rules as for the first runs ([evaluation_methodology.md](evaluation_methodology.md#simulation-verdicts-g4)): paste the file **unchanged**, use the
 team stock and tools, and take a `…_check` and a `…_result` screenshot (plus `…_problem` if something goes wrong).
 
 | Run | File to paste | Before you start | Save screenshots to |
