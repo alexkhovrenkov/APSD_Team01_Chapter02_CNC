@@ -31,34 +31,34 @@
  },
  "gates": {
   "G1_geometry": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED. F12 is now a raised key (the 29 Nov G1 issue is fixed); key height 17.9 is a team answer (instructor sheet), recorded as such. Minor: key top shape (flat vs R17.9) still open.",
+   "decision": "APPROVED: APPROVED. F12 is now a raised key (the 29 Nov G1 issue is fixed); key height 17.9 is a team answer (instructor sheet), recorded as such. Minor: key top shape (flat vs R17.9) still open. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G2_process": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "REQUIRES_CORRECTION",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed REQUIRES_CORRECTION. Fixed: D38 envelope keeps the key material (29 Nov I01), grip on the D50 thread with a split soft sleeve stated (I04). Still missing (major): D13 not through and internal thread not in this program - not makeable with the approved tools (T05 reach 70; T09 bar D12, reach 15). Minor: T01 reach 15 vs up to 33.5 mm radial removal (AI flag; LatheLab did not object). Team question: a 3-axis mill cannot make the D29.9 around an integral key without a rotary axis (AI).",
+   "decision": "REQUIRES_CORRECTION: REQUIRES_CORRECTION. Fixed: D38 envelope keeps the key material (29 Nov I01), grip on the D50 thread with a split soft sleeve stated (I04). Still missing (major): D13 not through and internal thread not in this program - not makeable with the approved tools (T05 reach 70; T09 bar D12, reach 15). Minor: T01 reach 15 vs up to 33.5 mm radial removal (AI flag; LatheLab did not object). Team question: a 3-axis mill cannot make the D29.9 around an integral key without a rotary axis (AI). Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G3_code": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED. Program check 'No problems found'; static check 0 issues.",
+   "decision": "APPROVED: APPROVED. Program check 'No problems found'; static check 0 issues. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G4_simulation": {
    "status": "REQUIRES_CORRECTION",
@@ -73,5 +73,10 @@
    "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
    "review_date": "2026-12-03"
   }
+ },
+ "review_completed": {
+  "by": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+  "date": "2026-12-03",
+  "recorded_by": "Claude Code (claude-opus-5-5) on the team's instruction; decisions are the team's"
  }
 }

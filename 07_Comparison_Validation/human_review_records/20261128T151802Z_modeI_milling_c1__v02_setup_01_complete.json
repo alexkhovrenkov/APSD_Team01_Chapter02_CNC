@@ -36,34 +36,34 @@
  },
  "gates": {
   "G1_geometry": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED. Uses the team answers (centre distance 105, arm centred, R115/R60 tangent). The AI's remaining assumptions - window edges R107/R68 concentric with R115/R60 and the four R8 blend centres - match the team CAD exactly (checked against 07_bodydetails faces 14-19, offset +40/+40).",
+   "decision": "APPROVED: APPROVED. Uses the team answers (centre distance 105, arm centred, R115/R60 tangent). The AI's remaining assumptions - window edges R107/R68 concentric with R115/R60 and the four R8 blend centres - match the team CAD exactly (checked against 07_bodydetails faces 14-19, offset +40/+40). Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G2_process": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED with minors. All setup-1 operations now present (29 Nov I01 fixed); bore/keyway stop at Z-23, nothing below the block (I02 fixed); ramped entries instead of plunges (I03 fixed); 2 mm wall allowance protects the R2 fillets. Minors: keyway corners R3 from D6 (as 29 Nov); finishing in one 2 mm radial pass, no spring pass.",
+   "decision": "APPROVED: APPROVED with minors. All setup-1 operations now present (29 Nov I01 fixed); bore/keyway stop at Z-23, nothing below the block (I02 fixed); ramped entries instead of plunges (I03 fixed); 2 mm wall allowance protects the R2 fillets. Minors: keyway corners R3 from D6 (as 29 Nov); finishing in one 2 mm radial pass, no spring pass. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G3_code": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED. Program check 'No problems found'; static check 0 issues. Minor: ends without a home return (as on 29 Nov).",
+   "decision": "APPROVED: APPROVED. Program check 'No problems found'; static check 0 issues. Minor: ends without a home return (as on 29 Nov). Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G4_simulation": {
    "status": "APPROVED",
@@ -80,5 +80,10 @@
   }
  },
  "author_type": "human (edit of the AI v01)",
- "edit_note": "inner parentheses removed in the comments on lines 5 and 404"
+ "edit_note": "inner parentheses removed in the comments on lines 5 and 404",
+ "review_completed": {
+  "by": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+  "date": "2026-12-03",
+  "recorded_by": "Claude Code (claude-opus-5-5) on the team's instruction; decisions are the team's"
+ }
 }

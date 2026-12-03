@@ -31,16 +31,16 @@ Statuses: COMPLETE · PARTIALLY_COMPLETE · BLOCKED · PENDING_HUMAN_REVIEW · P
 | 2.7.2 bounding boxes, centres, radii, axes, surfaces, placements | `manifests/*.json` (schema-valid, 33 tests) | COMPLETE |
 | 2.7.3 attempt per mode × workpiece, even if it fails | `apsd_part_e build-prompt / import-response`; `05|06/<part>/initial/` | COMPLETE (4/4 run 2026-11-28) |
 | 2.7.3 record tools, setups, code changes, validation conditions | run folders, `program_revision_log.csv`, review records, `simulation_log` template | COMPLETE for the initial programs (no code changes yet) |
-| Table 2.4 six-case matrix, initial vs corrected separated | `six_case_matrix.csv` (generated), `evaluation_methodology.md` | PARTIALLY_COMPLETE (initial programs filled 2026-11-29; no corrected versions; baseline G1 NOT_MEASURED) |
+| Table 2.4 six-case matrix, initial vs corrected separated | `six_case_matrix.csv` (generated), `evaluation_methodology.md` | COMPLETE (initial 2026-11-29; corrected runs in a separate column, 2026-12-03; baseline G1 NOT_MEASURED) |
 | G1–G4 gates for every AI program | `human_review_checklist.md`, `human_review_records/` | COMPLETE (61 records, team review 2026-11-29) |
 | Q2.11 | `Q2_11_to_Q2_14.md` §Q2.11 | COMPLETE (10 observed instances) |
 | Q2.12 | `Q2_11_to_Q2_14.md` §Q2.12, `06/extractor_and_manifest/README.md` | COMPLETE (team review pending) |
 | Q2.13 | `Q2_11_to_Q2_14.md` §Q2.13, methodology | COMPLETE (observed values; baseline coverage NOT_MEASURED) |
-| Q2.14 | `turning_error_analysis.md`, `milling_error_analysis.md` | PARTIALLY_COMPLETE (failures documented; no corrected program or re-test) |
+| Q2.14 | `turning_error_analysis.md`, `milling_error_analysis.md` | COMPLETE (failure, correction, re-test and team review for both processes, 2026-12-03) |
 | Deliverables E: prompts + source images | `05/drawing_inputs/`, prompt template, runs/ | COMPLETE |
 | Deliverables E: extractor + exported manifest | `06/extractor_and_manifest/` | COMPLETE |
 | Deliverables E: initial AI NC files, both parts, both modes | `05|06/<part>/initial/` | COMPLETE |
-| Deliverables E: revisions + approval records | `revisions/`, `program_revision_log.csv`, `human_review_records/` | PARTIALLY_COMPLETE (approval records done; no revisions) |
+| Deliverables E: revisions + approval records | `revisions/`, `program_revision_log.csv`, `human_review_records/` | COMPLETE (AI v01 and human v02 revisions with review records, 2026-12-03) |
 | Deliverables E: completed evaluation table, two error analyses | `six_case_matrix.csv`, `*_error_analysis.md` | COMPLETE for the initial programs |
 | 2.9 simulator evidence | `simulation_evidence/<part>/<case>/` + template | COMPLETE (AI and manual runs, screenshots, 2026-11-29) |
 | 2.11 submission layout | existing 00–07; `apsd_part_e export` creates the brief's names in a copy | COMPLETE (mechanism) |

@@ -10,8 +10,9 @@ simulation.
 > in the selector as "Opus 5.5 High"). On 2026-11-29 the team verified the evaluation reference, confirmed the four G1
 > worksheets, simulated every AI program and the manual baselines in LatheLab/MillLab, and reviewed all 61 program
 > records (G1–G4). Results are in [six_case_matrix.csv](07_Comparison_Validation/six_case_matrix.csv) and
-> [Q2_11_to_Q2_14.md](07_Comparison_Validation/Q2_11_to_Q2_14.md). Only Mode II milling passed every gate. **No AI
-> program has been corrected or re-tested yet.** Values that were not recorded remain `NOT_MEASURED` or
+> [Q2_11_to_Q2_14.md](07_Comparison_Validation/Q2_11_to_Q2_14.md). Only Mode II milling passed every gate. A correction round
+> (2026-12-03) fixed Mode I milling (now APPROVED at all gates) and the Mode I lathe key error; the internal thread still
+> fails in every attempt ([CORRECTION_ROUND_1.md](07_Comparison_Validation/CORRECTION_ROUND_1.md)). Values that were not recorded remain `NOT_MEASURED` or
 > `PENDING_HUMAN_REVIEW` (e.g. G1 coverage and G2/G3 of the manual baselines).
 
 ## Where things are
@@ -146,7 +147,7 @@ Synthetic fixtures are labelled as such. They test the software, not the parts.
 | 5 | ~~Verify the evaluation reference~~ done 2026-11-29 (Julissa Barahona, Alexei Khovrenkov). The lathe "2" stays unscored; "20"/"21" not applicable | Part E | – |
 | 6 | ~~Decide whether `H-L-01` is sent in Mode II~~ default kept: **not sent** (the Mode II lathe prompt of 2026-11-28 has an empty `human_annotations` list) | Part E | – |
 | 7 | ~~Run the four attempts, G1–G4 reviews and simulations; log effort~~ done 2026-11-28/29 | Part E | – |
-| 9 | Correct and re-test the failed AI programs (lathe setup 2 in both modes, milling Mode I) with `revise`, then re-simulate. Optional: G2/G3 review of the manual baselines | Part E | "corrected" column of Table 2.4, Q2.14 steps 7–8 |
+| 9 | ~~Correct and re-test the failed AI programs~~ done 2026-12-03 (correction round 1, R1–R7, team review G1–G4). Still open: the internal thread M14×2 (no attempt succeeded); optional G2/G3 review of the manual baselines | Part E | – |
 | 10 | Add the boss centre distance and arm position to the milling drawing, and decide the lathe internal thread size (drawing gives none; CAD says M14×2 vs Ø12 core) | Parts A/B | Mode I re-run, internal thread |
 | 8 | ~~Extend the root `.gitignore`~~ done: it lists `.DS_Store`, `.env`, `.venv/`, `__pycache__/`, `.pytest_cache/`, and `.DS_Store` is no longer tracked | all | – |
 

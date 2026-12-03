@@ -37,7 +37,10 @@ Mode II text + the filtered CAD manifest. The prompt and reply SHA-256 values ar
 | `20261128T151802Z_modeII_lathe` | `06_AI_Mode_II_CAD/prompts_and_logs/runs/…` | 12 min |
 | `20261128T151802Z_modeII_milling` | `06_AI_Mode_II_CAD/prompts_and_logs/runs/…` | 29 min (reply in 2 parts) |
 
-The generated NC files are archived unchanged in `05|06/<part>/initial/<run>/`. No revision has been made.
+The generated NC files are archived unchanged in `05|06/<part>/initial/<run>/`. Correction round 1 (2026-12-03): three
+more new chats, same model name shown ("Claude Opus 5.5 High"), each receiving the original prompt, the AI's archived
+reply and the team's corrections; replies in `05|06/prompts_and_logs/corrections/`, programs as `revisions/v01_*`.
+Human edits (tool numbers, nested comments) are separate `v02_*` files.
 
 ## A2. Claude Code after the attempts (documentation, not an experiment attempt)
 

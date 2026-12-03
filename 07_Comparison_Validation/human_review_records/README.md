@@ -19,3 +19,7 @@ How to complete a gate (team member):
 baselines (optional, e.g. G4 of the manual programs) use `"input_mode": "Manual baseline"`.
 
 Status 2026-11-29: 61 records (one per AI program file of the four runs), all gates G1–G4 filled by the team (Team01 team judgement) on 2026-11-29. No revision records yet (no corrected program).
+
+Status 2026-12-03: plus 12 correction-round records (7 for the AI `v01` programs of C1–C3, 5 for the human `v02`
+edits); run ids end in `_c1`, so they stay separate from the initial results. All gates filled by the team on 2026-12-03,
+except G4 of the three `v01` proposed-tool programs, which LatheLab cannot run as written (tool stations above T12).

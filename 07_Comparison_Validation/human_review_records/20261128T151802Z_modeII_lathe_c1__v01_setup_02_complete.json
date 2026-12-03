@@ -36,34 +36,34 @@
  },
  "gates": {
   "G1_geometry": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED (unchanged from 29 Nov: D36.7 envelope keeps the key).",
+   "decision": "APPROVED: APPROVED (unchanged from 29 Nov: D36.7 envelope keeps the key). Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G2_process": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "REQUIRES_CORRECTION",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed REQUIRES_CORRECTION. Fixed: grip stated (threaded soft-aluminium sleeve on the D50 thread, seated on the flange face; 29 Nov I02). Still missing by design (major): D12 bore and internal thread (need proposed tools); D13 remainder moved to setup 1.",
+   "decision": "REQUIRES_CORRECTION: REQUIRES_CORRECTION. Fixed: grip stated (threaded soft-aluminium sleeve on the D50 thread, seated on the flange face; 29 Nov I02). Still missing by design (major): D12 bore and internal thread (need proposed tools); D13 remainder moved to setup 1. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G3_code": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED. Program check 'No problems found'; static check 0 issues.",
+   "decision": "APPROVED: APPROVED. Program check 'No problems found'; static check 0 issues. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G4_simulation": {
    "status": "REQUIRES_CORRECTION",
@@ -78,5 +78,10 @@
    "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
    "review_date": "2026-12-03"
   }
+ },
+ "review_completed": {
+  "by": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+  "date": "2026-12-03",
+  "recorded_by": "Claude Code (claude-opus-5-5) on the team's instruction; decisions are the team's"
  }
 }

@@ -25,34 +25,34 @@
  },
  "gates": {
   "G1_geometry": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED. Uses the team answers (centre distance 105, arm centred, R115/R60 tangent). The AI's remaining assumptions - window edges R107/R68 concentric with R115/R60 and the four R8 blend centres - match the team CAD exactly (checked against 07_bodydetails faces 14-19, offset +40/+40).",
+   "decision": "APPROVED: APPROVED. Uses the team answers (centre distance 105, arm centred, R115/R60 tangent). The AI's remaining assumptions - window edges R107/R68 concentric with R115/R60 and the four R8 blend centres - match the team CAD exactly (checked against 07_bodydetails faces 14-19, offset +40/+40). Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G2_process": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED with minors. Setup 2 now programmed (29 Nov: not generated): bores opened with 0.5 mm overlap, mirrored roughing, R2 fillets, keyway completion, outline/window finish last. Minors: the part separates from the frame in OP130 - holding (fixture/tabs) not defined (AI flag; same situation as Mode II milling, approved 29 Nov); setup seams depend on re-registration.",
+   "decision": "APPROVED: APPROVED with minors. Setup 2 now programmed (29 Nov: not generated): bores opened with 0.5 mm overlap, mirrored roughing, R2 fillets, keyway completion, outline/window finish last. Minors: the part separates from the frame in OP130 - holding (fixture/tabs) not defined (AI flag; same situation as Mode II milling, approved 29 Nov); setup seams depend on re-registration. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G3_code": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "REJECTED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": "Claude Code pre-review (not a decision): line 15 has a nested parenthesis inside a comment ('(=== OP100 ... (0.5 OVERLAP WITH S1 Z-23) - LINEAR RAMP 2.2 DEG ===)'). The comment closes at 'Z-23)', so ' - LINEAR RAMP 2.2 DEG ===)' may be read as code. Check the MillLab program-check message for line 15. Program left unchanged.",
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed REJECTED (major). Nested parentheses in the comment on L15: MillLab reports 12 errors; program cannot run (R4). Fixed by the team (v02 equivalent). | Earlier note: Claude Code pre-review (not a decision): line 15 has a nested parenthesis inside a comment ('(=== OP100 ... (0.5 OVERLAP WITH S1 Z-23) - LINEAR RAMP 2.2 DEG ===)'). The comment closes at 'Z-23)', so ' - LINEAR RAMP 2.2 DEG ===)' may be read as code. Check the MillLab program-check message for line 15. Program left unchanged.",
+   "decision": "REJECTED: REJECTED (major). Nested parentheses in the comment on L15: MillLab reports 12 errors; program cannot run (R4). Fixed by the team (v02 equivalent). Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G4_simulation": {
    "status": "REJECTED",
@@ -67,5 +67,10 @@
    "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
    "review_date": "2026-12-03"
   }
+ },
+ "review_completed": {
+  "by": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+  "date": "2026-12-03",
+  "recorded_by": "Claude Code (claude-opus-5-5) on the team's instruction; decisions are the team's"
  }
 }

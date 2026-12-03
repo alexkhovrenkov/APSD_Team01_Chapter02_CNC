@@ -36,34 +36,34 @@
  },
  "gates": {
   "G1_geometry": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed Thread: M14x2 (consistent with CAD pitch 2.0 and D12 core; Mode II rejected the provisional M14x1). Team decision needed: M14x1 or M14x2. If M14x2 -> APPROVED, otherwise REQUIRES_CORRECTION.",
+   "decision": "APPROVED: Team decision 2026-12-03: internal thread M14x2. This program uses M14x2 -> APPROVED.Thread: M14x2 (consistent with CAD pitch 2.0 and D12 core; Mode II rejected the provisional M14x1). Team decision needed: M14x1 or M14x2. If M14x2 -> APPROVED, otherwise REQUIRES_CORRECTION. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G2_process": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "REJECTED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed REJECTED. Proposed T13 (drill D12) ran, but proposed T14 (ID thread bar D8, reach 50) crashed at the first G92 thread pass (L107, 'tool holder hit the workpiece', R7) - the thread is not feasible as proposed.",
+   "decision": "REJECTED: REJECTED. Proposed T13 (drill D12) ran, but proposed T14 (ID thread bar D8, reach 50) crashed at the first G92 thread pass (L107, 'tool holder hit the workpiece', R7) - the thread is not feasible as proposed. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G3_code": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED. Program check 'No problems found'; M00 before the thread works as intended.",
+   "decision": "APPROVED: APPROVED. Program check 'No problems found'; M00 before the thread works as intended. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G4_simulation": {
    "status": "REJECTED",
@@ -81,5 +81,10 @@
   }
  },
  "author_type": "human (edit of the AI v01)",
- "edit_note": "tool calls T1313->T1111, T1414->T1212"
+ "edit_note": "tool calls T1313->T1111, T1414->T1212",
+ "review_completed": {
+  "by": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+  "date": "2026-12-03",
+  "recorded_by": "Claude Code (claude-opus-5-5) on the team's instruction; decisions are the team's"
+ }
 }

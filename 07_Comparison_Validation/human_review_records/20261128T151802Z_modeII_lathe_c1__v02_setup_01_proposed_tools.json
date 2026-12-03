@@ -36,34 +36,34 @@
  },
  "gates": {
   "G1_geometry": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED with minor: the long drill leaves a 0.3 mm 118-degree cone where CAD has a flat D12/D13 step (AI flag).",
+   "decision": "APPROVED: APPROVED with minor: the long drill leaves a 0.3 mm 118-degree cone where CAD has a flat D12/D13 step (AI flag). Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G2_process": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed Team decision: uses proposed T15 (drill D13, reach 180, L/D about 13), not in the approved table. R6 ran to the end (PASS). If the team accepts T15 as a tool-table change -> APPROVED; otherwise REQUIRES_CORRECTION.",
+   "decision": "APPROVED: Team decision 2026-12-03: T15 accepted because it did its job in the simulation (R6 PASS; D13 hole about 175 mm deep from the front in the section view, consistent with the planned tip Z-172.18); real catalogue tool not checked. Team decision: uses proposed T15 (drill D13, reach 180, L/D about 13), not in the approved table. R6 ran to the end (PASS). If the team accepts T15 as a tool-table change -> APPROVED; otherwise REQUIRES_CORRECTION. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G3_code": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "APPROVED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed APPROVED. Program check 'No problems found'; M00 before the external thread works as intended.",
+   "decision": "APPROVED: APPROVED. Program check 'No problems found'; M00 before the external thread works as intended. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G4_simulation": {
    "status": "APPROVED",
@@ -81,5 +81,10 @@
   }
  },
  "author_type": "human (edit of the AI v01)",
- "edit_note": "tool call T1515->T1111 (LatheLab has no station 15)"
+ "edit_note": "tool call T1515->T1111 (LatheLab has no station 15)",
+ "review_completed": {
+  "by": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+  "date": "2026-12-03",
+  "recorded_by": "Claude Code (claude-opus-5-5) on the team's instruction; decisions are the team's"
+ }
 }

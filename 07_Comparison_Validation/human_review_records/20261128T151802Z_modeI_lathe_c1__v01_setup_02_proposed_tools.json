@@ -31,34 +31,34 @@
  },
  "gates": {
   "G1_geometry": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "REQUIRES_CORRECTION",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed Thread: M14x1 (Part B route sheet, provisional) used; consistent with the D13 on the drawing. Team decision needed: M14x1 or M14x2 (CAD). If M14x1 -> APPROVED, otherwise REQUIRES_CORRECTION.",
+   "decision": "REQUIRES_CORRECTION: Team decision 2026-12-03: internal thread M14x2. This program uses M14x1 (Part B route sheet, provisional) -> REQUIRES_CORRECTION. Mode I had no CAD and followed the route sheet as told.Thread: M14x1 (Part B route sheet, provisional) used; consistent with the D13 on the drawing. Team decision needed: M14x1 or M14x2 (CAD). If M14x1 -> APPROVED, otherwise REQUIRES_CORRECTION. Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G2_process": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "REJECTED",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed REJECTED. Uses tools that are not in the approved table (T13 drill D13 reach 160, T14 ID thread bar D10 reach 50); R2: CRASH 'tool holder hit the workpiece' at the first G76 thread block (L140) with the proposed bar - the thread is not feasible as proposed. Drill T13 ran (deep hole visible).",
+   "decision": "REJECTED: REJECTED. Uses tools that are not in the approved table (T13 drill D13 reach 160, T14 ID thread bar D10 reach 50); R2: CRASH 'tool holder hit the workpiece' at the first G76 thread block (L140) with the proposed bar - the thread is not feasible as proposed. Drill T13 ran (deep hole visible). Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G3_code": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "REQUIRES_CORRECTION",
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "ai_review_suggestion": "DRAFT (Claude Code, 2026-12-03 - not a decision): proposed REQUIRES_CORRECTION. Calls tool stations above T12, which LatheLab does not have; fixed by the team in v02 (tool numbers only).",
+   "decision": "REQUIRES_CORRECTION: REQUIRES_CORRECTION. Calls tool stations above T12, which LatheLab does not have; fixed by the team in v02 (tool numbers only). Team agreed with the Claude Code review draft (session of 2026-12-03).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   },
   "G4_simulation": {
    "status": "PENDING_HUMAN_REVIEW",
@@ -70,5 +70,10 @@
    "reviewer": null,
    "review_date": null
   }
+ },
+ "review_completed": {
+  "by": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+  "date": "2026-12-03",
+  "recorded_by": "Claude Code (claude-opus-5-5) on the team's instruction; decisions are the team's"
  }
 }
