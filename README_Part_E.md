@@ -6,10 +6,13 @@ the same part revision, stock, tools, reference frames and test criteria. The hu
 baseline. Claude only *proposes and reviews*. The team owns geometry interpretation, cutting strategy, code approval and
 simulation.
 
-> **Status on 2026-11-26.** The Mode II CAD pipeline is working and the experiment tooling and documents are complete.
-> **No AI programming attempt has been run yet.** They are blocked by inputs that belong to other parts of the
-> assignment (see [Outstanding human tasks](#outstanding-human-tasks)). Everything not yet measured is marked
-> `NOT_RUN`, `NOT_MEASURED`, `PENDING_SIMULATION`, `PENDING_HUMAN_REVIEW` or `MISSING_DEPENDENCY`.
+> **Status on 2026-11-29.** All four AI programming attempts were run on 2026-11-28 (new claude.ai chats; model shown
+> in the selector as "Opus 5.5 High"). On 2026-11-29 the team verified the evaluation reference, confirmed the four G1
+> worksheets, simulated every AI program and the manual baselines in LatheLab/MillLab, and reviewed all 61 program
+> records (G1–G4). Results are in [six_case_matrix.csv](07_Comparison_Validation/six_case_matrix.csv) and
+> [Q2_11_to_Q2_14.md](07_Comparison_Validation/Q2_11_to_Q2_14.md). Only Mode II milling passed every gate. **No AI
+> program has been corrected or re-tested yet.** Values that were not recorded remain `NOT_MEASURED` or
+> `PENDING_HUMAN_REVIEW` (e.g. G1 coverage and G2/G3 of the manual baselines).
 
 ## Where things are
 
@@ -136,18 +139,22 @@ Synthetic fixtures are labelled as such. They test the software, not the parts.
 
 | # | Task | Owner (part) | Blocks |
 |---|---|---|---|
-| 1 | ~~Copy Part B values into the shared config~~ done 2026-11-28 from `02_Process_Plans/` (stock, material, work zeros, tools, speeds/feeds). Still open: **safety clearances** (both), setup 2 grip/datum/simulation stock (both), part position in the milling block, lathe T05/T09 reach, lathe internal thread (M14×1 vs CAD M14×2) | Part B | all 4 AI attempts |
-| 2 | Write and commit the human lathe and milling baselines (03_Lathe, 04_Mill) | Parts C/D | AI attempts (brief §2.5), baseline rows of the matrix |
+| 1 | ~~Copy Part B values into the shared config~~ done 2026-11-28 from `02_Process_Plans/` (stock, material, work zeros, tools, speeds/feeds). Still open: **safety clearances** (both), setup 2 grip/datum/simulation stock (both), part position in the milling block, lathe T05/T09 reach, lathe internal thread (M14×1 vs CAD M14×2). The four runs used the AI's stated assumptions for these | Part B | physical machining; re-runs |
+| 2 | ~~Write and commit the human lathe and milling baselines (03_Lathe, 04_Mill)~~ done before the AI runs; simulated 2026-11-29 (lathe internal thread still fails) | Parts C/D | – |
 | 3 | ~~Named version, `onshape_link.txt`, drawing PDFs~~ done 2026-11-28 (**Ch2-Final**). Still open: fix the lathe drawing title block (says inches, Letter size) | Part A | Mode I team drawing |
-| 4 | Choose the Mode I drawing (instructor sheet or team drawing) | Part E | Mode I attempts |
-| 5 | Verify the evaluation reference (`evaluation_reference/*.json`) against the drawing, especially the open readings (lathe "2", and "20"/"21" on the instructor sheet) | Part E | metrics |
-| 6 | Decide whether human annotation `H-L-01` may be sent in Mode II (default: not sent) | Part E | Mode II lathe |
-| 7 | Run the four attempts, G1–G4 reviews and simulations; log effort in `effort_log.csv` | Part E | Q2.11, Q2.13, Q2.14 |
-| 8 | Extend the root `.gitignore` (it only lists `.DS_Store`; `.DS_Store` is still tracked) with `.env`, `.venv/`, `__pycache__/`. No credential was found in this repository; the extractor folder has its own `.gitignore` | all | hygiene |
+| 4 | ~~Choose the Mode I drawing~~ done 2026-11-28: team drawing of Ch2-Final | Part E | – |
+| 5 | ~~Verify the evaluation reference~~ done 2026-11-29 (Julissa Barahona, Alexei Khovrenkov). The lathe "2" stays unscored; "20"/"21" not applicable | Part E | – |
+| 6 | ~~Decide whether `H-L-01` is sent in Mode II~~ default kept: **not sent** (the Mode II lathe prompt of 2026-11-28 has an empty `human_annotations` list) | Part E | – |
+| 7 | ~~Run the four attempts, G1–G4 reviews and simulations; log effort~~ done 2026-11-28/29 | Part E | – |
+| 9 | Correct and re-test the failed AI programs (lathe setup 2 in both modes, milling Mode I) with `revise`, then re-simulate. Optional: G2/G3 review of the manual baselines | Part E | "corrected" column of Table 2.4, Q2.14 steps 7–8 |
+| 10 | Add the boss centre distance and arm position to the milling drawing, and decide the lathe internal thread size (drawing gives none; CAD says M14×2 vs Ø12 core) | Parts A/B | Mode I re-run, internal thread |
+| 8 | ~~Extend the root `.gitignore`~~ done: it lists `.DS_Store`, `.env`, `.venv/`, `__pycache__/`, `.pytest_cache/`, and `.DS_Store` is no longer tracked | all | – |
 
 ## AI-use disclosure
 
 See [07_Comparison_Validation/ai_use_disclosure.md](07_Comparison_Validation/ai_use_disclosure.md). In short:
 the tooling, documents and draft reference in 05/06/07 were prepared with **Claude Code (Anthropic), model id
-`claude-opus-5-5`, VS Code extension, 2026-11-26**, under the supervision of a team member. No AI-generated NC program
-exists in the repository yet. Contextual prompting is used; no model was fine-tuned.
+`claude-opus-5-5`, VS Code extension, 2026-11-26**, under the supervision of a team member. The four experiment attempts
+(2026-11-28) used separate, isolated claude.ai chats (model shown as "Opus 5.5 High"); their NC programs are in
+`05|06/<part>/initial/` and are unchanged. On 2026-11-29 Claude Code recorded the team's verdicts and drafted review
+text that the team accepted or changed. Contextual prompting is used; no model was fine-tuned.

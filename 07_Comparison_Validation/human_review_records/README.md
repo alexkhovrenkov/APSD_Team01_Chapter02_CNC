@@ -18,4 +18,4 @@ How to complete a gate (team member):
 `ai_review_suggestion` may hold Claude's review comments. It never counts as a human decision. Records for the human
 baselines (optional, e.g. G4 of the manual programs) use `"input_mode": "Manual baseline"`.
 
-Status 2026-11-26: no records yet (no AI program exists).
+Status 2026-11-29: 61 records (one per AI program file of the four runs), all gates G1–G4 filled by the team (Team01 team judgement) on 2026-11-29. No revision records yet (no corrected program).

@@ -24,7 +24,28 @@ To be recorded automatically per run in `05|06/prompts_and_logs/runs/<run>/run_m
 as shown in the chat's model selector, interface, date, operator, input modalities (Mode I: text + image; Mode II:
 text), settings ("chat defaults"), prompt and reply SHA-256, extracted files.
 
-Status 2026-11-26: **no attempt run.**
+Status 2026-11-29: **four attempts run on 2026-11-28**, one new claude.ai chat per mode × workpiece, operated by
+Julissa Barahona with chat defaults. The model name recorded from the selector is "Opus 5.5 High". The exact model
+version behind that name is not shown in the chat and is not guessed here. Inputs: Mode I text + the team drawing PNG;
+Mode II text + the filtered CAD manifest. The prompt and reply SHA-256 values are in each `run_meta.json` /
+`input_manifest.json`.
+
+| Run | Prompt / reply folder | Generation time |
+|---|---|---|
+| `20261128T151802Z_modeI_lathe` | `05_AI_Mode_I_Drawing/prompts_and_logs/runs/…` | 9 min |
+| `20261128T151802Z_modeI_milling` | `05_AI_Mode_I_Drawing/prompts_and_logs/runs/…` | 1 min |
+| `20261128T151802Z_modeII_lathe` | `06_AI_Mode_II_CAD/prompts_and_logs/runs/…` | 12 min |
+| `20261128T151802Z_modeII_milling` | `06_AI_Mode_II_CAD/prompts_and_logs/runs/…` | 29 min (reply in 2 parts) |
+
+The generated NC files are archived unchanged in `05|06/<part>/initial/<run>/`. No revision has been made.
+
+## A2. Claude Code after the attempts (documentation, not an experiment attempt)
+
+On 2026-11-28/29 Claude Code (same tool and model id as in A) imported the four replies, ran the static checks, drafted
+the G1 worksheets and the G2/G3 review text, and wrote the simulation logs and the Part E documents from the
+screenshots and verdicts the team gave. Every gate status, simulation verdict and judgement call was decided by the
+team (Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu), and their names are recorded as reviewers. Claude
+Code did not run the simulator and did not change any AI or human NC program.
 
 ## C. Terminology
 Configuring the model through system-like instructions, rules and examples in the prompt is **contextual prompting**,

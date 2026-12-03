@@ -1,4 +1,4 @@
-# Part E – repository audit and requirements traceability (2026-11-26)
+# Part E – repository audit and requirements traceability (2026-11-26, statuses updated 2026-11-29)
 
 ## 1. Repository audit (before Part E work)
 
@@ -22,37 +22,37 @@ Statuses: COMPLETE · PARTIALLY_COMPLETE · BLOCKED · PENDING_HUMAN_REVIEW · P
 | Requirement (brief) | Where | Status |
 |---|---|---|
 | 2.7 AI system disclosure (provider, model, date, modalities, settings, scripts) | `ai_use_disclosure.md`; per-run `run_meta.json` (automatic) | PARTIALLY_COMPLETE (tool use recorded; attempt records pending) |
-| 2.7 same revision, stock, tools, frames, criteria | `experiment_config/shared_experiment_config.json`; identical-template test | BLOCKED (Part B values missing) |
-| 2.7.1 drawing(s) + justified ortho/section views, logged | `05/drawing_inputs/` (+ `input_manifest.json`, justification) | PENDING_HUMAN_REVIEW (choice of sheet) |
-| 2.7.1 machine, stock, coordinates, tools, units, datum, outputs in the prompt | `experiment_config/prompt_template.md`, `apsd_part_e build-prompt` | BLOCKED (stock/tools/datum pending) |
+| 2.7 same revision, stock, tools, frames, criteria | `experiment_config/shared_experiment_config.json`; identical-template test | COMPLETE (Part B values copied 2026-11-28; open items listed in README_Part_E) |
+| 2.7.1 drawing(s) + justified ortho/section views, logged | `05/drawing_inputs/` (+ `input_manifest.json`, justification) | COMPLETE (team drawing of Ch2-Final, decided 2026-11-28) |
+| 2.7.1 machine, stock, coordinates, tools, units, datum, outputs in the prompt | `experiment_config/prompt_template.md`, `apsd_part_e build-prompt` | COMPLETE (used in the four runs of 2026-11-28) |
 | 2.7.1 request (i)–(iv); flag unclear dimensions | prompt template "What to deliver", "Required response format" | COMPLETE |
-| 2.7.1 verify each inferred feature before code | G1 worksheet `05/<part>/recognized_features.json`, checklist G1 | PENDING_HUMAN_REVIEW (no attempt yet) |
+| 2.7.1 verify each inferred feature before code | G1 worksheet `05/<part>/recognized_features.json`, checklist G1 | COMPLETE (four worksheets confirmed 2026-11-29) |
 | 2.7.2 reproducible route, structured facts | `06/extractor_and_manifest/` (Onshape API + Python) | COMPLETE |
 | 2.7.2 bounding boxes, centres, radii, axes, surfaces, placements | `manifests/*.json` (schema-valid, 33 tests) | COMPLETE |
-| 2.7.3 attempt per mode × workpiece, even if it fails | `apsd_part_e build-prompt / import-response`; `05|06/<part>/initial/` | BLOCKED (0/4 run) |
-| 2.7.3 record tools, setups, code changes, validation conditions | run folders, `program_revision_log.csv`, review records, `simulation_log` template | PARTIALLY_COMPLETE (mechanism ready, no data) |
-| Table 2.4 six-case matrix, initial vs corrected separated | `six_case_matrix.csv` (generated), `evaluation_methodology.md` | PARTIALLY_COMPLETE (MISSING_DEPENDENCY / NOT_RUN) |
-| G1–G4 gates for every AI program | `human_review_checklist.md`, `human_review_records/` | PENDING_HUMAN_REVIEW |
-| Q2.11 | `Q2_11_to_Q2_14.md` §Q2.11 (pre-registered check points) | BLOCKED |
+| 2.7.3 attempt per mode × workpiece, even if it fails | `apsd_part_e build-prompt / import-response`; `05|06/<part>/initial/` | COMPLETE (4/4 run 2026-11-28) |
+| 2.7.3 record tools, setups, code changes, validation conditions | run folders, `program_revision_log.csv`, review records, `simulation_log` template | COMPLETE for the initial programs (no code changes yet) |
+| Table 2.4 six-case matrix, initial vs corrected separated | `six_case_matrix.csv` (generated), `evaluation_methodology.md` | PARTIALLY_COMPLETE (initial programs filled 2026-11-29; no corrected versions; baseline G1 NOT_MEASURED) |
+| G1–G4 gates for every AI program | `human_review_checklist.md`, `human_review_records/` | COMPLETE (61 records, team review 2026-11-29) |
+| Q2.11 | `Q2_11_to_Q2_14.md` §Q2.11 | COMPLETE (10 observed instances) |
 | Q2.12 | `Q2_11_to_Q2_14.md` §Q2.12, `06/extractor_and_manifest/README.md` | COMPLETE (team review pending) |
-| Q2.13 | `Q2_11_to_Q2_14.md` §Q2.13, methodology | BLOCKED |
-| Q2.14 | `turning_error_analysis.md`, `milling_error_analysis.md` | BLOCKED |
-| Deliverables E: prompts + source images | `05/drawing_inputs/`, prompt template, runs/ | PARTIALLY_COMPLETE |
+| Q2.13 | `Q2_11_to_Q2_14.md` §Q2.13, methodology | COMPLETE (observed values; baseline coverage NOT_MEASURED) |
+| Q2.14 | `turning_error_analysis.md`, `milling_error_analysis.md` | PARTIALLY_COMPLETE (failures documented; no corrected program or re-test) |
+| Deliverables E: prompts + source images | `05/drawing_inputs/`, prompt template, runs/ | COMPLETE |
 | Deliverables E: extractor + exported manifest | `06/extractor_and_manifest/` | COMPLETE |
-| Deliverables E: initial AI NC files, both parts, both modes | `05|06/<part>/initial/` | BLOCKED |
-| Deliverables E: revisions + approval records | `revisions/`, `program_revision_log.csv`, `human_review_records/` | BLOCKED |
-| Deliverables E: completed evaluation table, two error analyses | `six_case_matrix.csv`, `*_error_analysis.md` | BLOCKED |
-| 2.9 simulator evidence | `simulation_evidence/<part>/<case>/` + template | PENDING_SIMULATION |
+| Deliverables E: initial AI NC files, both parts, both modes | `05|06/<part>/initial/` | COMPLETE |
+| Deliverables E: revisions + approval records | `revisions/`, `program_revision_log.csv`, `human_review_records/` | PARTIALLY_COMPLETE (approval records done; no revisions) |
+| Deliverables E: completed evaluation table, two error analyses | `six_case_matrix.csv`, `*_error_analysis.md` | COMPLETE for the initial programs |
+| 2.9 simulator evidence | `simulation_evidence/<part>/<case>/` + template | COMPLETE (AI and manual runs, screenshots, 2026-11-29) |
 | 2.11 submission layout | existing 00–07; `apsd_part_e export` creates the brief's names in a copy | COMPLETE (mechanism) |
 
-## 3. Rubric (Part E, 20 marks) – what exists and what is still needed
+## 3. Rubric (Part E, 20 marks) – what exists and what is still needed (2026-11-29)
 
 | Criterion | Marks | State | Still needed (owner) |
 |---|---|---|---|
-| Drawing-based AI approach | 4 | inputs, template, protocol, G1 worksheet mechanism ready | Part B values; run Mode I ×2; G1 review (Part E) |
+| Drawing-based AI approach | 4 | Mode I run for both parts (2026-11-28); G1 worksheets confirmed; Q2.11 answered | Mode I re-run once the milling drawing is dimensioned (Part A) |
 | Functioning structured CAD-data workflow | 6 | working end to end on live data from named version Ch2-Final; schema, tests, docs, Q2.12 | team review |
-| Four AI attempts and transparent logs | 4 | write-once archive, hashes, revision log, metadata | baselines first (C/D), then 4 runs (E) |
-| Comparative analysis and human verification | 6 | methodology, matrix generator, checklist, records, templates | attempts, reviews, simulations, effort log (E) |
+| Four AI attempts and transparent logs | 4 | baselines committed first; 4 runs archived with prompts, replies, hashes, revision log and metadata | – |
+| Comparative analysis and human verification | 6 | matrix filled; 61 records reviewed; simulations with screenshots; effort log; Q2.13/Q2.14 and both error analyses | corrected programs + re-tests; baseline G1/G2/G3 (optional) |
 
 ## 4. Extra credit (+10 %)
 No criteria are documented. Possibly relevant work that exists (not claimed as extra credit): a second, prismatic CAD
