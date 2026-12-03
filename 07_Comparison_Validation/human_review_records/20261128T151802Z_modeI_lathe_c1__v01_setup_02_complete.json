@@ -61,14 +61,17 @@
    "review_date": null
   },
   "G4_simulation": {
-   "status": "PENDING_HUMAN_REVIEW",
+   "status": "REQUIRES_CORRECTION",
    "issues": [],
-   "evidence": [],
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_I/c1_s2_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_I/c1_s2_result.jpeg"
+   ],
    "recommended_correction": null,
    "ai_review_suggestion": null,
-   "decision": null,
-   "reviewer": null,
-   "review_date": null
+   "decision": "REQUIRES_CORRECTION: team simulation verdict PARTIAL (Setup 2 complete, correction round 1 (C1) - R1, simulation_evidence/lathe/mode_I/simulation_log.json).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
   }
  }
 }

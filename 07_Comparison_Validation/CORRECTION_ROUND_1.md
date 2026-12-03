@@ -20,9 +20,9 @@ in the results.
 
 | # | Sent | Reply saved | Imported (revisions) | Re-simulated | Team review |
 |---|---|---|---|---|---|
-| C1 | 2026-12-03 09:02–09:11, "Claude Opus 5.5 High" | yes | yes: `v01_setup_02_complete.nc`, `v01_setup_02_proposed_tools.nc` (static check: 0 issues) | **to do** (runs R1, R2 below) | to do |
-| C2 | 2026-12-03 10:06–10:13, "Claude Opus 5.5 High" | yes | yes: `v01_setup_02_complete.nc`, `v01_setup_02_proposed_tools.nc`, `v01_setup_01_proposed_tools.nc` (static check: 0 issues each) | **to do** (runs R5–R7 below) | to do |
-| C3 | 2026-12-03 09:27–09:50 (+ `continue`, ~1 min), "Claude Opus 5.5 High" | yes (2 parts) | yes: `v01_setup_01_complete.nc` (static: 2 minor, from a nested comment on line 5), `v01_setup_02_complete.nc` (0 issues) | **to do** (runs R3, R4 below) | to do |
+| C1 | 2026-12-03 09:02–09:11, "Claude Opus 5.5 High" | yes | yes: `v01_setup_02_complete.nc`, `v01_setup_02_proposed_tools.nc` (static check: 0 issues) | R1 **PARTIAL**; R2 **FAIL** (crash at the internal thread; tool numbers edited by the team) | G4 done 2026-12-03; G1–G3 to do |
+| C2 | 2026-12-03 10:06–10:13, "Claude Opus 5.5 High" | yes | yes: `v01_setup_02_complete.nc`, `v01_setup_02_proposed_tools.nc`, `v01_setup_01_proposed_tools.nc` (static check: 0 issues each) | R5 **PARTIAL**, R6 **PASS**, R7 **FAIL** (crash at the internal thread); R6/R7 tool numbers edited by the team | G4 done 2026-12-03; G1–G3 to do |
+| C3 | 2026-12-03 09:27–09:50 (+ `continue`, ~1 min), "Claude Opus 5.5 High" | yes (2 parts) | yes: `v01_setup_01_complete.nc` (static: 2 minor, from a nested comment on line 5), `v01_setup_02_complete.nc` (0 issues) | R3, R4 **FAIL** (program check, nested comments); after the team's own comment fixes R3b **PASS**, R4b **PASS** | G4 done 2026-12-03; G1–G3 to do |
 
 ## The original chats are gone, so each correction goes to a NEW chat
 

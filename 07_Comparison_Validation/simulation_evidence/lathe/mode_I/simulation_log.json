@@ -51,6 +51,54 @@
    ],
    "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
    "date": "2026-11-29"
+  },
+  {
+   "operation": "Setup 2 complete, correction round 1 (C1) - R1",
+   "program": "05_AI_Mode_I_Drawing/lathe/revisions/v01_setup_02_complete.nc",
+   "program_version": "v01",
+   "program_sha256": "b0b621e8fba4a1a6a11aacd392e3a8f7e22fb714f759960057bc15d526bab895",
+   "correction_id": "20261128T151802Z_modeI_lathe_c1",
+   "result": "PARTIAL",
+   "program_check_messages": [
+    "No problems found. (The simulation still checks for crashes while running.)"
+   ],
+   "inspection_or_check_part": "Check part pressed: PART REJECTED - tolerance +/-0.05 mm on diameter; max. material left (oversize) 23.916 mm; max. gouge (undersize) 0.000 mm; front face -0.020 mm from target; surface finish worst theoretical Ra 0.78 um. Target configuration for this setup-2-only run on fresh stock was not recorded, so the oversize value is not conclusive; the 0.000 mm gouge means nothing was cut below the target.",
+   "remaining_material_notes": "ran to the end (DONE, cycle 11:36.4 = estimate 11:36.4); program lines visible in the result screenshot include 'G01 Z-20.0 F0.1 (FINISH KEY STOCK D38.0)', i.e. the corrected v01. Spigot end turned with a step (key stock) and drilled on the axis; diameter not measured from the screenshot. As intended by the AI: internal thread and full through hole not in this program (run R2). Setup 2 starts from fresh raw stock (simulator limitation).",
+   "simulator_setup": "Stock: Steel C45, D105 x 240, bore 0, face allowance 1, grip 25. Tools: team T01-T12; T05 corrected from the simulator default D16 to D13 before the run (reach 70, point 118).",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_I/c1_s2_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_I/c1_s2_result.jpeg"
+   ],
+   "observer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "date": "2026-12-03",
+   "evidence_status": "c1_s2_check / c1_s2_result re-saved 2026-12-03 (screenshots of the same run, lower resolution than the first versions). The 'Check part' screenshot (c1_s2_problem) was lost and not re-saved: the Check part values above were read by Claude Code from the original screenshot at 10:34 and have no file evidence now.",
+   "evidence_note": "Team decision 2026-12-03: accepted that the lost Check part screenshot is not re-made; the Check part values stay as read by Claude Code from the original screenshot."
+  },
+  {
+   "operation": "Setup 2 with proposed tools T13/T14, correction round 1 (C1) - R2",
+   "program": "05_AI_Mode_I_Drawing/lathe/revisions/v02_setup_02_proposed_tools.nc",
+   "program_version": "v02 (human edit of v01)",
+   "program_sha256": "4ec1431010b46932af0e4471149fdb70d23a7d279d55d15fda7de8ae8ae5b5f9",
+   "correction_id": "20261128T151802Z_modeI_lathe_c1",
+   "result": "FAIL",
+   "result_basis": "crash during the run (G4 checklist rule: FAIL if it crashed); reported by the operator with the alarm screenshot Confirmed by the team 2026-12-03.",
+   "program_check_messages": [
+    "0 errors, 0 warnings, 1 info: L140 G76 generates 12 passes (thread height 0.590 mm, first cut 0.150 mm)"
+   ],
+   "alarm": "ALARM: CRASH: tool holder hit the workpiece. The non-cutting part of the tool touched material. Depth of cut too large for the insert, groove deeper than the blade reach, or the boring bar is too thick for the bore. Block 140: G76 X14.1 Z-41.42 P590 Q150 F1.0 (ROOT DIA, THREAD END, HEIGHT UM, FIRST CUT UM, PITCH)",
+   "remaining_material_notes": "crash at cycle 14:02.1 of estimated 17:53.0 on block 140 (G76 internal thread, tool T1212 = proposed T14 bar D10). Section view: D13 hole drilled deep from the rear (OP170P with proposed T13 in row T11) before the crash. Line 133 in the check screenshot reads 'T1212', confirming the human tool-number edit (v02).",
+   "simulator_setup": "LatheLab could not add tool stations 13/14. The team entered the proposed T13 data (drill D13, reach 160, point 118) in row T11 and the proposed T14 data (ID thread bar D10, reach 50, 60 deg, nose R0.05, tip 6) in row T12, and changed the tool calls in the program T1313->T1111 and T1414->T1212 (stored as human revision v02). Row values as instructed by Claude Code; operator to confirm.",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_I/c1_proposed_tools.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_I/c1_proposed_tools_right.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_I/c1_proposed_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_I/c1_proposed_problem.jpeg"
+   ],
+   "evidence_status": "saved 2026-12-03; the crash screenshot also serves as the result (the run did not finish)",
+   "observer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "date": "2026-12-03",
+   "tool_table_observed": "c1_proposed_tools(_right).jpeg: T11 Drill (on centre) 'Width O26 Extra Long' (label), width 13, reach 160, point 118; T12 ID threading 'ID thread 60 Small Bore', nose 0.05, tip 6, width 10, reach 50, angle 60 - match the proposed T13/T14. DIFFERENCES from the team table in the same screenshot: T05 reach 180 (team: 70) and T09 width 6, reach 60 (team: 12, 15). Neither tool is involved in the crash (T12); T05 drills only to Z-65 in this program. When the tool-table screenshot was taken relative to the run is not recorded.",
+   "tool_table_note": "Team decision 2026-12-03: the T05/T09 differences in the tool-table screenshot did not affect R2 and are left as recorded."
   }
  ]
 }

@@ -31,7 +31,8 @@ CASES = [("lathe", "manual"), ("lathe", "I"), ("lathe", "II"), ("milling", "manu
 CASE_DIR = {"manual": "manual", "I": "mode_I", "II": "mode_II"}
 COLUMNS = ["case", "workpiece", "source_mode", "input_coverage", "recognized_features", "missing_features", "incorrect_features",
            "recognized_feature_coverage", "dimensional_discrepancies_mm", "initial_nc_result", "program_issues_by_severity",
-           "human_corrections", "simulator_validated_operations", "failed_or_unsupported_operations", "human_intervention_count",
+           "human_corrections", "simulator_validated_operations", "failed_or_unsupported_operations", "corrected_programs_simulation",
+           "human_intervention_count",
            "development_effort_min", "final_validation_status", "evidence"]
 GOOD = {"CORRECT"}
 
@@ -101,18 +102,23 @@ def _revisions(workpiece: str, mode_label: str) -> list[dict]:
         return [r for r in csv.DictReader(fh) if r["workpiece"] == workpiece and r["mode"] == mode_label]
 
 
-def _sim(part: str, case: str) -> dict:
+def _sim(part: str, case: str, corrected: bool = False) -> dict:
+    """Initial programs only by default; corrected=True summarises the correction-round runs (entries with a correction_id)."""
     log = SIM_EVIDENCE_DIR / part / CASE_DIR[case] / "simulation_log.json"
     if not log.exists():
-        return {"status": "PENDING_SIMULATION", "validated": 0, "failed_or_unsupported": []}
+        return {"summary": []} if corrected else {"status": "PENDING_SIMULATION", "validated": 0, "failed_or_unsupported": []}
     data = json.loads(log.read_text(encoding="utf-8"))
     ok, bad = [], []
     for e in data.get("runs", []):
+        if bool(e.get("correction_id")) != corrected:
+            continue
         ev = [REPO / x for x in e.get("evidence", [])]
         if e.get("result") == "PASS" and ev and all(p.exists() for p in ev):
             ok.append(e.get("operation"))
         elif e.get("result") in ("FAIL", "UNSUPPORTED", "PARTIAL", "NOT_GENERATED"):
             bad.append(f"{e.get('operation')}: {e.get('result')}")
+    if corrected:
+        return {"summary": [f"{e.get('operation')} [{e.get('program_version')}]: {e.get('result')}" for e in data.get("runs", []) if e.get("correction_id")]}
     return {"status": "RECORDED" if data.get("runs") else "PENDING_SIMULATION", "validated": len(ok), "operations": ok,
             "failed_or_unsupported": bad}
 
@@ -162,6 +168,7 @@ def evaluate_case(part: str, case: str) -> dict:
                     "program_issues_by_severity": f"static: {counts}", "human_corrections": "n/a (human-authored)",
                     "simulator_validated_operations": sim["validated"] if sim["status"] == "RECORDED" else "PENDING_SIMULATION",
                     "failed_or_unsupported_operations": "; ".join(sim["failed_or_unsupported"]) or ("PENDING_SIMULATION" if sim["status"] != "RECORDED" else "none recorded"),
+                    "corrected_programs_simulation": "n/a (human-authored)",
                     "human_intervention_count": "n/a", "development_effort_min": _fmt_effort(_effort(label)),
                     "final_validation_status": _final(recs, sim), "evidence": "; ".join(rel(p) for p in files)})
         return row
@@ -208,6 +215,7 @@ def evaluate_case(part: str, case: str) -> dict:
         "human_corrections": f"{sum(1 for r in revs if r['author_type'] == 'human')} human / {sum(1 for r in revs if r['author_type'] == 'AI' and r['version'] != 'v00_initial')} AI revisions",
         "simulator_validated_operations": sim["validated"] if sim["status"] == "RECORDED" else "PENDING_SIMULATION",
         "failed_or_unsupported_operations": "; ".join(sim["failed_or_unsupported"]) or ("PENDING_SIMULATION" if sim["status"] != "RECORDED" else "none recorded"),
+        "corrected_programs_simulation": "; ".join(_sim(part, case, corrected=True)["summary"]) or "no correction run",
         "human_intervention_count": _interventions(recs, revs)["total"],
         "development_effort_min": _fmt_effort(_effort(label)),
         "final_validation_status": _final(recs, sim),

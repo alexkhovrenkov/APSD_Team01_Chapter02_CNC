@@ -1,0 +1,39 @@
+MillLab Program check, R4 (05_AI_Mode_I_Drawing/milling/revisions/v01_setup_02_complete.nc), 2026-12-03.
+Text copied from MillLab by the operator (Julissa Barahona) and pasted into the Claude Code chat; saved unchanged.
+
+⛔
+L15
+Unexpected character "-"
+⛔
+L15
+Address "L" has no numeric value
+⛔
+L15
+Address "I" has no numeric value
+⛔
+L15
+Address "N" has no numeric value
+⛔
+L15
+Address "E" has no numeric value
+⛔
+L15
+Address "A" has no numeric value
+⛔
+L15
+Address "R" has no numeric value
+⛔
+L15
+Address "M" has no numeric value
+⛔
+L15
+Address "D" has no numeric value
+⛔
+L15
+Address "G" has no numeric value
+⛔
+L15
+Unexpected character "="
+⛔
+L15
+Unexpected character ")"

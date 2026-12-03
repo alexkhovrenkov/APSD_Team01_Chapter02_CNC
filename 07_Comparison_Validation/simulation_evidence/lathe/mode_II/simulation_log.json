@@ -53,6 +53,74 @@
    ],
    "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
    "date": "2026-11-29"
+  },
+  {
+   "operation": "Setup 2 complete, correction round 1 (C2) - R5",
+   "program": "06_AI_Mode_II_CAD/lathe/revisions/v01_setup_02_complete.nc",
+   "program_version": "v01",
+   "program_sha256": "bccceef969a2217cf424cd3f951a27cb30739dab4b79c78e2d2609065ff3ba86",
+   "correction_id": "20261128T151802Z_modeII_lathe_c1",
+   "result": "PARTIAL",
+   "program_check_messages": [
+    "No problems found. (The simulation still checks for crashes while running.)"
+   ],
+   "inspection_or_check_part": "not reported",
+   "remaining_material_notes": "ran to the end (DONE, cycle 19:35.5 = estimate). Spigot kept at the D36.7 envelope (program lines 'G42 G00 X36.7 Z2.0 / G01 Z-20.0 (SPIGOT ENVELOPE)' visible), OP135 centre spot. No bore/thread (planned for R7).",
+   "simulator_setup": "Stock C45 D105 x 240, bore 0, face allowance 1, grip 25; team tools T01-T12 (T05 D13; T11/T12 restored after R2) - as instructed, operator to confirm",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/c2_s2_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/c2_s2_result.jpeg"
+   ],
+   "evidence_status": "saved 2026-12-03",
+   "observer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "date": "2026-12-03"
+  },
+  {
+   "operation": "Setup 1 with proposed long drill T15 (in row T11), correction round 1 (C2) - R6",
+   "program": "06_AI_Mode_II_CAD/lathe/revisions/v02_setup_01_proposed_tools.nc",
+   "program_version": "v02 (human edit of AI v01: tool call T1515->T1111 only)",
+   "program_sha256": "ed7ed17a5fa524e9a04b13628993f41b71bcbedf036976975d33805928403967",
+   "correction_id": "20261128T151802Z_modeII_lathe_c1",
+   "result": "PASS",
+   "program_check_messages": [
+    "No problems found. (The simulation still checks for crashes while running.)"
+   ],
+   "inspection_or_check_part": "not reported",
+   "remaining_material_notes": "stopped at the planned M00 at 32:09.9 with the message 'STOP - OP80 USES ASSUMED THREAD DEPTH A10 - CONTINUE ONLY IF G1 ACCEPTED - press CYCLE START to continue'; after continuing, ran to the end (DONE, 34:37.3 = estimate). Section view: deep D13 hole from the front (T05 then the proposed long drill in row T11), D30 bore, external thread D50 P5 visible. Hole depth not measured from the screenshot.",
+   "simulator_setup": "Stock C45 D105 x 240, bore 0, face allowance 1, grip 25; team tools T01-T12 with row T11 replaced by the proposed T15 (drill D13, reach 180, point 118) - as instructed, operator to confirm",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/c2_s1prop_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/c2_s1prop_result_m00.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/c2_s1prop_result.jpeg"
+   ],
+   "evidence_status": "saved 2026-12-03; tool-table screenshot (c2_s1prop_tools) not saved",
+   "observer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "date": "2026-12-03",
+   "program_as_run": "Team statement 2026-12-03: 'everything that needed correction we solved ourselves' - the program run was the team's own edit of the AI v01 made in the simulator, not the stored v02 file. Tool call for the proposed long drill changed to T1111 (row T11), as in the stored v02; exact text of the team's edit otherwise not recorded."
+  },
+  {
+   "operation": "Setup 2 with proposed T13 (row T11) and T14 (row T12), correction round 1 (C2) - R7",
+   "program": "06_AI_Mode_II_CAD/lathe/revisions/v02_setup_02_proposed_tools.nc",
+   "program_version": "v02 (human edit of AI v01: tool calls T1313->T1111, T1414->T1212 only)",
+   "program_sha256": "a71927aca1cbe27ebe26fd1379d1f15a802f6c93c2bbe43c7cf5de70bb5da71b",
+   "correction_id": "20261128T151802Z_modeII_lathe_c1",
+   "result": "FAIL",
+   "result_basis": "crash during the run after the M00 (G4 checklist rule: FAIL if it crashed); reported by the operator with the alarm screenshot Confirmed by the team 2026-12-03.",
+   "program_check_messages": [
+    "No problems found. (The simulation still checks for crashes while running.)"
+   ],
+   "alarm": "ALARM: CRASH: tool holder hit the workpiece. The non-cutting part of the tool touched material. Depth of cut too large for the insert, groove deeper than the blade reach, or the boring bar is too thick for the bore. Block 107: G92 X12.816 Z-42.0 F2.0 (PASS 1)",
+   "remaining_material_notes": "stopped at the planned M00 at 20:22.5 with the message 'STOP - OP150 USES CANDIDATE M14X2, NOT CONFIRMED - CONTINUE ONLY IF ACCEPTED - press CYCLE START to continue' (spigot envelope and D12 hole with tool T1111 done). After continuing: crash at 20:27.8 of estimated 21:40.5 on block 107 'G92 X12.816 Z-42.0 F2.0 (PASS 1)', tool T1212 (= proposed T14, bar D8). Line 102 reads 'T1212', confirming the human tool-number edit (v02).",
+   "simulator_setup": "Stock C45 D105 x 240, bore 0, face allowance 1, grip 25; team tools T01-T10; row T11 = proposed T13 (drill D12, reach 70, point 118), row T12 = proposed T14 (ID thread bar D8, reach 50, 60 deg, nose R0.05, tip 6) - as instructed, operator to confirm",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/c2_s2prop_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/c2_s2prop_result_m00.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/c2_s2prop_problem.jpeg"
+   ],
+   "evidence_status": "saved 2026-12-03; tool-table screenshot (c2_s2prop_tools) not saved",
+   "observer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "date": "2026-12-03",
+   "program_as_run": "Team statement 2026-12-03: 'everything that needed correction we solved ourselves' - the program run was the team's own edit of the AI v01 made in the simulator, not the stored v02 file. Tool calls changed to T1111/T1212 (rows T11/T12), as in the stored v02; line 102 'T1212' visible in the screenshots."
   }
  ]
 }

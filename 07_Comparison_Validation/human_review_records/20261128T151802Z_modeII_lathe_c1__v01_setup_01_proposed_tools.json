@@ -70,7 +70,7 @@
    "issues": [],
    "evidence": [],
    "recommended_correction": null,
-   "ai_review_suggestion": null,
+   "ai_review_suggestion": "Not simulated as is: LatheLab has no tool stations above T12. Simulated as the human v02 (tool numbers only); see the v02 record.",
    "decision": null,
    "reviewer": null,
    "review_date": null

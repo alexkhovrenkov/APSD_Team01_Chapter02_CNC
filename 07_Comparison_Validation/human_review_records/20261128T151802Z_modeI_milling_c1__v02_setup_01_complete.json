@@ -1,0 +1,84 @@
+{
+ "record_type": "human_review_record",
+ "workpiece": "APSD-MILLING",
+ "input_mode": "Mode I",
+ "program": "setup_01_complete.nc",
+ "program_version": "v02",
+ "program_path": "05_AI_Mode_I_Drawing/milling/revisions/v02_setup_01_complete.nc",
+ "program_sha256": "97a1613846cc36fdb208a993b99161c9180acddda5a2a16d682e4c2fefe15c40",
+ "run_id": "20261128T151802Z_modeI_milling_c1",
+ "parent_run": "20261128T151802Z_modeI_milling",
+ "parent_program": "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_01_complete.nc",
+ "parent_record": "07_Comparison_Validation/human_review_records/20261128T151802Z_modeI_milling__setup_01_complete.json",
+ "uses_proposed_tools": false,
+ "created_utc": "2026-12-03T15:18:21+00:00",
+ "created_by": "Claude Code on the team's instruction (no human decision recorded by the tool)",
+ "automatic_static_check": {
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 2,
+   "info": 0
+  },
+  "kind": "static check - NOT a simulation",
+  "findings": [
+   {
+    "severity": "minor",
+    "line": 5,
+    "message": "motion before G21 is programmed (relies on the simulator default)"
+   },
+   {
+    "severity": "minor",
+    "line": 5,
+    "message": "motion before G90/G91 is programmed"
+   }
+  ]
+ },
+ "gates": {
+  "G1_geometry": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G2_process": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G3_code": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G4_simulation": {
+   "status": "APPROVED",
+   "issues": [],
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/c3_s1b_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/c3_s1b_result.jpeg"
+   ],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": "APPROVED: team simulation verdict PASS (Setup 1 complete, correction round 1 (C3), human comment fix - R3b, simulation_evidence/milling/mode_I/simulation_log.json). The run used the team's own equivalent edit in the simulator (see program_as_run in the log).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
+  }
+ },
+ "author_type": "human (edit of the AI v01)",
+ "edit_note": "inner parentheses removed in the comments on lines 5 and 404"
+}

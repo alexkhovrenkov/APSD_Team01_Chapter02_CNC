@@ -1,0 +1,85 @@
+{
+ "record_type": "human_review_record",
+ "workpiece": "APSD-LATHE",
+ "input_mode": "Mode II",
+ "program": "setup_02_proposed_tools.nc",
+ "program_version": "v02",
+ "program_path": "06_AI_Mode_II_CAD/lathe/revisions/v02_setup_02_proposed_tools.nc",
+ "program_sha256": "a71927aca1cbe27ebe26fd1379d1f15a802f6c93c2bbe43c7cf5de70bb5da71b",
+ "run_id": "20261128T151802Z_modeII_lathe_c1",
+ "parent_run": "20261128T151802Z_modeII_lathe",
+ "parent_program": "06_AI_Mode_II_CAD/lathe/initial/20261128T151802Z_modeII_lathe/setup_02_complete.nc",
+ "parent_record": "07_Comparison_Validation/human_review_records/20261128T151802Z_modeII_lathe__setup_02_complete.json",
+ "uses_proposed_tools": true,
+ "created_utc": "2026-12-03T15:18:21+00:00",
+ "created_by": "Claude Code on the team's instruction (no human decision recorded by the tool)",
+ "automatic_static_check": {
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 0,
+   "info": 2
+  },
+  "kind": "static check - NOT a simulation",
+  "findings": [
+   {
+    "severity": "info",
+    "line": null,
+    "message": "X reaches -1.6 (facing past the centre line - fine if it equals about 2 x nose radius)"
+   },
+   {
+    "severity": "info",
+    "line": null,
+    "message": "cycles used: G71, G92, G94 (cycle internals are not checked statically)"
+   }
+  ]
+ },
+ "gates": {
+  "G1_geometry": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G2_process": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G3_code": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G4_simulation": {
+   "status": "REJECTED",
+   "issues": [],
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/c2_s2prop_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/c2_s2prop_result_m00.jpeg",
+    "07_Comparison_Validation/simulation_evidence/lathe/mode_II/c2_s2prop_problem.jpeg"
+   ],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": "REJECTED: team simulation verdict FAIL (Setup 2 with proposed T13 (row T11) and T14 (row T12), correction round 1 (C2) - R7, simulation_evidence/lathe/mode_II/simulation_log.json). The run used the team's own equivalent edit in the simulator (see program_as_run in the log).",
+   "reviewer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "review_date": "2026-12-03"
+  }
+ },
+ "author_type": "human (edit of the AI v01)",
+ "edit_note": "tool calls T1313->T1111, T1414->T1212"
+}

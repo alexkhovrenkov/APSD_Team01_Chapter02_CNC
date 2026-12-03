@@ -1,0 +1,46 @@
+MillLab Program check, R3 (05_AI_Mode_I_Drawing/milling/revisions/v01_setup_01_complete.nc), 2026-12-03.
+Text copied from MillLab by the operator (Julissa Barahona) and pasted into the Claude Code chat; saved unchanged.
+
+⛔
+L5
+Unexpected character ","
+⛔
+L5
+Address "B" has no numeric value
+⛔
+L5
+Address "O" has no numeric value
+⛔
+L5
+Address "S" has no numeric value
+⛔
+L5
+Address "T" has no numeric value
+⛔
+L5
+Address "M" has no numeric value
+⛔
+L5
+Unexpected character "="
+⛔
+L5
+Address "L" has no numeric value
+⛔
+L5
+Address "C" has no numeric value
+⛔
+L5
+Address "K" has no numeric value
+⛔
+L5
+Unexpected character ")"
+⚠
+L5
+No tool length compensation (G43 H01) for tool T01
+Programmed Z-24 puts the tool tip at Z-99 in the stock's G54 frame. Setting Z0 on the top does not compensate tool length. Program G43 H01 with the matching tool offset, or enable AUTO TOOL COMP before running. Without compensation the tip runs one tool length lower and can collide with the stock or vise.
+⛔
+L404
+Unexpected character "="
+⛔
+L404
+Unexpected character ")"

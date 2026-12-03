@@ -48,6 +48,93 @@
    ],
    "observer": "Team01 (team judgement): Julissa Barahona, Alexei Khovrenkov, Mario Iraheta, Ezgi Kutlu",
    "date": "2026-11-29"
+  },
+  {
+   "operation": "Setup 1 complete, correction round 1 (C3) - R3",
+   "program": "05_AI_Mode_I_Drawing/milling/revisions/v01_setup_01_complete.nc",
+   "program_version": "v01",
+   "program_sha256": "3ae4fe171a4a99ec4d751cd5f5ea7c7ded85e3105bef069c310768bb812e8bbd",
+   "correction_id": "20261128T151802Z_modeI_milling_c1",
+   "result": "FAIL",
+   "result_basis": "MillLab program check reports errors (11 on line 5, 2 on line 404); the program cannot be run (operator). G4 checklist rule: FAIL if it stops. Confirmed by the team 2026-12-03.",
+   "program_check_messages": [
+    "MillLab counter 13 errors, 1 warning, 0 info; full list in c3_s1_check_messages.txt / .jpeg (L5 11 errors + 1 warning 'No tool length compensation (G43 H01) for tool T01 - Programmed Z-24 puts the tool tip at Z-99'; L404 2 errors). Estimated cycle 121:30.1. AUTO TOOL COMP off."
+   ],
+   "root_cause": "nested parentheses in comments. Line 5 '(BOSS TOP Z-4, ARM Z-9 TO Z-19 (CENTRED, TEAM), BOSS BOTTOM Z-24 = BLOCK BOTTOM)': the comment ends at 'TEAM)', the rest ', BOSS BOTTOM Z-24 = BLOCK BOTTOM)' is parsed as code, including a Z-24 move. Line 404 '(... BORE (AIR) ===)': ' ===)' parsed as code. Predicted by the static checker and the Claude Code pre-review before the run.",
+   "inspection_or_check_part": "not run",
+   "remaining_material_notes": "not run",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/c3_s1_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/c3_s1_check_messages.jpeg",
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/c3_s1_check_messages.txt"
+   ],
+   "evidence_status": "saved 2026-12-03 (the messages screenshot is a phone-chat copy of the MillLab list, sent 15:15)",
+   "observer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "date": "2026-12-03"
+  },
+  {
+   "operation": "Setup 1 complete, correction round 1 (C3), human comment fix - R3b",
+   "program": "05_AI_Mode_I_Drawing/milling/revisions/v02_setup_01_complete.nc",
+   "program_version": "v02 (human edit of AI v01: nested comment parentheses removed, lines 5 and 404)",
+   "program_sha256": "97a1613846cc36fdb208a993b99161c9180acddda5a2a16d682e4c2fefe15c40",
+   "correction_id": "20261128T151802Z_modeI_milling_c1",
+   "result": "PASS",
+   "program_check_messages": [
+    "No problems found. The simulation still checks for crashes while running."
+   ],
+   "inspection_or_check_part": "not reported",
+   "remaining_material_notes": "ran to the end (DONE, cycle 121:28.0 = estimate). 3D view: large boss with pins and keyed bore, small boss with bore, both arms and the window cut on the setup-1 side. Leftover islands near the window corners (AI open point) not judged from the screenshot. Which file was pasted (stored v02 or an own edit) cannot be verified from the screenshots (lines 5/404 not readable); operator to confirm.",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/c3_s1b_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/c3_s1b_result.jpeg"
+   ],
+   "evidence_status": "saved 2026-12-03",
+   "observer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "date": "2026-12-03",
+   "program_as_run": "Team statement 2026-12-03: 'everything that needed correction we solved ourselves' - the program run was the team's own edit of the AI v01 made in the simulator, not the stored v02 file. Exact text of the team's edit of lines 5 and 404 not recorded; the stored v02 (inner parentheses removed in those two comments) is Claude Code's equivalent comment-only edit. The program check (0 errors) shows the team's edit removed the parse errors; motion identical to v01."
+  },
+  {
+   "operation": "Setup 2 complete, correction round 1 (C3) - R4",
+   "program": "05_AI_Mode_I_Drawing/milling/revisions/v01_setup_02_complete.nc",
+   "program_version": "v01",
+   "program_sha256": "aba3c32e2fd460d501ccce61bbb7a867e789e5698e35d28055ad573ba65b1604",
+   "correction_id": "20261128T151802Z_modeI_milling_c1",
+   "result": "FAIL",
+   "result_basis": "MillLab program check reports 12 errors on line 15; the program cannot be run. G4 checklist rule: FAIL if it stops. Confirmed by the team 2026-12-03.",
+   "program_check_messages": [
+    "see c3_s2_check_messages.txt: L15 12 errors (unexpected '-', '=', ')'; addresses L I N E A R M D G without value)"
+   ],
+   "root_cause": "nested parentheses in the comment on line 15 '(=== OP100 OPEN D30 BORE Z0 TO Z-1.5 (0.5 OVERLAP WITH S1 Z-23) - LINEAR RAMP 2.2 DEG ===)': the comment ends at 'Z-23)', the rest is parsed as code. Predicted by the Claude Code pre-review.",
+   "inspection_or_check_part": "not run",
+   "remaining_material_notes": "not run",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/c3_s2_check_messages.jpeg",
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/c3_s2_check_messages.txt"
+   ],
+   "evidence_status": "error list saved 2026-12-03 as a phone-chat copy of the MillLab list (sent 15:18); no MillLab window screenshot of this check",
+   "observer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "date": "2026-12-03"
+  },
+  {
+   "operation": "Setup 2 complete, correction round 1 (C3), human comment fix - R4b",
+   "program": "05_AI_Mode_I_Drawing/milling/revisions/v02_setup_02_complete.nc",
+   "program_version": "v02 (human edit of AI v01: nested comment parentheses removed, line 15)",
+   "program_sha256": "a72d957f933dd6d98f3645df2f847cf8ef50d3b3a538cf54c9c2a3e4a0ed3213",
+   "correction_id": "20261128T151802Z_modeI_milling_c1",
+   "result": "PASS",
+   "program_check_messages": [
+    "No problems found. The simulation still checks for crashes while running."
+   ],
+   "inspection_or_check_part": "not reported",
+   "remaining_material_notes": "ran to the end (DONE, cycle 39:39.9, estimate 39:40.3). 3D view: setup-2 side cuts on a raw block - both bores opened, outline and window contours, keyway completion (simulator shows only setup-2 cuts).",
+   "evidence": [
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/c3_s2b_check.jpeg",
+    "07_Comparison_Validation/simulation_evidence/milling/mode_I/c3_s2b_result.jpeg"
+   ],
+   "evidence_status": "saved 2026-12-03",
+   "observer": "Team01 (team judgement, agreed 2026-12-03; reported by Julissa Barahona)",
+   "date": "2026-12-03",
+   "program_as_run": "The block explanation in c3_s2b_check shows line 15 as the comment '=== OP100 OPEN D30 BORE Z0 TO Z-1.5 (0.5 OVERLAP WITH S1 Z-23 - LINEAR RAMP 2.2 DEG ===', i.e. the team removed only the inner ')' of the AI comment. This differs from the stored v02 (inner '(' and ')' replaced by a comma). Both are comment-only edits; motion identical. OPEN: store the as-run variant as its own human revision (team to confirm the exact edit). Team statement 2026-12-03: 'everything that needed correction we solved ourselves' - the program run was the team's own edit of the AI v01 made in the simulator, not the stored v02 file. Line 15 as run is visible in c3_s2b_check (inner ')' removed). Not stored as a separate file (team decision: the edit is comment-only)."
   }
  ]
 }
