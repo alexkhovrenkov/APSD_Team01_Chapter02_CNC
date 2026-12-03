@@ -1,0 +1,79 @@
+{
+ "record_type": "human_review_record",
+ "workpiece": "APSD-MILLING",
+ "input_mode": "Mode I",
+ "program": "setup_01_complete.nc",
+ "program_version": "v01",
+ "program_path": "05_AI_Mode_I_Drawing/milling/revisions/v01_setup_01_complete.nc",
+ "program_sha256": "3ae4fe171a4a99ec4d751cd5f5ea7c7ded85e3105bef069c310768bb812e8bbd",
+ "run_id": "20261128T151802Z_modeI_milling_c1",
+ "parent_run": "20261128T151802Z_modeI_milling",
+ "parent_program": "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_01_complete.nc",
+ "parent_record": "07_Comparison_Validation/human_review_records/20261128T151802Z_modeI_milling__setup_01_complete.json",
+ "uses_proposed_tools": false,
+ "created_utc": "2026-12-03T09:05:01+00:00",
+ "created_by": "Claude Code correction import (no human decision recorded)",
+ "automatic_static_check": {
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 2,
+   "info": 0
+  },
+  "kind": "static check - NOT a simulation",
+  "findings": [
+   {
+    "severity": "minor",
+    "line": 5,
+    "message": "motion before G21 is programmed (relies on the simulator default)"
+   },
+   {
+    "severity": "minor",
+    "line": 5,
+    "message": "motion before G90/G91 is programmed"
+   }
+  ]
+ },
+ "gates": {
+  "G1_geometry": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G2_process": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G3_code": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": "Claude Code pre-review (not a decision): line 5 has a nested parenthesis inside a comment: '(BOSS TOP Z-4, ARM Z-9 TO Z-19 (CENTRED, TEAM), BOSS BOTTOM Z-24 = BLOCK BOTTOM)'. The comment closes at 'TEAM)', so ', BOSS BOTTOM Z-24 = BLOCK BOTTOM)' is read as code; the static checker reports motion before G21/G90 on this line. Possible effect: an unintended Z-24 move or a parse error before the safe-start line. Check the MillLab program-check message for line 5. Program left unchanged (originals and AI revisions are never edited). Line 404 has the same pattern ('(... (AIR) ===)'); the leftover ' ===)' contains no address.",
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G4_simulation": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  }
+ }
+}

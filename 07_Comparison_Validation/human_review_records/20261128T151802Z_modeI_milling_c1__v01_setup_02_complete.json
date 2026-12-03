@@ -1,0 +1,68 @@
+{
+ "record_type": "human_review_record",
+ "workpiece": "APSD-MILLING",
+ "input_mode": "Mode I",
+ "program": "setup_02_complete.nc",
+ "program_version": "v01",
+ "program_path": "05_AI_Mode_I_Drawing/milling/revisions/v01_setup_02_complete.nc",
+ "program_sha256": "aba3c32e2fd460d501ccce61bbb7a867e789e5698e35d28055ad573ba65b1604",
+ "run_id": "20261128T151802Z_modeI_milling_c1",
+ "parent_run": "20261128T151802Z_modeI_milling",
+ "parent_program": "05_AI_Mode_I_Drawing/milling/initial/20261128T151802Z_modeI_milling/setup_02_complete.nc",
+ "parent_record": "07_Comparison_Validation/human_review_records/20261128T151802Z_modeI_milling__setup_02_complete.json",
+ "uses_proposed_tools": false,
+ "created_utc": "2026-12-03T09:05:01+00:00",
+ "created_by": "Claude Code correction import (no human decision recorded)",
+ "automatic_static_check": {
+  "counts": {
+   "critical": 0,
+   "major": 0,
+   "minor": 0,
+   "info": 0
+  },
+  "kind": "static check - NOT a simulation",
+  "findings": []
+ },
+ "gates": {
+  "G1_geometry": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G2_process": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G3_code": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": "Claude Code pre-review (not a decision): line 15 has a nested parenthesis inside a comment ('(=== OP100 ... (0.5 OVERLAP WITH S1 Z-23) - LINEAR RAMP 2.2 DEG ===)'). The comment closes at 'Z-23)', so ' - LINEAR RAMP 2.2 DEG ===)' may be read as code. Check the MillLab program-check message for line 15. Program left unchanged.",
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  },
+  "G4_simulation": {
+   "status": "PENDING_HUMAN_REVIEW",
+   "issues": [],
+   "evidence": [],
+   "recommended_correction": null,
+   "ai_review_suggestion": null,
+   "decision": null,
+   "reviewer": null,
+   "review_date": null
+  }
+ }
+}

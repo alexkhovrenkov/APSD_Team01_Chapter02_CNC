@@ -1,0 +1,67 @@
+{
+ "correction_id": "20261128T151802Z_modeI_lathe_c1",
+ "parent_run": "20261128T151802Z_modeI_lathe",
+ "mode": "I",
+ "workpiece": "APSD-LATHE",
+ "prepared": "2026-12-03 by Claude Code from the team's review records; team decisions of 2026-12-03: new chat (original chats were incognito and are lost), context rebuilt from the archived prompt + reply; lathe thread/hole = ask the AI to propose; milling = written team answer; lathe key = raised + 17.9",
+ "attach_to_chat": "05_AI_Mode_I_Drawing/drawing_inputs/APSD_LATHE_team_drawing_vdd8cc179_300dpi.png",
+ "attach_sha256": "b6f8d978337b146e7b6416e2c1e179e8e3d0a955741dfc07f1ab91119dab94ff",
+ "original_prompt_sha256": "a5ab93fedd39bed6adf555c85ab79a5b08b0f795214324fc9efce891b9efc898",
+ "original_reply_sha256": "7fd77e34b424ff3fe17f0e180aadfeab9de01c63772828b253bd473b40652a7b",
+ "paste_file_sha256": "5e29d90775f75e4f00650b1c122daa0b7991fedb771f8dcb2551673902f5b68d",
+ "human_supplied_information": [
+  "R-L-11 key is RAISED material, top 17.9 mm from the axis (team; value shown on the instructor sheet of the same part, not on the team drawing)",
+  "Part B route sheet: internal thread M14x1, provisional",
+  "Tool reach facts (already in the tool table)"
+ ],
+ "isolation": "contains only this run's own prompt and reply plus team review text; no manual baseline, no other-mode output; no CAD manifest",
+ "model_designation": "Claude Opus 5.5 High (as reported by the operator from the claude.ai model selector)",
+ "operator": "Julissa Barahona",
+ "date_of_use": "2026-12-03",
+ "reply_file": "reply.txt (save the full reply here)",
+ "status": "IMPORTED 2026-12-03: revisions stored, review records PENDING",
+ "start_local": "09:02",
+ "end_local": "09:11",
+ "minutes": 9,
+ "reply_sha256": "f1ef92634be0b9b57eb64738fe70fa5b8204d83d8af88044eee2f2e0cd7bbcb0",
+ "parse_problems": [],
+ "extracted_files": [
+  {
+   "file": "05_AI_Mode_I_Drawing/prompts_and_logs/corrections/20261128T151802Z_modeI_lathe_c1/extracted/setup_02_complete.nc",
+   "sha256": "b0b621e8fba4a1a6a11aacd392e3a8f7e22fb714f759960057bc15d526bab895",
+   "setup": "S2",
+   "op": "ALL"
+  },
+  {
+   "file": "05_AI_Mode_I_Drawing/prompts_and_logs/corrections/20261128T151802Z_modeI_lathe_c1/extracted/setup_02_proposed_tools.nc",
+   "sha256": "f08befef7a60431eedc037f8bded15453e236259ec5a8af79eb9437c6ec7708e",
+   "setup": "S2",
+   "op": "PROPOSED"
+  }
+ ],
+ "revisions": [
+  {
+   "revision": "05_AI_Mode_I_Drawing/lathe/revisions/v01_setup_02_complete.nc",
+   "parent": "05_AI_Mode_I_Drawing/lathe/initial/20261128T151802Z_modeI_lathe/setup_02_complete.nc",
+   "static_check_counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0,
+    "info": 1
+   },
+   "review_record": "20261128T151802Z_modeI_lathe_c1__v01_setup_02_complete.json"
+  },
+  {
+   "revision": "05_AI_Mode_I_Drawing/lathe/revisions/v01_setup_02_proposed_tools.nc",
+   "parent": "05_AI_Mode_I_Drawing/lathe/initial/20261128T151802Z_modeI_lathe/setup_02_complete.nc",
+   "static_check_counts": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0,
+    "info": 1
+   },
+   "review_record": "20261128T151802Z_modeI_lathe_c1__v01_setup_02_proposed_tools.json"
+  }
+ ],
+ "imported_utc": "2026-12-03T08:27:29+00:00"
+}

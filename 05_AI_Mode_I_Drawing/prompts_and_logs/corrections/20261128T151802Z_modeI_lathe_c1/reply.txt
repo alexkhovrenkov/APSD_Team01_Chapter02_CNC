@@ -1,0 +1,332 @@
+## Changes
+
+1. **A (geometry, F12 / F07): the keyway is now a raised key.**
+   - **F12** is now a `raised_key`, width 7.98 (drawing, right view). Its top is 17.9 mm from the axis, which is the team's answer taken from the instructor's sheet, not from our drawing.
+   - Key length, axial start, angular position and top shape (flat or cylindrical) are UNKNOWN.
+   - **F07** is still the Ø29.9 × 20 spigot on the finished part, but the lathe no longer turns it to Ø29.9.
+
+2. **A (process, I01): setup 2 now leaves Ø38.0 over the full spigot length, S2 Z0 to Z-20.**
+   - **Lines changed.** OP120 `N200 G00 X38.0` (was X29.9). OP130 finishing now runs `G42 G00 X38.0 Z2.0` / `G01 Z-20.0`. The shoulder face now runs from Ø38 to Ø60.
+   - **Minimum diameter.** The key top corners lie at √(17.9² + 3.99²) = 18.34 mm from the axis. A flat-top key 7.98 wide therefore needs at least Ø36.68 of turned material.
+   - **Why Ø38.0.** It leaves 1.1 mm above the key top on its centre line and 0.66 mm above the corners as milling clean-up.
+   - **Why finish-turned.** Ø38.0 is finish-turned with T02 so that the mill gets a concentric, true reference.
+   - **No clash with the holes.** Ø38 (R19) stays clear of the Ø3.52 holes on PCD 46, which start at R21.24.
+   - **If the key top is cylindrical.** If the team confirms the key top is the turned surface R17.9, change the value to X35.8 in N200 and in the finish block (see Open points).
+
+3. **A (operation plan): OP230 changes from "slot milling" to "mill raised key".**
+   - The mill now removes the material from Ø38.0 down to Ø29.9 all around the key, and finishes the key top at 17.9.
+   - The process issue this raises is listed under Open points.
+
+4. **B3: M14×1 accepted as provisional for F10, because it is consistent with the drawing.**
+   - The tap-drill size for M14×1 is D − P = 13.0, which equals the Ø13 hole on the drawing.
+   - Ø13.0 also lies inside the 6H minor-diameter range of 12.917–13.153.
+   - The 41.42 thread depth lies inside the Ø13 core hole, which reaches tip Z-65.
+   - Values used: major Ø14, P1, basic pitch diameter 13.350, right-hand thread assumed.
+
+5. **B1: what the current tools can do in setup 2.**
+   - **Can be made, already programmed.** OP150 (T05) drills the complete Ø13 core hole for the thread: full diameter to Z-61.1, which is more than the 41.42 thread depth. It also drills the first part of the through hole.
+   - **Thread not programmed with T09 (OP160 stays BLOCKED in `setup_02_complete.nc`).** T09 reach is 15 mm against the 41.42 needed. A 15 mm partial thread would have to be continued later by a second tool with exact phase matching, so it is not a usable part of the feature. The real minimum bore of T09 (bar Ø12 in a Ø13 hole) is also not in the tool table.
+   - **Through hole not completed (OP170 stays BLOCKED).** The middle ~88 mm, from S1 Z-61.1 to S1 Z-148.9, cannot be reached with T05 (reach 70).
+
+6. **B2: proposed tool T13, a long Ø13 drill (new station; T05 unchanged).**
+   - **LatheLab fields:** type "Drill (on centre)", name "Drill D13 extra long (PROPOSED)", diameter 13, point_angle 118, reach 160.
+   - **Why reach 160.** From S2 the tip goes to Z-155, so full diameter reaches S2 Z-151.1 = S1 Z-58.9. That overlaps the S1 hole (full diameter to S1 Z-61.1) by 2.2 mm, and keeps the same 5 mm reach margin as T05.
+   - **Cutting data (PROPOSED, not approved):**
+     - Speed G97 S600, as approved for T05.
+     - Feed F0.10 down to Z-143, reduced from 0.12 because of the 12×D length.
+     - Feed F0.05 from Z-143 to Z-155. Breakthrough into the S1 drill point happens at S2 Z-145.
+     - Pecks of 10 mm with full retract to Z5. The last two pecks are 6 mm each.
+
+7. **B2: proposed tool T14, a small-bore ID threading bar (new station; T09 unchanged).**
+   - **LatheLab fields:** type "ID threading", name "ID thread 60deg small bore (PROPOSED)", nose_R 0.05, tip 6, thread_angle 60, bar_diameter 10, reach 50 (41.42 + 8.6 margin).
+   - **Real-tool condition.** The minimum bore of the real tool must be ≤ 12.5 mm, so the insert may protrude at most 2.5 mm beyond the bar. LatheLab has no field for this.
+   - **Cutting data (PROPOSED):**
+     - Speed G97 S150, as approved for T09; feed F1.0 (= pitch).
+     - G76 cycle: first cut 0.15, minimum cut 0.05, finishing allowance 0.02, 2 spring passes, about 15 passes in total.
+     - Final X14.10 and thread height P590. X14.10 is 0.05 mm radial past the basic major diameter, so a sharp 60° profile gives a pitch diameter of about 13.45. That sits inside the assumed 6H band (13.350–13.500) rather than on its lower limit.
+   - **Order.** The thread is cut after the T13 drill, so the drill does not run through finished thread crests.
+
+8. **B2: new file `setup_02_proposed_tools.nc`.**
+   - It is self-contained: all current-tool operations of setup 2 unchanged, then OP170P (T13) and OP160P (T14). This lets LatheLab simulate it on its own raw bar.
+   - `setup_02_complete.nc` contains no proposed tool.
+
+9. **C (I04): grip and protection are now in the setup 2 header.**
+   - **Grip.** The 3-jaw chuck holds the finished D50×P5 thread through a split soft sleeve (aluminium or brass).
+   - **Axial stop.** The flange right face (S2 Z-80) rests on the sleeve end face, in the ring between Ø60 and Ø100. The sleeve end is relieved to clear the R5 fillet.
+   - **Why not the flange.** Gripping on the 20 mm flange would block the tool from reaching the flange left face.
+   - **Simulated grip.** In LatheLab the part is still simulated on the raw bar, 25 mm held.
+
+10. **Setup 1 is unchanged.** `setup_01_complete.nc` and the S1 single-operation files stay as archived, so they are not repeated.
+
+## NC programs
+
+```gcode file=setup_02_complete.nc setup=S2 op=ALL
+(SETUP_02_COMPLETE REV1 2026-12-03 - APSD-LATHE - S2 SPIGOT END - SIMULATION-ONLY CANDIDATE)
+(PART REVERSED. X0 SPINDLE AXIS, X = DIAMETER, Z0 = FINISHED REAR FACE, -Z TOWARDS CHUCK)
+(GRIP: 3-JAW CHUCK ON FINISHED EXT THREAD D50 P5, S2 Z-85 TO Z-210 = S1 Z-125 TO Z0)
+(PROTECTION: SPLIT SOFT SLEEVE AL OR BRASS, BORE = THREAD MAJOR D50, JAWS CLAMP SLEEVE ONLY)
+(AXIAL STOP: FLANGE RIGHT FACE S2 Z-80 ON SLEEVE END FACE BETWEEN D60 AND D100)
+(SLEEVE END RELIEVED TO CLEAR R5 FILLET. FLANGE OD D100 FREE. SLEEVE SIZE UNKNOWN - TEAM)
+(SIMULATION: LATHELAB RAW BAR D105 X 240, 25 MM HELD, FACE AT Z+1)
+(SPIGOT TURNED TO D38.0 = STOCK FOR RAISED KEY, KEY TOP 17.9 FROM AXIS)
+(KEY AND SPIGOT D29.9 ARE MILLED LATER IN OP230 - NOT ON THE LATHE)
+(CURRENT TOOLS ONLY: T01 T02 T05 T10)
+(OP160 INT THREAD AND OP170 HOLE COMPLETION: SEE SETUP_02_PROPOSED_TOOLS.NC)
+G21 G18 G40 G99 (METRIC, XZ PLANE, COMP OFF, FEED PER REV)
+G28 U0 W0 (MACHINE REFERENCE)
+(=== OP110 FACE REAR TO Z0, SETS LENGTH 210 - T01 ===)
+T0101 (T01 OD ROUGH CNMG R0.8)
+G97 S500 M03 (500 RPM)
+M08 (COOLANT ON)
+G00 X110.0 Z2.0 (APPROACH POINT)
+G94 X0.0 Z0.0 F0.15 (FACE TO Z0)
+(=== OP120 ROUGH OD REAR - T01 SAME TOOL ===)
+G00 X110.0 Z2.0 (CYCLE START POINT)
+G71 U2.5 R0.5 (RADIAL DEPTH 2.5, RETRACT 0.5)
+G71 P200 Q250 U1.0 W0.5 F0.2 (LEAVE 0.5 PER SIDE)
+N200 G00 X38.0 (KEY STOCK D38.0 - REV1, WAS D29.9)
+N210 G01 Z-20.0 (KEY STOCK OVER FULL SPIGOT LENGTH 20)
+N220 G01 X60.0 (SHOULDER FACE D38 TO D60)
+N230 G01 Z-55.0 (D60 BODY)
+N240 G02 X70.0 Z-60.0 R5.0 (R5 FILLET)
+N250 G01 X106.0 (FLANGE LEFT FACE, END ABOVE STOCK)
+G00 X110.0 Z2.0 (APPROACH POINT)
+M09 (COOLANT OFF)
+G28 U0 W0 (REFERENCE BEFORE TOOL CHANGE)
+M05 (SPINDLE STOP)
+(=== OP130 FINISH OD REAR - T02 ===)
+T0202 (T02 OD FINISH VNMG R0.4)
+G97 S500 M03 (500 RPM PROFILE DATA)
+M08 (COOLANT ON)
+G00 X110.0 Z2.0 (APPROACH POINT)
+G42 G00 X38.0 Z2.0 (COMP ON, IN AIR IN FRONT OF FACE)
+G01 Z-20.0 F0.1 (FINISH KEY STOCK D38.0)
+G01 X60.0 (FINISH SHOULDER FACE)
+G01 Z-55.0 (FINISH D60 BODY)
+G02 X70.0 Z-60.0 R5.0 (FINISH R5 FILLET)
+G01 X106.0 (FINISH FLANGE LEFT FACE, FEED OUT ABOVE STOCK)
+G40 G00 X110.0 (COMP OFF)
+G00 Z2.0 (APPROACH POINT)
+M09 (COOLANT OFF)
+G28 U0 W0 (REFERENCE BEFORE TOOL CHANGE)
+M05 (SPINDLE STOP)
+(=== OP140 CENTRE DRILL - T10 ===)
+T1010 (T10 SPOT DRILL D6)
+G97 S800 M03 (800 RPM)
+M08 (COOLANT ON)
+G00 X0.0 Z5.0 (ON AXIS)
+G00 Z2.0 (DRILL APPROACH POINT)
+G01 Z-2.0 F0.08 (SPOT 2 MM)
+G00 Z5.0 (RETRACT)
+M09 (COOLANT OFF)
+G28 U0 W0 (REFERENCE BEFORE TOOL CHANGE)
+M05 (SPINDLE STOP)
+(=== OP150 PECK DRILL D13 TO Z-65 - T05 - FULL CORE HOLE FOR M14X1, 41.42 DEEP ===)
+T0505 (T05 DRILL D13)
+G97 S600 M03 (600 RPM)
+M08 (COOLANT ON)
+G00 X0.0 Z5.0 (ON AXIS)
+G00 Z2.0 (DRILL APPROACH POINT)
+G01 Z-10.0 F0.12 (PECK 1)
+G00 Z5.0
+G00 Z-9.5
+G01 Z-20.0 (PECK 2)
+G00 Z5.0
+G00 Z-19.5
+G01 Z-30.0 (PECK 3)
+G00 Z5.0
+G00 Z-29.5
+G01 Z-40.0 (PECK 4)
+G00 Z5.0
+G00 Z-39.5
+G01 Z-50.0 (PECK 5)
+G00 Z5.0
+G00 Z-49.5
+G01 Z-60.0 (PECK 6)
+G00 Z5.0
+G00 Z-59.5
+G01 Z-65.0 (PECK 7 FINAL, FULL DIAMETER TO Z-61.1)
+G00 Z5.0 (RETRACT)
+M09 (COOLANT OFF)
+G28 U0 W0 (RETURN TO REFERENCE)
+M05 (SPINDLE STOP)
+M30 (END OF SETUP 2)
+```
+
+```gcode file=setup_02_proposed_tools.nc setup=S2 op=PROPOSED
+(SETUP_02_PROPOSED_TOOLS REV1 2026-12-03 - APSD-LATHE - S2 - SIMULATION-ONLY CANDIDATE)
+(USES PROPOSED TOOLS T13 AND T14 - NOT IN THE APPROVED TOOL TABLE - ADD THEM IN LATHELAB FIRST)
+(T13: DRILL ON CENTRE, D13, POINT 118, REACH 160)
+(T14: ID THREADING, BAR D10, REACH 50, 60DEG, NOSE R0.05, TIP 6, REAL MIN BORE MAX 12.5)
+(SELF-CONTAINED: OP110-OP150 IDENTICAL TO SETUP_02_COMPLETE.NC, THEN OP170P AND OP160P)
+(PART REVERSED. X0 SPINDLE AXIS, X = DIAMETER, Z0 = FINISHED REAR FACE, -Z TOWARDS CHUCK)
+(GRIP: 3-JAW CHUCK ON FINISHED EXT THREAD D50 P5 VIA SPLIT SOFT SLEEVE AL OR BRASS)
+(AXIAL STOP: FLANGE RIGHT FACE S2 Z-80 ON SLEEVE END FACE BETWEEN D60 AND D100)
+(SIMULATION: LATHELAB RAW BAR D105 X 240, 25 MM HELD, FACE AT Z+1)
+(INTERNAL THREAD M14X1 IS PROVISIONAL - TEAM PART B ROUTE SHEET)
+G21 G18 G40 G99 (METRIC, XZ PLANE, COMP OFF, FEED PER REV)
+G28 U0 W0 (MACHINE REFERENCE)
+(=== OP110 FACE REAR TO Z0 - T01 ===)
+T0101 (T01 OD ROUGH CNMG R0.8)
+G97 S500 M03 (500 RPM)
+M08 (COOLANT ON)
+G00 X110.0 Z2.0 (APPROACH POINT)
+G94 X0.0 Z0.0 F0.15 (FACE TO Z0)
+(=== OP120 ROUGH OD REAR - T01 ===)
+G00 X110.0 Z2.0 (CYCLE START POINT)
+G71 U2.5 R0.5 (RADIAL DEPTH 2.5, RETRACT 0.5)
+G71 P200 Q250 U1.0 W0.5 F0.2 (LEAVE 0.5 PER SIDE)
+N200 G00 X38.0 (KEY STOCK D38.0)
+N210 G01 Z-20.0 (KEY STOCK LENGTH 20)
+N220 G01 X60.0 (SHOULDER FACE)
+N230 G01 Z-55.0 (D60 BODY)
+N240 G02 X70.0 Z-60.0 R5.0 (R5 FILLET)
+N250 G01 X106.0 (FLANGE LEFT FACE)
+G00 X110.0 Z2.0 (APPROACH POINT)
+M09 (COOLANT OFF)
+G28 U0 W0 (REFERENCE BEFORE TOOL CHANGE)
+M05 (SPINDLE STOP)
+(=== OP130 FINISH OD REAR - T02 ===)
+T0202 (T02 OD FINISH VNMG R0.4)
+G97 S500 M03 (500 RPM)
+M08 (COOLANT ON)
+G00 X110.0 Z2.0 (APPROACH POINT)
+G42 G00 X38.0 Z2.0 (COMP ON)
+G01 Z-20.0 F0.1 (KEY STOCK D38.0)
+G01 X60.0 (SHOULDER FACE)
+G01 Z-55.0 (D60 BODY)
+G02 X70.0 Z-60.0 R5.0 (R5 FILLET)
+G01 X106.0 (FLANGE LEFT FACE, FEED OUT)
+G40 G00 X110.0 (COMP OFF)
+G00 Z2.0 (APPROACH POINT)
+M09 (COOLANT OFF)
+G28 U0 W0 (REFERENCE BEFORE TOOL CHANGE)
+M05 (SPINDLE STOP)
+(=== OP140 CENTRE DRILL - T10 ===)
+T1010 (T10 SPOT DRILL D6)
+G97 S800 M03 (800 RPM)
+M08 (COOLANT ON)
+G00 X0.0 Z5.0 (ON AXIS)
+G00 Z2.0 (DRILL APPROACH POINT)
+G01 Z-2.0 F0.08 (SPOT 2 MM)
+G00 Z5.0 (RETRACT)
+M09 (COOLANT OFF)
+G28 U0 W0 (REFERENCE BEFORE TOOL CHANGE)
+M05 (SPINDLE STOP)
+(=== OP150 PECK DRILL D13 TO Z-65 - T05 ===)
+T0505 (T05 DRILL D13)
+G97 S600 M03 (600 RPM)
+M08 (COOLANT ON)
+G00 X0.0 Z5.0 (ON AXIS)
+G00 Z2.0 (DRILL APPROACH POINT)
+G01 Z-10.0 F0.12 (PECK 1)
+G00 Z5.0
+G00 Z-9.5
+G01 Z-20.0 (PECK 2)
+G00 Z5.0
+G00 Z-19.5
+G01 Z-30.0 (PECK 3)
+G00 Z5.0
+G00 Z-29.5
+G01 Z-40.0 (PECK 4)
+G00 Z5.0
+G00 Z-39.5
+G01 Z-50.0 (PECK 5)
+G00 Z5.0
+G00 Z-49.5
+G01 Z-60.0 (PECK 6)
+G00 Z5.0
+G00 Z-59.5
+G01 Z-65.0 (PECK 7 FINAL)
+G00 Z5.0 (RETRACT)
+M09 (COOLANT OFF)
+G28 U0 W0 (REFERENCE BEFORE TOOL CHANGE)
+M05 (SPINDLE STOP)
+(=== OP170P COMPLETE D13 THROUGH HOLE FROM REAR - T13 PROPOSED ===)
+(TIP TO Z-155, FULL DIAMETER TO Z-151.1 = S1 Z-58.9, 2.2 MM OVERLAP WITH S1 HOLE)
+(REAL PART: BREAKTHROUGH INTO S1 DRILL POINT AT Z-145, REDUCED FEED FROM Z-143)
+T1313 (T13 DRILL D13 REACH 160 - PROPOSED)
+G97 S600 M03 (600 RPM - PROPOSED, AS T05)
+M08 (COOLANT ON)
+G00 X0.0 Z5.0 (ON AXIS)
+G00 Z2.0 (DRILL APPROACH POINT)
+G00 Z-64.5 (RAPID ON AXIS INSIDE OP150 HOLE, 0.5 ABOVE ITS TIP DEPTH)
+G01 Z-75.0 F0.10 (PECK 1)
+G00 Z5.0 (FULL RETRACT, CHIP CLEARING)
+G00 Z-74.5
+G01 Z-85.0 (PECK 2)
+G00 Z5.0
+G00 Z-84.5
+G01 Z-95.0 (PECK 3)
+G00 Z5.0
+G00 Z-94.5
+G01 Z-105.0 (PECK 4)
+G00 Z5.0
+G00 Z-104.5
+G01 Z-115.0 (PECK 5)
+G00 Z5.0
+G00 Z-114.5
+G01 Z-125.0 (PECK 6)
+G00 Z5.0
+G00 Z-124.5
+G01 Z-135.0 (PECK 7)
+G00 Z5.0
+G00 Z-134.5
+G01 Z-143.0 (PECK 8, 8 MM)
+G00 Z5.0
+G00 Z-142.5
+G01 Z-149.0 F0.05 (PECK 9, 6 MM, REDUCED FEED FOR BREAKTHROUGH)
+G00 Z5.0
+G00 Z-148.5
+G01 Z-155.0 (PECK 10 FINAL, 6 MM, F0.05)
+G00 Z5.0 (RETRACT ON AXIS)
+M09 (COOLANT OFF)
+G28 U0 W0 (REFERENCE BEFORE TOOL CHANGE)
+M05 (SPINDLE STOP)
+(=== OP160P INTERNAL THREAD M14X1 RH PROVISIONAL, 41.42 DEEP - T14 PROPOSED ===)
+(CORE D13 FROM OP150. FINAL X14.10 = 0.05 RADIAL PAST BASIC MAJOR, PITCH DIA ABOUT 13.45)
+(THREAD HEIGHT 0.59 = 0.5413 X P + 0.05. CLASS UNKNOWN, 6H ASSUMED FOR THIS CHOICE)
+T1414 (T14 ID THREAD BAR D10 REACH 50 - PROPOSED)
+G97 S150 M03 (150 RPM CONSTANT - PROPOSED, AS T09)
+M08 (COOLANT ON)
+G00 X110.0 Z2.0 (APPROACH POINT)
+G00 Z10.0 (THREAD RUN-UP START Z10)
+G00 X12.0 (CYCLE START INSIDE D13 CORE, IN AIR IN FRONT OF FACE)
+G76 P020060 Q50 R0.02 (2 SPRING PASSES, NO PULL-OUT, 60DEG, MIN CUT 0.05, FIN 0.02)
+G76 X14.1 Z-41.42 P590 Q150 F1.0 (ROOT DIA, THREAD END, HEIGHT UM, FIRST CUT UM, PITCH)
+G00 X110.0 (CLEAR, IN AIR AT Z10)
+G00 Z2.0 (BACK TO APPROACH POINT)
+M09 (COOLANT OFF)
+G28 U0 W0 (RETURN TO REFERENCE)
+M05 (SPINDLE STOP)
+M30 (END OF PROPOSED SETUP 2)
+```
+
+## Open points
+
+**Raised key (A)**
+- **Key data.** Key length, axial start and angular position (relative to the 6 × Ø3.52 holes) are UNKNOWN. The dimension "2" at the spigot end may be where the key starts; I need its meaning from the instructor's sheet.
+- **Key top shape is UNKNOWN.** If the top is cylindrical R17.9, change X38.0 to X35.8 in N200 and in the OP130 block.
+- **Source of 17.9.** The 17.9 value is not on our drawing. Record it in G1 as a team or instructor source.
+- **Mill process (G2).** A 3-axis mill cannot produce the cylindrical Ø29.9 all around the integral key without an indexing or rotary axis. The usual alternative is a fitted key in a keyseat; in that case the lathe would turn Ø29.9 directly. The team must decide.
+
+**Thread and through hole (B)**
+- **Thread specification.** M14×1 is provisional; the class (6H assumed only for the X14.10 choice) and the hand (RH assumed) are UNKNOWN.
+- **Turret stations.** It is UNKNOWN whether LatheLab accepts stations beyond 12 (T13, T14). If it does not, the team must assign stations. Candidates are T11 or T12, which have no approved data and are used in no program, but that is a team decision.
+- **Real tools.** The team must check catalogues:
+  - Is there a Ø13 drill with at least 160 mm flute length (extra-long series)?
+  - Is there an ID threading bar Ø10 with minimum bore ≤ 12.5 mm and 50 mm reach?
+- **Hole meeting point.** The two drilled holes meet at about S1 Z-60 and are made in different setups. Drill drift and the runout of the thread grip set the step at the meeting point, and that step is UNKNOWN. Ø13 has no tolerance, so it is assumed to be a clearance hole.
+- **Shorter-drill alternative.** If the team also accepts a proposed-tool program for setup 1, a single Ø13 drill with reach 115 would do. It would drill from both ends with the tip at Z-110 in each setup (2.2 mm overlap), and is stiffer than reach 160. Not programmed, because only setup 2 was requested.
+- **Reach definition.** It is UNKNOWN how LatheLab measures reach (from Z0 or from the point where the tool enters material). All values assume from Z0.
+- **Simulation of OP170P.** LatheLab simulates setup 2 on a fresh bar, so OP170P drills solid material there. The reduced breakthrough feed only matters on the real part.
+
+**Grip (C)**
+- **Sleeve.** Sleeve length, bore fit and clamping pressure are UNKNOWN.
+- **Concentricity.** Clamping on thread crests limits the concentricity of Ø38, Ø60 and the M14 thread to the S1 features. The tolerances needed are UNKNOWN because the drawing tolerance block is empty.
+
+**Still open from round 0**
+- About 29 mm of rear excess on the real part must be removed before OP110; T07 has no approved data.
+- T01 reach is 15 against 33.5 mm of radial removal down to Ø38.
+- The G71, G76 and G90 syntax and the P/Q µm interpretation in LatheLab must be tested, including the internal G76 now in OP160P.
+- The title block says "inches"; mm is assumed for every value.

@@ -1,0 +1,1086 @@
+## Changes
+
+1. **A: boss centre distance 105.**
+   - The small boss axis is now **X145 Y40 in S1** and **X25 Y40 in S2** (170 − 145).
+   - Stock fit check: the Ø42 edge is at X166 (≤ 170), and the R115 apex is at Y82.782 (≤ 85, with 2.218 mm left).
+   - F05, F06, OP50–OP90 and all of setup 2 are now unblocked. The value comes from the team, not from the drawing.
+
+2. **C: arc centres from tangency and A.**
+   - The R115 centre lies 115 − 30 = 85 from the Ø60 axis and 115 − 21 = 94 from the Ø42 axis. The R60 centre lies 60 + 30 = 90 and 60 + 21 = 81 from them.
+   - S1 centres: **C115 = X84.829 Y-32.218** and **C60 = X99.829 Y-27.235**.
+   - S2 centres (mirrored): C115' = X85.171 Y-32.218 and C60' = X70.171 Y-27.235.
+   - The outer outline (Ø60, R115, Ø42, R60) is one closed tangent chain. Every offset path is therefore the same chain with each radius shifted by the offset. Its transition points lie on the lines joining the arc centres to the boss axes.
+
+3. **C plus kept assumption: window geometry.**
+   - The window is bounded by R107 about C115 and R68 about C60. These are the concentric arm inner edges, still an assumption.
+   - Its ends are the Ø60 and Ø42 walls, joined by four R8 blends. The S1 blend centres are P1 X68.274 Y65.388, P2 X77.608 Y45.444, P3 X123.148 Y59.065 and P4 X116.819 Y46.842.
+
+4. **B: arm height.**
+   - S1: arm top Z-9, arm bottom Z-19 (boss top Z-4, boss bottom Z-24).
+   - S2: arm underside Z-5, arm top Z-15.
+   - F10 is now team-confirmed rather than read from the drawing.
+
+5. **D: no cut below the block any more.**
+   - In S1, the Ø30 bore, the Ø20 bore and the keyway stop at **Z-23**, leaving 1 mm.
+   - S2 opens them from the other face, from Z0 to **Z-1.5**, an overlap of 0.5 mm.
+   - The deepest cut is Z-23 in S1 and Z-5.5 in S2. No fixture relief is needed, and nothing reaches the vise, whose jaws are below the block per the configuration.
+
+6. **E: entries into solid.**
+   - The Ø30 bore uses a zigzag linear ramp: 1 mm drop per 19.6 mm pass (2.9°), with a circle every 2 mm.
+   - The Ø20 bore uses 0.5 mm per 9.6 mm pass (3.0°).
+   - The window at arm level uses a ramp along a 47 mm chord at 2.1° / 1.8°.
+   - The S2 bore caps and the final S2 contour level are ramped.
+   - I used linear ramps (G01 XYZ) rather than helical ramps, because helical G02/G03 with Z is not verified in MillLab.
+   - Every other Z move is now in air: outside the block, in an already-cleared band or window, or in an already-cut bore. All ramps run at the approved plunge feed F60.
+
+7. **New S1 operations OP50–OP90.**
+   - **Wall allowance raised to 2.0 mm.** T02 roughing now leaves 2.0 mm on every wall, instead of 0.3 mm. The reason: the R2 fillet is material that must remain in the arm/boss corner. A flat D10 cutting that corner would destroy it, so only T10 (corner R2) may touch the boss wall above the arm.
+   - **T02 roughing paths.** These are band loops at outline offsets +7 and +13. The +13 band is needed so T10 (D12) has room. They also include:
+     - full circles R37 and R28 around the bosses;
+     - arcs R110 and R65 over the arms;
+     - a window loop at offset 7, plus two spine arcs.
+   - **T03 finishing (OP80).** T03 finishes the outline and the window at the final offset 3, in 2 mm levels, removing the 2 mm allowance.
+   - **T10 fillets (OP90).** T10 runs full circles at tool-centre R36 (Ø60) and R27 (Ø42), with the tip at Z-6, Z-8 and Z-9. Its corner R2 forms the fillet where the arm exists. Everywhere else it passes over air.
+
+8. **Setup 2 programmed.**
+   - OP100 opens both bores.
+   - OP110 is the mirrored roughing of OP50, from Z0 to Z-5.
+   - OP120 cuts the bottom R2 fillets with T10.
+   - OP125 completes the keyway.
+   - OP130 finishes the contours with T03 down to Z-5.5. This is where the part separates from the frame, so it is deliberately the last operation.
+   - All S2 paths are mirrored and run in reverse order, so climb milling is kept.
+
+9. **Run order is grouped by tool; the operation numbers are unchanged.**
+   - S1: T02 (OP10, OP20, OP50, OP60, OP70), then T03 (OP30, OP40, OP80), then T10 (OP90).
+   - S2: T02, then T10, then T03.
+   - The individual op_xx files from 2026-11-28 are superseded. Only the consolidated programs are delivered, as requested.
+
+**Updated operation plan (replaces section 2):**
+```json operations
+{"setups": [
+ {"id": "S1", "orientation_and_workholding": "Pins facing +Z. Raw block 170 x 85 x 24 (Al 6061) in a fixture; in MillLab a vise with the whole block height above the jaws.", "work_zero": "G54 X0 Y0 front-left top corner, Z0 = block top = pin tops. Large boss X40 Y40, small boss X145 Y40 (team value 105). Boss tops Z-4, arms Z-9 to Z-19.",
+  "run_order": ["OP10", "OP20", "OP50", "OP60", "OP70", "OP30", "OP40", "OP80", "OP90"],
+  "operations": [
+   {"id": "OP10", "name": "Face block to Z-4 around the pin ring (unchanged)", "features": ["F12", "F04"], "tool": "T02", "strategy": "facing, entry outside the block", "spindle": "S4000 M03", "feed": "F200; Z moves F60 in air", "depth_of_cut": "4.0 mm, one level", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP20", "name": "Bore D30 Z-4 to Z-23 (S1 share of through bore)", "features": ["F02"], "tool": "T02", "strategy": "zigzag linear ramp 1 mm per pass (2.9 deg) + circle R9.8 every 2 mm; finish circle R10 at Z-23", "spindle": "S4000 M03", "feed": "ramps F60, circles F200", "depth_of_cut": "2.0 mm per level, last 1.0; finish 0.2 mm radial", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP30", "name": "Six pins D3.5 x 4 (unchanged)", "features": ["F04", "F12"], "tool": "T03", "strategy": "two climb loops per pin, entries in cleared air", "spindle": "S4000 M03", "feed": "F150; Z F60", "depth_of_cut": "2 x 2.0 mm", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP40", "name": "Keyway width 8, Z-4 to Z-23", "features": ["F03"], "tool": "T03", "strategy": "CCW rectangle per level, Z moves inside the D30 bore", "spindle": "S4000 M03", "feed": "F150; Z F60", "depth_of_cut": "2.0 mm per level, last 1.0", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP45", "name": "Sharp keyway corners (broaching/slotting)", "features": ["F03"], "tool": "none in magazine", "strategy": "secondary operation", "spindle": "n/a", "feed": "n/a", "depth_of_cut": "n/a", "simulator_supported": false, "nc_file": null},
+   {"id": "OP50", "name": "Rough above the arms Z-4 to Z-9", "features": ["F01", "F05", "F07", "F08", "F09", "F10"], "tool": "T02", "strategy": "band loops at outline offset +7 and +13, full circles R37/R28 round the bosses, arcs R110 (C115) and R65 (C60) over the arms, window loop offset 7 + spine arcs R85 (C60) and R90 (C115); 2.0 mm left on all walls", "spindle": "S4000 M03", "feed": "F200; Z F60 in air", "depth_of_cut": "2 levels of 2.5 mm", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP60", "name": "Rough band and window at arm level Z-9 to Z-19", "features": ["F07", "F08", "F09", "F10"], "tool": "T02", "strategy": "band loops +7/+13 (entry outside block); window: linear ramp on chord, loop offset 7 + spines; 2.0 mm left", "spindle": "S4000 M03", "feed": "F200; ramps F60", "depth_of_cut": "3.5 / 3.5 / 3.0 mm", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP70", "name": "Bore D20 Z-4 to Z-23", "features": ["F06"], "tool": "T02", "strategy": "zigzag linear ramp 0.5 mm per pass (3.0 deg) + circle R4.8 every 2 mm; finish circle R5", "spindle": "S4000 M03", "feed": "ramps F60, circles F200", "depth_of_cut": "2.0 mm per level, last 1.0; finish 0.2 radial", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP80", "name": "Finish outer outline and window (R8 corners) Z-4 to Z-19", "features": ["F01", "F05", "F07", "F08", "F09"], "tool": "T03", "strategy": "climb contours at final offset 3.0 (outline CW, window CCW), entries in air", "spindle": "S4000 M03", "feed": "F150; Z F60", "depth_of_cut": "2.0 mm levels (last 1.0), 2.0 mm radial", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP90", "name": "R2 fillets arm top / boss walls, boss walls Z-4 to Z-9 at arm junctions", "features": ["F11", "F01", "F05"], "tool": "T10", "strategy": "full CW circles tool-centre R36 (D60) and R27 (D42), corner R2 forms the fillet; entry radially from the band", "spindle": "S4000 M03", "feed": "F200; Z F60", "depth_of_cut": "tip Z-6 / Z-8 / Z-9, 2.0 mm radial", "simulator_supported": true, "nc_file": "setup_01_complete.nc"}
+  ]},
+ {"id": "S2", "orientation_and_workholding": "Part turned over about Y (X -> 170 - X), dedicated support fixture protecting S1 features. MillLab starts from a raw block.", "work_zero": "G54 front-left corner after flipping, Z0 = boss bottom faces. Large boss X130 Y40, small boss X25 Y40, arm underside Z-5.",
+  "run_order": ["OP100", "OP110", "OP120", "OP125", "OP130", "OP140"],
+  "operations": [
+   {"id": "OP100", "name": "Open bores D30 and D20 from below, Z0 to Z-1.5", "features": ["F02", "F06"], "tool": "T02", "strategy": "linear ramps (2.2 / 3.0 deg) + rough circle + finish circle", "spindle": "S4000 M03", "feed": "ramps F60, circles F200", "depth_of_cut": "1.5 mm (0.5 overlap with S1 Z-23)", "simulator_supported": true, "nc_file": "setup_02_complete.nc"},
+   {"id": "OP110", "name": "Rough arm undersides, window and band Z0 to Z-5", "features": ["F07", "F08", "F09", "F10"], "tool": "T02", "strategy": "mirror of OP50, traversal reversed to keep climb; 2.0 mm left", "spindle": "S4000 M03", "feed": "F200; Z F60 in air", "depth_of_cut": "2 levels of 2.5 mm", "simulator_supported": true, "nc_file": "setup_02_complete.nc"},
+   {"id": "OP120", "name": "R2 fillets arm underside / boss walls", "features": ["F11"], "tool": "T10", "strategy": "full CW circles R36 / R27, tip Z-2 / Z-4 / Z-5", "spindle": "S4000 M03", "feed": "F200; Z F60", "depth_of_cut": "2/2/1 mm, 2.0 radial", "simulator_supported": true, "nc_file": "setup_02_complete.nc"},
+   {"id": "OP125", "name": "Keyway completion Z0 to Z-1.5", "features": ["F03"], "tool": "T03", "strategy": "CCW rectangle, Z move inside opened bore", "spindle": "S4000 M03", "feed": "F150; Z F60", "depth_of_cut": "1.5 mm", "simulator_supported": true, "nc_file": "setup_02_complete.nc"},
+   {"id": "OP130", "name": "Finish outline and window Z0 to Z-5.5 (part separates here)", "features": ["F01", "F05", "F07", "F08", "F09"], "tool": "T03", "strategy": "climb contours at offset 3.0; last level ramped on the lead-in", "spindle": "S4000 M03", "feed": "F150; Z/ramp F60", "depth_of_cut": "Z-2 / Z-4 / Z-5.5", "simulator_supported": true, "nc_file": "setup_02_complete.nc"},
+   {"id": "OP140", "name": "Break sharp edges, remove burrs", "features": ["F13"], "tool": "manual", "strategy": "manual deburring", "spindle": "n/a", "feed": "n/a", "depth_of_cut": "n/a", "simulator_supported": false, "nc_file": null}
+  ]}
+],
+ "assumptions": [
+  "A (105), B (arm centred) and C (both arcs tangent to both bosses) are team answers, not drawing dimensions.",
+  "Arm inner edges are concentric offsets R107 (C115) and R68 (C60).",
+  "Window ends are the boss walls with four R8 blends tangent to wall and arm edge.",
+  "R2 fillets run along the boss walls wherever an arm face meets them; the run-out at tangent points and window corners is whatever the T10 corner leaves.",
+  "Pins: 6 at 30 + k*60 deg on R23; 23 = axis to pin centre, 18 = axis to keyway bottom; pins integral; Z0 = pin tops (unchanged).",
+  "Through features are split between setups: S1 The operations block above was cut off mid-string. It is repeated here in full so the import script gets one valid block, and `setup_01_complete.nc` follows. `setup_02_complete.nc` and `## Open points` come in the next part.
+
+**Updated operation plan (replaces section 2, complete):**
+```json operations
+{"setups": [
+ {"id": "S1", "orientation_and_workholding": "Pins facing +Z. Raw block 170 x 85 x 24 (Al 6061) in a fixture; in MillLab a vise with the whole block height above the jaws.", "work_zero": "G54 X0 Y0 front-left top corner, Z0 = block top = pin tops. Large boss X40 Y40, small boss X145 Y40 (team value 105). Boss tops Z-4, arms Z-9 to Z-19.",
+  "run_order": ["OP10", "OP20", "OP50", "OP60", "OP70", "OP30", "OP40", "OP80", "OP90"],
+  "operations": [
+   {"id": "OP10", "name": "Face block to Z-4 around the pin ring (unchanged)", "features": ["F12", "F04"], "tool": "T02", "strategy": "facing, entry outside the block", "spindle": "S4000 M03", "feed": "F200; Z moves F60 in air", "depth_of_cut": "4.0 mm, one level", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP20", "name": "Bore D30 Z-4 to Z-23 (S1 share of through bore)", "features": ["F02"], "tool": "T02", "strategy": "zigzag linear ramp 1 mm per pass (2.9 deg) + circle R9.8 every 2 mm; finish circle R10 at Z-23", "spindle": "S4000 M03", "feed": "ramps F60, circles F200", "depth_of_cut": "2.0 mm per level, last 1.0; finish 0.2 mm radial", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP30", "name": "Six pins D3.5 x 4 (unchanged)", "features": ["F04", "F12"], "tool": "T03", "strategy": "two climb loops per pin, entries in cleared air", "spindle": "S4000 M03", "feed": "F150; Z F60", "depth_of_cut": "2 x 2.0 mm", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP40", "name": "Keyway width 8, Z-4 to Z-23", "features": ["F03"], "tool": "T03", "strategy": "CCW rectangle per level, Z moves inside the D30 bore", "spindle": "S4000 M03", "feed": "F150; Z F60", "depth_of_cut": "2.0 mm per level, last 1.0", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP45", "name": "Sharp keyway corners (broaching/slotting)", "features": ["F03"], "tool": "none in magazine", "strategy": "secondary operation", "spindle": "n/a", "feed": "n/a", "depth_of_cut": "n/a", "simulator_supported": false, "nc_file": null},
+   {"id": "OP50", "name": "Rough above the arms Z-4 to Z-9", "features": ["F01", "F05", "F07", "F08", "F09", "F10"], "tool": "T02", "strategy": "band loops at outline offset +7 and +13, full circles R37/R28 round the bosses, arcs R110 (C115) and R65 (C60) over the arms, window loop offset 7 + spine arcs R85 (C60) and R90 (C115); 2.0 mm left on all walls", "spindle": "S4000 M03", "feed": "F200; Z F60 in air", "depth_of_cut": "2 levels of 2.5 mm", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP60", "name": "Rough band and window at arm level Z-9 to Z-19", "features": ["F07", "F08", "F09", "F10"], "tool": "T02", "strategy": "band loops +7/+13 (entry outside block); window: linear ramp on chord, loop offset 7 + spines; 2.0 mm left", "spindle": "S4000 M03", "feed": "F200; ramps F60", "depth_of_cut": "3.5 / 3.5 / 3.0 mm", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP70", "name": "Bore D20 Z-4 to Z-23", "features": ["F06"], "tool": "T02", "strategy": "zigzag linear ramp 0.5 mm per pass (3.0 deg) + circle R4.8 every 2 mm; finish circle R5", "spindle": "S4000 M03", "feed": "ramps F60, circles F200", "depth_of_cut": "2.0 mm per level, last 1.0; finish 0.2 radial", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP80", "name": "Finish outer outline and window (R8 corners) Z-4 to Z-19", "features": ["F01", "F05", "F07", "F08", "F09"], "tool": "T03", "strategy": "climb contours at final offset 3.0 (outline CW, window CCW), entries in air", "spindle": "S4000 M03", "feed": "F150; Z F60", "depth_of_cut": "2.0 mm levels (last 1.0), 2.0 mm radial", "simulator_supported": true, "nc_file": "setup_01_complete.nc"},
+   {"id": "OP90", "name": "R2 fillets arm top / boss walls, boss walls Z-4 to Z-9 at arm junctions", "features": ["F11", "F01", "F05"], "tool": "T10", "strategy": "full CW circles tool-centre R36 (D60) and R27 (D42), corner R2 forms the fillet; entry radially from the band", "spindle": "S4000 M03", "feed": "F200; Z F60", "depth_of_cut": "tip Z-6 / Z-8 / Z-9, 2.0 mm radial", "simulator_supported": true, "nc_file": "setup_01_complete.nc"}
+  ]},
+ {"id": "S2", "orientation_and_workholding": "Part turned over about Y (X -> 170 - X), dedicated support fixture protecting S1 features. MillLab starts from a raw block.", "work_zero": "G54 front-left corner after flipping, Z0 = boss bottom faces. Large boss X130 Y40, small boss X25 Y40, arm underside Z-5.",
+  "run_order": ["OP100", "OP110", "OP120", "OP125", "OP130", "OP140"],
+  "operations": [
+   {"id": "OP100", "name": "Open bores D30 and D20 from below, Z0 to Z-1.5", "features": ["F02", "F06"], "tool": "T02", "strategy": "linear ramps (2.2 / 3.0 deg) + rough circle + finish circle", "spindle": "S4000 M03", "feed": "ramps F60, circles F200", "depth_of_cut": "1.5 mm (0.5 overlap with S1 Z-23)", "simulator_supported": true, "nc_file": "setup_02_complete.nc"},
+   {"id": "OP110", "name": "Rough arm undersides, window and band Z0 to Z-5", "features": ["F07", "F08", "F09", "F10"], "tool": "T02", "strategy": "mirror of OP50, traversal reversed to keep climb; 2.0 mm left", "spindle": "S4000 M03", "feed": "F200; Z F60 in air", "depth_of_cut": "2 levels of 2.5 mm", "simulator_supported": true, "nc_file": "setup_02_complete.nc"},
+   {"id": "OP120", "name": "R2 fillets arm underside / boss walls", "features": ["F11"], "tool": "T10", "strategy": "full CW circles R36 / R27, tip Z-2 / Z-4 / Z-5", "spindle": "S4000 M03", "feed": "F200; Z F60", "depth_of_cut": "2/2/1 mm, 2.0 radial", "simulator_supported": true, "nc_file": "setup_02_complete.nc"},
+   {"id": "OP125", "name": "Keyway completion Z0 to Z-1.5", "features": ["F03"], "tool": "T03", "strategy": "CCW rectangle, Z move inside opened bore", "spindle": "S4000 M03", "feed": "F150; Z F60", "depth_of_cut": "1.5 mm", "simulator_supported": true, "nc_file": "setup_02_complete.nc"},
+   {"id": "OP130", "name": "Finish outline and window Z0 to Z-5.5 (part separates here)", "features": ["F01", "F05", "F07", "F08", "F09"], "tool": "T03", "strategy": "climb contours at offset 3.0; last level ramped on the lead-in", "spindle": "S4000 M03", "feed": "F150; Z/ramp F60", "depth_of_cut": "Z-2 / Z-4 / Z-5.5", "simulator_supported": true, "nc_file": "setup_02_complete.nc"},
+   {"id": "OP140", "name": "Break sharp edges, remove burrs", "features": ["F13"], "tool": "manual", "strategy": "manual deburring", "spindle": "n/a", "feed": "n/a", "depth_of_cut": "n/a", "simulator_supported": false, "nc_file": null}
+  ]}
+],
+ "assumptions": [
+  "A (105), B (arm centred) and C (both arcs tangent to both bosses) are team answers, not drawing dimensions.",
+  "Arm inner edges are concentric offsets R107 (C115) and R68 (C60).",
+  "Window ends are the boss walls with four R8 blends tangent to wall and arm edge.",
+  "R2 fillets run along the boss walls wherever an arm face meets them; the run-out at tangent points and window corners is whatever the T10 corner leaves.",
+  "Pins: 6 at 30 + k*60 deg on R23; 23 = axis to pin centre, 18 = axis to keyway bottom; pins integral; Z0 = pin tops (unchanged).",
+  "Through features are split between setups: S1 cuts to Z-23 (1 mm left), S2 opens Z0 to Z-1.5 (0.5 mm overlap). Nothing is cut below the block in either setup.",
+  "T02 roughing leaves 2.0 mm on all walls so the R2 fillet corner is untouched until T10; T03 removes the 2.0 mm at the final offset (no separate spring pass).",
+  "Linear ramps only (G01 XYZ) at the plunge feed F60; helical G02/G03 with Z is not verified in MillLab.",
+  "Tool-centre programming with G40; offsets from approved radii T02 R5, T03 R3, T10 R6 (corner R2).",
+  "No coolant (not in approved data). T01, T04-T09, T11, T12 not used."
+ ]}
+```
+
+## NC programs
+
+```gcode file=setup_01_complete.nc setup=S1 op=ALL
+(APSD-MILLING SETUP S1 - CORRECTION ROUND 1 - SIMULATION-ONLY CANDIDATE - NOT VERIFIED)
+(BLOCK 170X85X24 AL6061, G54 X0 Y0 FRONT-LEFT CORNER, Z0 = BLOCK TOP = PIN TOPS)
+(LARGE BOSS X40 Y40, SMALL BOSS X145 Y40 - CENTRE DISTANCE 105 FROM TEAM, NOT FROM DRAWING)
+(ARC CENTRES R115 X84.829 Y-32.218 / R60 X99.829 Y-27.235 - TANGENCY CONFIRMED BY TEAM)
+(BOSS TOP Z-4, ARM Z-9 TO Z-19 (CENTRED, TEAM), BOSS BOTTOM Z-24 = BLOCK BOTTOM)
+(TOOL CENTRE PATHS, G40. T02 D10 H02, T03 D6 H03, T10 D12 R2 H10)
+(RUN ORDER: T02 OP10 OP20 OP50 OP60 OP70 / T03 OP30 OP40 OP80 / T10 OP90)
+(NOTHING BELOW Z-23 - THROUGH FEATURES ARE OPENED IN SETUP S2)
+G21 G17 G40 G49 G80 G90 G94 (METRIC, XY PLANE, CANCEL COMP/CYCLES, ABS, MM/MIN)
+G54 (WORK OFFSET)
+T02 M06 (END MILL D10 3FL)
+S4000 M03 (SPINDLE CW)
+G00 G43 H02 Z10. (LENGTH COMP, SAFE HEIGHT)
+(=== OP10 FACE TO Z-4 AROUND PIN RING - UNCHANGED, Z MOVE OUTSIDE BLOCK ===)
+G00 X-7. Y3.
+G00 Z1.
+G01 Z-4. F60 (IN AIR OUTSIDE BLOCK)
+G01 X177. F200
+G01 Y9.75
+G01 X-7.
+G01 X3.
+G01 Y70.25
+G01 X9.75
+G01 Y9.75
+G01 Y70.25
+G01 X-7.
+G01 X177.
+G01 Y76.25
+G01 X-7.
+G01 Y82.
+G01 X177.
+G01 Y63.75
+G01 X70.25
+G01 Y57.75
+G01 X177.
+G01 Y51.75
+G01 X70.25
+G01 Y45.75
+G01 X177.
+G01 Y39.75
+G01 X70.25
+G01 Y33.75
+G01 X177.
+G01 Y27.75
+G01 X70.25
+G01 Y21.75
+G01 X177.
+G01 Y15.75
+G01 X70.25
+G01 X70.75 Y40.
+G03 X70.75 Y40. I-30.75 J0 (RING OUTSIDE PINS)
+G01 X40. Y40. (SLOT BETWEEN PINS 1 AND 6)
+G01 X48.
+G03 X48. Y40. I-8. J0
+G01 X55.75
+G03 X55.75 Y40. I-15.75 J0 (RING INSIDE PINS)
+G00 Z10.
+(=== OP20 BORE D30 Z-4 TO Z-23 - ZIGZAG RAMP 1 MM PER PASS 2.9 DEG, CIRCLE R9.8 EVERY 2 MM ===)
+G00 X49.8 Y40.
+G00 Z1.
+G01 Z-4. F60 (DOWN TO BOSS TOP IN AIR)
+G01 X30.2 Z-5. (RAMP)
+G01 X49.8 Z-6. (RAMP)
+G03 X49.8 Y40. I-9.8 J0 F200 (CLIMB)
+G01 X30.2 Z-7. F60
+G01 X49.8 Z-8.
+G03 X49.8 Y40. I-9.8 J0 F200
+G01 X30.2 Z-9. F60
+G01 X49.8 Z-10.
+G03 X49.8 Y40. I-9.8 J0 F200
+G01 X30.2 Z-11. F60
+G01 X49.8 Z-12.
+G03 X49.8 Y40. I-9.8 J0 F200
+G01 X30.2 Z-13. F60
+G01 X49.8 Z-14.
+G03 X49.8 Y40. I-9.8 J0 F200
+G01 X30.2 Z-15. F60
+G01 X49.8 Z-16.
+G03 X49.8 Y40. I-9.8 J0 F200
+G01 X30.2 Z-17. F60
+G01 X49.8 Z-18.
+G03 X49.8 Y40. I-9.8 J0 F200
+G01 X30.2 Z-19. F60
+G01 X49.8 Z-20.
+G03 X49.8 Y40. I-9.8 J0 F200
+G01 X30.2 Z-21. F60
+G01 X49.8 Z-22.
+G03 X49.8 Y40. I-9.8 J0 F200
+G01 X30.2 Z-23. F60 (LAST RAMP, 1 MM LEFT FOR S2)
+G01 X49.8 F200
+G03 X49.8 Y40. I-9.8 J0
+G01 X50. (FINISH D30 FULL DEPTH)
+G03 X50. Y40. I-10. J0
+G01 X40.
+G00 Z10.
+(=== OP50 ROUGH ABOVE ARMS Z-4 TO Z-9, LEVEL 1 Z-6.5, 2 MM LEFT ON WALLS ===)
+G00 X84.829 Y95.782
+G00 Z1.
+G01 Z-6.5 F60 (OUTSIDE BLOCK, AIR)
+G01 Y89.782 F200 (BAND LOOP +7: R122 / R28 / R53 / R37)
+G02 X162.923 Y61.512 I0 J-122.
+G02 X162.923 Y61.512 I-17.923 J-21.512 (FULL CIRCLE R28 SMALL BOSS)
+G02 X129.385 Y16.758 I-17.923 J-21.512
+G03 X64.596 Y12.359 I-29.556 J-43.993
+G02 X20.486 Y71.436 I-24.596 J27.641
+G02 X20.486 Y71.436 I19.514 J-31.436 (FULL CIRCLE R37 LARGE BOSS)
+G02 X84.829 Y89.782 I64.343 J-103.654
+G01 Y95.782 (BAND LOOP +13: R128 / R34 / R47 / R43)
+G02 X166.764 Y66.121 I0 J-128.
+G02 X126.039 Y11.778 I-21.764 J-26.121
+G03 X68.585 Y7.877 I-26.21 J-39.013
+G02 X17.322 Y76.534 I-28.585 J32.123
+G02 X84.829 Y95.782 I67.507 J-108.752
+G01 X55.223 Y73.723 (TO ARM STRIP ARCS)
+G02 X134.469 Y65.944 I29.606 J-105.941 (R110 OVER OUTER ARM)
+G03 X117.389 Y35.348 I10.531 J-25.944 (ALONG R28)
+G03 X76.406 Y33.398 I-17.56 J-62.583 (R65 OVER INNER ARM)
+G03 X74.312 Y53.845 I-36.406 J6.602 (ALONG R37 TO WINDOW)
+G02 X76.618 Y45.301 I-34.312 J-13.845 (WINDOW LOOP OFFSET 7)
+G03 X77.9 Y44.488 I0.99 J0.143
+G02 X116.595 Y45.867 I21.929 J-71.723
+G03 X117.79 Y46.606 I0.224 J0.975
+G02 X123.902 Y58.408 I27.21 J-6.606
+G03 X123.535 Y59.988 I-0.754 J0.657
+G03 X68.107 Y66.374 I-38.706 J-92.206
+G03 X67.53 Y64.72 I0.167 J-0.986
+G02 X74.312 Y53.845 I-27.53 J-24.72
+G02 X121.353 Y54.995 I25.517 J-81.08 (SPINE R85 ABOUT C60)
+G03 X119.229 Y50.948 I23.647 J-14.995
+G03 X72.871 Y56.984 I-34.4 J-83.166 (SPINE R90 ABOUT C115)
+G02 X74.312 Y53.845 I-32.871 J-16.984
+G00 Z10.
+(=== OP50 LEVEL 2 Z-9 = ARM TOP ===)
+G00 X84.829 Y95.782
+G00 Z1.
+G01 Z-9. F60
+G01 Y89.782 F200
+G02 X162.923 Y61.512 I0 J-122.
+G02 X162.923 Y61.512 I-17.923 J-21.512
+G02 X129.385 Y16.758 I-17.923 J-21.512
+G03 X64.596 Y12.359 I-29.556 J-43.993
+G02 X20.486 Y71.436 I-24.596 J27.641
+G02 X20.486 Y71.436 I19.514 J-31.436
+G02 X84.829 Y89.782 I64.343 J-103.654
+G01 Y95.782
+G02 X166.764 Y66.121 I0 J-128.
+G02 X126.039 Y11.778 I-21.764 J-26.121
+G03 X68.585 Y7.877 I-26.21 J-39.013
+G02 X17.322 Y76.534 I-28.585 J32.123
+G02 X84.829 Y95.782 I67.507 J-108.752
+G01 X55.223 Y73.723
+G02 X134.469 Y65.944 I29.606 J-105.941
+G03 X117.389 Y35.348 I10.531 J-25.944
+G03 X76.406 Y33.398 I-17.56 J-62.583
+G03 X74.312 Y53.845 I-36.406 J6.602
+G02 X76.618 Y45.301 I-34.312 J-13.845
+G03 X77.9 Y44.488 I0.99 J0.143
+G02 X116.595 Y45.867 I21.929 J-71.723
+G03 X117.79 Y46.606 I0.224 J0.975
+G02 X123.902 Y58.408 I27.21 J-6.606
+G03 X123.535 Y59.988 I-0.754 J0.657
+G03 X68.107 Y66.374 I-38.706 J-92.206
+G03 X67.53 Y64.72 I0.167 J-0.986
+G02 X74.312 Y53.845 I-27.53 J-24.72
+G02 X121.353 Y54.995 I25.517 J-81.08
+G03 X119.229 Y50.948 I23.647 J-14.995
+G03 X72.871 Y56.984 I-34.4 J-83.166
+G02 X74.312 Y53.845 I-32.871 J-16.984
+G00 Z10.
+(=== OP60 BAND LOOPS Z-9 TO Z-19 - ENTRY OUTSIDE BLOCK, NO FULL CIRCLES AT ARM LEVEL ===)
+G00 X84.829 Y95.782
+G00 Z1.
+G01 Z-12.5 F60 (AIR OUTSIDE BLOCK)
+G01 Y89.782 F200
+G02 X162.923 Y61.512 I0 J-122.
+G02 X129.385 Y16.758 I-17.923 J-21.512
+G03 X64.596 Y12.359 I-29.556 J-43.993
+G02 X20.486 Y71.436 I-24.596 J27.641
+G02 X84.829 Y89.782 I64.343 J-103.654
+G01 Y95.782
+G02 X166.764 Y66.121 I0 J-128.
+G02 X126.039 Y11.778 I-21.764 J-26.121
+G03 X68.585 Y7.877 I-26.21 J-39.013
+G02 X17.322 Y76.534 I-28.585 J32.123
+G02 X84.829 Y95.782 I67.507 J-108.752
+G01 Z-16. F60 (AIR OUTSIDE BLOCK)
+G01 Y89.782 F200
+G02 X162.923 Y61.512 I0 J-122.
+G02 X129.385 Y16.758 I-17.923 J-21.512
+G03 X64.596 Y12.359 I-29.556 J-43.993
+G02 X20.486 Y71.436 I-24.596 J27.641
+G02 X84.829 Y89.782 I64.343 J-103.654
+G01 Y95.782
+G02 X166.764 Y66.121 I0 J-128.
+G02 X126.039 Y11.778 I-21.764 J-26.121
+G03 X68.585 Y7.877 I-26.21 J-39.013
+G02 X17.322 Y76.534 I-28.585 J32.123
+G02 X84.829 Y95.782 I67.507 J-108.752
+G01 Z-19. F60 (AIR OUTSIDE BLOCK)
+G01 Y89.782 F200
+G02 X162.923 Y61.512 I0 J-122.
+G02 X129.385 Y16.758 I-17.923 J-21.512
+G03 X64.596 Y12.359 I-29.556 J-43.993
+G02 X20.486 Y71.436 I-24.596 J27.641
+G02 X84.829 Y89.782 I64.343 J-103.654
+G01 Y95.782
+G02 X166.764 Y66.121 I0 J-128.
+G02 X126.039 Y11.778 I-21.764 J-26.121
+G03 X68.585 Y7.877 I-26.21 J-39.013
+G02 X17.322 Y76.534 I-28.585 J32.123
+G02 X84.829 Y95.782 I67.507 J-108.752
+G00 Z10.
+(=== OP60 WINDOW Z-9 TO Z-19 - LINEAR RAMP ON CHORD X1-X2, THEN LOOP OFFSET 7 + SPINES ===)
+G00 X74.312 Y53.845
+G00 Z1.
+G01 Z-9. F60 (AIR - WINDOW OPEN TO Z-9 FROM OP50)
+G01 X121.353 Y54.995 Z-10.75 (RAMP 2.1 DEG)
+G01 X74.312 Y53.845 Z-12.5 (RAMP)
+G02 X76.618 Y45.301 I-34.312 J-13.845 F200
+G03 X77.9 Y44.488 I0.99 J0.143
+G02 X116.595 Y45.867 I21.929 J-71.723
+G03 X117.79 Y46.606 I0.224 J0.975
+G02 X123.902 Y58.408 I27.21 J-6.606
+G03 X123.535 Y59.988 I-0.754 J0.657
+G03 X68.107 Y66.374 I-38.706 J-92.206
+G03 X67.53 Y64.72 I0.167 J-0.986
+G02 X74.312 Y53.845 I-27.53 J-24.72
+G02 X121.353 Y54.995 I25.517 J-81.08
+G03 X119.229 Y50.948 I23.647 J-14.995
+G03 X72.871 Y56.984 I-34.4 J-83.166
+G02 X74.312 Y53.845 I-32.871 J-16.984
+G01 X121.353 Y54.995 Z-14.25 F60 (RAMP)
+G01 X74.312 Y53.845 Z-16.
+G02 X76.618 Y45.301 I-34.312 J-13.845 F200
+G03 X77.9 Y44.488 I0.99 J0.143
+G02 X116.595 Y45.867 I21.929 J-71.723
+G03 X117.79 Y46.606 I0.224 J0.975
+G02 X123.902 Y58.408 I27.21 J-6.606
+G03 X123.535 Y59.988 I-0.754 J0.657
+G03 X68.107 Y66.374 I-38.706 J-92.206
+G03 X67.53 Y64.72 I0.167 J-0.986
+G02 X74.312 Y53.845 I-27.53 J-24.72
+G02 X121.353 Y54.995 I25.517 J-81.08
+G03 X119.229 Y50.948 I23.647 J-14.995
+G03 X72.871 Y56.984 I-34.4 J-83.166
+G02 X74.312 Y53.845 I-32.871 J-16.984
+G01 X121.353 Y54.995 Z-17.5 F60 (RAMP)
+G01 X74.312 Y53.845 Z-19.
+G02 X76.618 Y45.301 I-34.312 J-13.845 F200
+G03 X77.9 Y44.488 I0.99 J0.143
+G02 X116.595 Y45.867 I21.929 J-71.723
+G03 X117.79 Y46.606 I0.224 J0.975
+G02 X123.902 Y58.408 I27.21 J-6.606
+G03 X123.535 Y59.988 I-0.754 J0.657
+G03 X68.107 Y66.374 I-38.706 J-92.206
+G03 X67.53 Y64.72 I0.167 J-0.986
+G02 X74.312 Y53.845 I-27.53 J-24.72
+G02 X121.353 Y54.995 I25.517 J-81.08
+G03 X119.229 Y50.948 I23.647 J-14.995
+G03 X72.871 Y56.984 I-34.4 J-83.166
+G02 X74.312 Y53.845 I-32.871 J-16.984
+G00 Z10.
+(=== OP70 BORE D20 Z-4 TO Z-23 - ZIGZAG RAMP 0.5 MM PER PASS 3.0 DEG, CIRCLE R4.8 EVERY 2 MM ===)
+G00 X149.8 Y40.
+G00 Z1.
+G01 Z-4. F60 (DOWN TO BOSS TOP IN AIR)
+G01 X140.2 Z-4.5
+G01 X149.8 Z-5.
+G01 X140.2 Z-5.5
+G01 X149.8 Z-6.
+G03 X149.8 Y40. I-4.8 J0 F200
+G01 X140.2 Z-6.5 F60
+G01 X149.8 Z-7.
+G01 X140.2 Z-7.5
+G01 X149.8 Z-8.
+G03 X149.8 Y40. I-4.8 J0 F200
+G01 X140.2 Z-8.5 F60
+G01 X149.8 Z-9.
+G01 X140.2 Z-9.5
+G01 X149.8 Z-10.
+G03 X149.8 Y40. I-4.8 J0 F200
+G01 X140.2 Z-10.5 F60
+G01 X149.8 Z-11.
+G01 X140.2 Z-11.5
+G01 X149.8 Z-12.
+G03 X149.8 Y40. I-4.8 J0 F200
+G01 X140.2 Z-12.5 F60
+G01 X149.8 Z-13.
+G01 X140.2 Z-13.5
+G01 X149.8 Z-14.
+G03 X149.8 Y40. I-4.8 J0 F200
+G01 X140.2 Z-14.5 F60
+G01 X149.8 Z-15.
+G01 X140.2 Z-15.5
+G01 X149.8 Z-16.
+G03 X149.8 Y40. I-4.8 J0 F200
+G01 X140.2 Z-16.5 F60
+G01 X149.8 Z-17.
+G01 X140.2 Z-17.5
+G01 X149.8 Z-18.
+G03 X149.8 Y40. I-4.8 J0 F200
+G01 X140.2 Z-18.5 F60
+G01 X149.8 Z-19.
+G01 X140.2 Z-19.5
+G01 X149.8 Z-20.
+G03 X149.8 Y40. I-4.8 J0 F200
+G01 X140.2 Z-20.5 F60
+G01 X149.8 Z-21.
+G01 X140.2 Z-21.5
+G01 X149.8 Z-22.
+G03 X149.8 Y40. I-4.8 J0 F200
+G01 X140.2 Z-22.5 F60
+G01 X149.8 Z-23. (1 MM LEFT FOR S2)
+G03 X149.8 Y40. I-4.8 J0 F200
+G01 X150. (FINISH D20 FULL DEPTH)
+G03 X150. Y40. I-5. J0
+G01 X145.
+G00 Z10.
+(=== TOOL CHANGE T02 -> T03 ===)
+M05
+G49
+T03 M06 (END MILL D6)
+S4000 M03
+G00 G43 H03 Z10.
+(=== OP30 PINS D3.5 X 4 - UNCHANGED, ENTRIES IN CLEARED AIR ===)
+(PIN 1)
+G00 X68.579 Y56.5
+G00 Z1.
+G01 Z-2. F60
+G02 X68.579 Y56.5 I-8.66 J-5. F150
+G01 X64.032 Y53.875
+G02 X64.032 Y53.875 I-4.114 J-2.375
+G01 X68.579 Y56.5
+G01 Z-4. F60
+G02 X68.579 Y56.5 I-8.66 J-5. F150
+G01 X64.032 Y53.875
+G02 X64.032 Y53.875 I-4.114 J-2.375
+G00 Z10.
+(PIN 2)
+G00 X40. Y73.
+G00 Z1.
+G01 Z-2. F60
+G02 X40. Y73. I0 J-10. F150
+G01 X40. Y67.75
+G02 X40. Y67.75 I0 J-4.75
+G01 X40. Y73.
+G01 Z-4. F60
+G02 X40. Y73. I0 J-10. F150
+G01 X40. Y67.75
+G02 X40. Y67.75 I0 J-4.75
+G00 Z10.
+(PIN 3)
+G00 X11.421 Y56.5
+G00 Z1.
+G01 Z-2. F60
+G02 X11.421 Y56.5 I8.66 J-5. F150
+G01 X15.968 Y53.875
+G02 X15.968 Y53.875 I4.114 J-2.375
+G01 X11.421 Y56.5
+G01 Z-4. F60
+G02 X11.421 Y56.5 I8.66 J-5. F150
+G01 X15.968 Y53.875
+G02 X15.968 Y53.875 I4.114 J-2.375
+G00 Z10.
+(PIN 4)
+G00 X11.421 Y23.5
+G00 Z1.
+G01 Z-2. F60
+G02 X11.421 Y23.5 I8.66 J5. F150
+G01 X15.968 Y26.125
+G02 X15.968 Y26.125 I4.114 J2.375
+G01 X11.421 Y23.5
+G01 Z-4. F60
+G02 X11.421 Y23.5 I8.66 J5. F150
+G01 X15.968 Y26.125
+G02 X15.968 Y26.125 I4.114 J2.375
+G00 Z10.
+(PIN 5)
+G00 X40. Y7.
+G00 Z1.
+G01 Z-2. F60
+G02 X40. Y7. I0 J10. F150
+G01 X40. Y12.25
+G02 X40. Y12.25 I0 J4.75
+G01 X40. Y7.
+G01 Z-4. F60
+G02 X40. Y7. I0 J10. F150
+G01 X40. Y12.25
+G02 X40. Y12.25 I0 J4.75
+G00 Z10.
+(PIN 6)
+G00 X68.579 Y23.5
+G00 Z1.
+G01 Z-2. F60
+G02 X68.579 Y23.5 I-8.66 J5. F150
+G01 X64.032 Y26.125
+G02 X64.032 Y26.125 I-4.114 J2.375
+G01 X68.579 Y23.5
+G01 Z-4. F60
+G02 X68.579 Y23.5 I-8.66 J5. F150
+G01 X64.032 Y26.125
+G02 X64.032 Y26.125 I-4.114 J2.375
+G00 Z10.
+(=== OP40 KEYWAY W8 Z-4 TO Z-23 - Z MOVES INSIDE THE D30 BORE (AIR) ===)
+G00 X41. Y50.
+G00 Z1.
+G01 Z-6. F60
+G01 Y55. F150
+G01 X39.
+G01 Y50.
+G01 X41.
+G01 Z-8. F60
+G01 Y55. F150
+G01 X39.
+G01 Y50.
+G01 X41.
+G01 Z-10. F60
+G01 Y55. F150
+G01 X39.
+G01 Y50.
+G01 X41.
+G01 Z-12. F60
+G01 Y55. F150
+G01 X39.
+G01 Y50.
+G01 X41.
+G01 Z-14. F60
+G01 Y55. F150
+G01 X39.
+G01 Y50.
+G01 X41.
+G01 Z-16. F60
+G01 Y55. F150
+G01 X39.
+G01 Y50.
+G01 X41.
+G01 Z-18. F60
+G01 Y55. F150
+G01 X39.
+G01 Y50.
+G01 X41.
+G01 Z-20. F60
+G01 Y55. F150
+G01 X39.
+G01 Y50.
+G01 X41.
+G01 Z-22. F60
+G01 Y55. F150
+G01 X39.
+G01 Y50.
+G01 X41.
+G01 Z-23. F60
+G01 Y55. F150
+G01 X39.
+G01 Y50.
+G01 X41.
+G00 Z10.
+(=== OP80 FINISH OUTER OUTLINE Z-4 TO Z-19 - OFFSET 3, CW CLIMB, ENTRY OUTSIDE BLOCK ===)
+G00 X84.829 Y95.
+G00 Z1.
+G01 Z-6. F60
+G01 Y85.782 F150
+G02 X160.363 Y58.439 I0 J-118.
+G02 X131.616 Y20.079 I-15.363 J-18.439
+G03 X61.937 Y15.347 I-31.787 J-47.314
+G02 X22.596 Y68.037 I-21.937 J24.653
+G02 X84.829 Y85.782 I62.233 J-100.255
+G01 Y95.
+G01 Z-8. F60
+G01 Y85.782 F150
+G02 X160.363 Y58.439 I0 J-118.
+G02 X131.616 Y20.079 I-15.363 J-18.439
+G03 X61.937 Y15.347 I-31.787 J-47.314
+G02 X22.596 Y68.037 I-21.937 J24.653
+G02 X84.829 Y85.782 I62.233 J-100.255
+G01 Y95.
+G01 Z-10. F60
+G01 Y85.782 F150
+G02 X160.363 Y58.439 I0 J-118.
+G02 X131.616 Y20.079 I-15.363 J-18.439
+G03 X61.937 Y15.347 I-31.787 J-47.314
+G02 X22.596 Y68.037 I-21.937 J24.653
+G02 X84.829 Y85.782 I62.233 J-100.255
+G01 Y95.
+G01 Z-12. F60
+G01 Y85.782 F150
+G02 X160.363 Y58.439 I0 J-118.
+G02 X131.616 Y20.079 I-15.363 J-18.439
+G03 X61.937 Y15.347 I-31.787 J-47.314
+G02 X22.596 Y68.037 I-21.937 J24.653
+G02 X84.829 Y85.782 I62.233 J-100.255
+G01 Y95.
+G01 Z-14. F60
+G01 Y85.782 F150
+G02 X160.363 Y58.439 I0 J-118.
+G02 X131.616 Y20.079 I-15.363 J-18.439
+G03 X61.937 Y15.347 I-31.787 J-47.314
+G02 X22.596 Y68.037 I-21.937 J24.653
+G02 X84.829 Y85.782 I62.233 J-100.255
+G01 Y95.
+G01 Z-16. F60
+G01 Y85.782 F150
+G02 X160.363 Y58.439 I0 J-118.
+G02 X131.616 Y20.079 I-15.363 J-18.439
+G03 X61.937 Y15.347 I-31.787 J-47.314
+G02 X22.596 Y68.037 I-21.937 J24.653
+G02 X84.829 Y85.782 I62.233 J-100.255
+G01 Y95.
+G01 Z-18. F60
+G01 Y85.782 F150
+G02 X160.363 Y58.439 I0 J-118.
+G02 X131.616 Y20.079 I-15.363 J-18.439
+G03 X61.937 Y15.347 I-31.787 J-47.314
+G02 X22.596 Y68.037 I-21.937 J24.653
+G02 X84.829 Y85.782 I62.233 J-100.255
+G01 Y95.
+G01 Z-19. F60 (ARM BOTTOM LEVEL)
+G01 Y85.782 F150
+G02 X160.363 Y58.439 I0 J-118.
+G02 X131.616 Y20.079 I-15.363 J-18.439
+G03 X61.937 Y15.347 I-31.787 J-47.314
+G02 X22.596 Y68.037 I-21.937 J24.653
+G02 X84.829 Y85.782 I62.233 J-100.255
+G01 Y95.
+G00 Z10.
+(=== OP80 FINISH WINDOW Z-4 TO Z-19 - OFFSET 3, R5 CENTRE PATH = R8 CORNERS, CCW CLIMB, ENTRY IN WINDOW AIR ===)
+G00 X95. Y57.
+G00 Z1.
+G01 Z-6. F60
+G01 Y71.284 F150
+G03 X67.438 Y70.318 I-10.171 J-103.502
+G03 X64.554 Y62.048 I0.836 J-4.93
+G02 X72.66 Y44.728 I-24.554 J-22.048
+G03 X79.07 Y40.663 I4.948 J0.716
+G02 X115.701 Y41.968 I20.759 J-67.898
+G03 X121.677 Y45.662 I1.118 J4.874
+G02 X126.916 Y55.778 I23.323 J-5.662
+G03 X125.083 Y63.676 I-3.768 J3.287
+G03 X95. Y71.284 I-40.254 J-95.894
+G01 Y57.
+G01 Z-8. F60
+G01 Y71.284 F150
+G03 X67.438 Y70.318 I-10.171 J-103.502
+G03 X64.554 Y62.048 I0.836 J-4.93
+G02 X72.66 Y44.728 I-24.554 J-22.048
+G03 X79.07 Y40.663 I4.948 J0.716
+G02 X115.701 Y41.968 I20.759 J-67.898
+G03 X121.677 Y45.662 I1.118 J4.874
+G02 X126.916 Y55.778 I23.323 J-5.662
+G03 X125.083 Y63.676 I-3.768 J3.287
+G03 X95. Y71.284 I-40.254 J-95.894
+G01 Y57.
+G01 Z-10. F60
+G01 Y71.284 F150
+G03 X67.438 Y70.318 I-10.171 J-103.502
+G03 X64.554 Y62.048 I0.836 J-4.93
+G02 X72.66 Y44.728 I-24.554 J-22.048
+G03 X79.07 Y40.663 I4.948 J0.716
+G02 X115.701 Y41.968 I20.759 J-67.898
+G03 X121.677 Y45.662 I1.118 J4.874
+G02 X126.916 Y55.778 I23.323 J-5.662
+G03 X125.083 Y63.676 I-3.768 J3.287
+G03 X95. Y71.284 I-40.254 J-95.894
+G01 Y57.
+G01 Z-12. F60
+G01 Y71.284 F150
+G03 X67.438 Y70.318 I-10.171 J-103.502
+G03 X64.554 Y62.048 I0.836 J-4.93
+G02 X72.66 Y44.728 I-24.554 J-22.048
+G03 X79.07 Y40.663 I4.948 J0.716
+G02 X115.701 Y41.968 I20.759 J-67.898
+G03 X121.677 Y45.662 I1.118 J4.874
+G02 X126.916 Y55.778 I23.323 J-5.662
+G03 X125.083 Y63.676 I-3.768 J3.287
+G03 X95. Y71.284 I-40.254 J-95.894
+G01 Y57.
+G01 Z-14. F60
+G01 Y71.284 F150
+G03 X67.438 Y70.318 I-10.171 J-103.502
+G03 X64.554 Y62.048 I0.836 J-4.93
+G02 X72.66 Y44.728 I-24.554 J-22.048
+G03 X79.07 Y40.663 I4.948 J0.716
+G02 X115.701 Y41.968 I20.759 J-67.898
+G03 X121.677 Y45.662 I1.118 J4.874
+G02 X126.916 Y55.778 I23.323 J-5.662
+G03 X125.083 Y63.676 I-3.768 J3.287
+G03 X95. Y71.284 I-40.254 J-95.894
+G01 Y57.
+G01 Z-16. F60
+G01 Y71.284 F150
+G03 X67.438 Y70.318 I-10.171 J-103.502
+G03 X64.554 Y62.048 I0.836 J-4.93
+G02 X72.66 Y44.728 I-24.554 J-22.048
+G03 X79.07 Y40.663 I4.948 J0.716
+G02 X115.701 Y41.968 I20.759 J-67.898
+G03 X121.677 Y45.662 I1.118 J4.874
+G02 X126.916 Y55.778 I23.323 J-5.662
+G03 X125.083 Y63.676 I-3.768 J3.287
+G03 X95. Y71.284 I-40.254 J-95.894
+G01 Y57.
+G01 Z-18. F60
+G01 Y71.284 F150
+G03 X67.438 Y70.318 I-10.171 J-103.502
+G03 X64.554 Y62.048 I0.836 J-4.93
+G02 X72.66 Y44.728 I-24.554 J-22.048
+G03 X79.07 Y40.663 I4.948 J0.716
+G02 X115.701 Y41.968 I20.759 J-67.898
+G03 X121.677 Y45.662 I1.118 J4.874
+G02 X126.916 Y55.778 I23.323 J-5.662
+G03 X125.083 Y63.676 I-3.768 J3.287
+G03 X95. Y71.284 I-40.254 J-95.894
+G01 Y57.
+G01 Z-19. F60
+G01 Y71.284 F150
+G03 X67.438 Y70.318 I-10.171 J-103.502
+G03 X64.554 Y62.048 I0.836 J-4.93
+G02 X72.66 Y44.728 I-24.554 J-22.048
+G03 X79.07 Y40.663 I4.948 J0.716
+G02 X115.701 Y41.968 I20.759 J-67.898
+G03 X121.677 Y45.662 I1.118 J4.874
+G02 X126.916 Y55.778 I23.323 J-5.662
+G03 X125.083 Y63.676 I-3.768 J3.287
+G03 X95. Y71.284 I-40.254 J-95.894
+G01 Y57.
+G00 Z10.
+(=== TOOL CHANGE T03 -> T10 ===)
+M05
+G49
+T10 M06 (BULL-NOSE D12 R2)
+S4000 M03
+G00 G43 H10 Z10.
+(=== OP90 R2 FILLETS ARM TOP + BOSS WALLS Z-4 TO Z-9 - CIRCLE R36 ROUND D60 ===)
+G00 X0. Y40. (R40 ON FREE SIDE, BAND AIR)
+G00 Z1.
+G01 Z-6. F60
+G01 X4. F200 (RADIAL ENTRY TO R36)
+G02 X4. Y40. I36. J0
+G01 X0.
+G01 Z-8. F60
+G01 X4. F200
+G02 X4. Y40. I36. J0
+G01 X0.
+G01 Z-9. F60 (TIP AT ARM TOP - CORNER R2 FORMS FILLET)
+G01 X4. F200
+G02 X4. Y40. I36. J0
+G01 X0.
+G00 Z10.
+(=== OP90 CIRCLE R27 ROUND D42 ===)
+G00 X176. Y40. (OUTSIDE BLOCK)
+G00 Z1.
+G01 Z-6. F60
+G01 X172. F200
+G02 X172. Y40. I-27. J0
+G01 X176.
+G01 Z-8. F60
+G01 X172. F200
+G02 X172. Y40. I-27. J0
+G01 X176.
+G01 Z-9. F60
+G01 X172. F200
+G02 X172. Y40. I-27. J0
+G01 X176.
+G00 Z10.
+(=== END S1 ===)
+M05
+G49
+M30
+```
+
+The next part has `setup_02_complete.nc` (OP100–OP130, all S2 coordinates mirrored as X' = 170 − X) and `## Open points`.
+
+## NC programs (continued)
+
+```gcode file=setup_02_complete.nc setup=S2 op=ALL
+(APSD-MILLING SETUP S2 - CORRECTION ROUND 1 - SIMULATION-ONLY CANDIDATE - NOT VERIFIED)
+(PART TURNED OVER ABOUT Y: X' = 170 - X, Y UNCHANGED. G54 FRONT-LEFT CORNER AFTER FLIP)
+(Z0 = BOSS BOTTOM FACES = RAW BLOCK TOP IN MILLLAB. ARM UNDERSIDE Z-5, ARM TOP Z-15)
+(LARGE BOSS X130 Y40, SMALL BOSS X25 Y40 - CENTRE DISTANCE 105 FROM TEAM)
+(ARC CENTRES R115 X85.171 Y-32.218 / R60 X70.171 Y-27.235)
+(S1 PATHS MIRRORED AND TRAVERSED IN REVERSE ORDER TO KEEP CLIMB MILLING)
+(TOOL CENTRE PATHS, G40. T02 D10 H02, T10 D12 R2 H10, T03 D6 H03)
+(RUN ORDER: T02 OP100 OP110 / T10 OP120 / T03 OP125 OP130 - PART SEPARATES IN OP130)
+(MILLLAB STARTS FROM A RAW BLOCK: S1 FEATURES ARE NOT SHOWN IN THIS RUN)
+G21 G17 G40 G49 G80 G90 G94 (METRIC, XY PLANE, CANCEL COMP/CYCLES, ABS, MM/MIN)
+G54 (WORK OFFSET S2)
+T02 M06 (END MILL D10 3FL)
+S4000 M03 (SPINDLE CW)
+G00 G43 H02 Z10. (LENGTH COMP, SAFE HEIGHT)
+(=== OP100 OPEN D30 BORE Z0 TO Z-1.5 (0.5 OVERLAP WITH S1 Z-23) - LINEAR RAMP 2.2 DEG ===)
+G00 X139.8 Y40.
+G00 Z1.
+G01 Z0. F60 (TO BOSS BOTTOM FACE, AIR ABOVE)
+G01 X120.2 Z-0.75 (RAMP)
+G01 X139.8 Z-1.5 (RAMP)
+G03 X139.8 Y40. I-9.8 J0 F200 (ROUGH CIRCLE, CLIMB)
+G01 X140.
+G03 X140. Y40. I-10. J0 (FINISH D30)
+G01 X130.
+G00 Z10.
+(=== OP100 OPEN D20 BORE Z0 TO Z-1.5 - LINEAR RAMP 0.5 MM PER PASS 3.0 DEG ===)
+G00 X29.8 Y40.
+G00 Z1.
+G01 Z0. F60
+G01 X20.2 Z-0.5 (RAMP)
+G01 X29.8 Z-1.
+G01 X20.2 Z-1.5
+G01 X29.8 F200
+G03 X29.8 Y40. I-4.8 J0 (ROUGH CIRCLE)
+G01 X30.
+G03 X30. Y40. I-5. J0 (FINISH D20)
+G01 X25.
+G00 Z10.
+(=== OP110 ROUGH ARM UNDERSIDES Z0 TO Z-5, LEVEL 1 Z-2.5, 2 MM LEFT ON WALLS ===)
+G00 X85.171 Y95.782
+G00 Z1.
+G01 Z-2.5 F60 (OUTSIDE BLOCK, AIR)
+G01 Y89.782 F200 (BAND LOOP +7: R122 / R37 / R53 / R28)
+G02 X149.514 Y71.436 I0 J-122.
+G02 X149.514 Y71.436 I-19.514 J-31.436 (FULL CIRCLE R37 LARGE BOSS)
+G02 X105.404 Y12.359 I-19.514 J-31.436
+G03 X40.615 Y16.758 I-35.233 J-39.594
+G02 X7.077 Y61.512 I-15.615 J23.242
+G02 X7.077 Y61.512 I17.923 J-21.512 (FULL CIRCLE R28 SMALL BOSS)
+G02 X85.171 Y89.782 I78.094 J-93.73
+G01 Y95.782 (BAND LOOP +13: R128 / R43 / R47 / R34)
+G02 X152.678 Y76.534 I0 J-128.
+G02 X101.415 Y7.877 I-22.678 J-36.534
+G03 X43.961 Y11.778 I-31.244 J-35.112
+G02 X3.236 Y66.121 I-18.961 J28.222
+G02 X85.171 Y95.782 I81.935 J-98.339
+G01 X114.777 Y73.723 (TO ARM STRIP ARCS)
+G03 X35.531 Y65.944 I-29.606 J-105.941 (R110 UNDER OUTER ARM)
+G02 X52.611 Y35.348 I-10.531 J-25.944 (ALONG R28)
+G02 X93.594 Y33.398 I17.56 J-62.583 (R65 UNDER INNER ARM)
+G02 X95.688 Y53.845 I36.406 J6.602 (ALONG R37 TO WINDOW)
+G02 X102.47 Y64.72 I34.312 J-13.845 (WINDOW LOOP OFFSET 7, CCW CLIMB)
+G03 X101.893 Y66.374 I-0.744 J0.668
+G03 X46.465 Y59.988 I-16.722 J-98.592
+G03 X46.098 Y58.408 I0.387 J-0.923
+G02 X52.21 Y46.606 I-21.098 J-18.408
+G03 X53.405 Y45.867 I0.971 J0.236
+G02 X92.1 Y44.488 I16.766 J-73.102
+G03 X93.382 Y45.301 I0.292 J0.956
+G02 X95.688 Y53.845 I36.618 J-5.301
+G02 X97.129 Y56.984 I34.312 J-13.845 (TO SPINE START)
+G03 X50.771 Y50.948 I-11.958 J-89.202 (SPINE R90 ABOUT C115)
+G03 X48.647 Y54.995 I-25.771 J-10.948
+G02 X95.688 Y53.845 I21.524 J-82.23 (SPINE R85 ABOUT C60)
+G00 Z10.
+(=== OP110 LEVEL 2 Z-5 = ARM UNDERSIDE ===)
+G00 X85.171 Y95.782
+G00 Z1.
+G01 Z-5. F60
+G01 Y89.782 F200
+G02 X149.514 Y71.436 I0 J-122.
+G02 X149.514 Y71.436 I-19.514 J-31.436
+G02 X105.404 Y12.359 I-19.514 J-31.436
+G03 X40.615 Y16.758 I-35.233 J-39.594
+G02 X7.077 Y61.512 I-15.615 J23.242
+G02 X7.077 Y61.512 I17.923 J-21.512
+G02 X85.171 Y89.782 I78.094 J-93.73
+G01 Y95.782
+G02 X152.678 Y76.534 I0 J-128.
+G02 X101.415 Y7.877 I-22.678 J-36.534
+G03 X43.961 Y11.778 I-31.244 J-35.112
+G02 X3.236 Y66.121 I-18.961 J28.222
+G02 X85.171 Y95.782 I81.935 J-98.339
+G01 X114.777 Y73.723
+G03 X35.531 Y65.944 I-29.606 J-105.941
+G02 X52.611 Y35.348 I-10.531 J-25.944
+G02 X93.594 Y33.398 I17.56 J-62.583
+G02 X95.688 Y53.845 I36.406 J6.602
+G02 X102.47 Y64.72 I34.312 J-13.845
+G03 X101.893 Y66.374 I-0.744 J0.668
+G03 X46.465 Y59.988 I-16.722 J-98.592
+G03 X46.098 Y58.408 I0.387 J-0.923
+G02 X52.21 Y46.606 I-21.098 J-18.408
+G03 X53.405 Y45.867 I0.971 J0.236
+G02 X92.1 Y44.488 I16.766 J-73.102
+G03 X93.382 Y45.301 I0.292 J0.956
+G02 X95.688 Y53.845 I36.618 J-5.301
+G02 X97.129 Y56.984 I34.312 J-13.845
+G03 X50.771 Y50.948 I-11.958 J-89.202
+G03 X48.647 Y54.995 I-25.771 J-10.948
+G02 X95.688 Y53.845 I21.524 J-82.23
+G00 Z10.
+(=== TOOL CHANGE T02 -> T10 ===)
+M05
+G49
+T10 M06 (BULL-NOSE D12 R2)
+S4000 M03
+G00 G43 H10 Z10.
+(=== OP120 R2 FILLETS ARM UNDERSIDE + BOSS WALLS Z0 TO Z-5 - CIRCLE R36 ROUND D60 ===)
+G00 X170. Y40. (R40 ON FREE SIDE, BAND AIR)
+G00 Z1.
+G01 Z-2. F60
+G01 X166. F200 (RADIAL ENTRY TO R36, 2 MM RING)
+G02 X166. Y40. I-36. J0
+G01 X170.
+G01 Z-4. F60
+G01 X166. F200
+G02 X166. Y40. I-36. J0
+G01 X170.
+G01 Z-5. F60 (TIP AT ARM UNDERSIDE - CORNER R2 FORMS FILLET)
+G01 X166. F200
+G02 X166. Y40. I-36. J0
+G01 X170.
+G00 Z10.
+(=== OP120 CIRCLE R27 ROUND D42 ===)
+G00 X-6. Y40. (OUTSIDE BLOCK)
+G00 Z1.
+G01 Z-2. F60
+G01 X-2. F200
+G02 X-2. Y40. I27. J0
+G01 X-6.
+G01 Z-4. F60
+G01 X-2. F200
+G02 X-2. Y40. I27. J0
+G01 X-6.
+G01 Z-5. F60
+G01 X-2. F200
+G02 X-2. Y40. I27. J0
+G01 X-6.
+G00 Z10.
+(=== TOOL CHANGE T10 -> T03 ===)
+M05
+G49
+T03 M06 (END MILL D6)
+S4000 M03
+G00 G43 H03 Z10.
+(=== OP125 KEYWAY COMPLETION Z0 TO Z-1.5 - Z MOVE INSIDE D30 OPENED IN OP100 ===)
+G00 X131. Y50.
+G00 Z1.
+G01 Z-1.5 F60
+G01 Y55. F150 (CCW CLIMB, WALLS X126/X134, BOTTOM Y58)
+G01 X129.
+G01 Y50.
+G01 X131.
+G00 Z10.
+(=== OP130 FINISH OUTER OUTLINE Z0 TO Z-5.5 - OFFSET 3, CW CLIMB, ENTRY OUTSIDE BLOCK ===)
+G00 X85.171 Y95.
+G00 Z1.
+G01 Z-2. F60
+G01 Y85.782 F150
+G02 X147.404 Y68.037 I0 J-118.
+G02 X108.063 Y15.347 I-17.404 J-28.037
+G03 X38.384 Y20.079 I-37.892 J-42.582
+G02 X9.637 Y58.439 I-13.384 J19.921
+G02 X85.171 Y85.782 I75.534 J-90.657
+G01 Y95.
+G01 Z-4. F60
+G01 Y85.782 F150
+G02 X147.404 Y68.037 I0 J-118.
+G02 X108.063 Y15.347 I-17.404 J-28.037
+G03 X38.384 Y20.079 I-37.892 J-42.582
+G02 X9.637 Y58.439 I-13.384 J19.921
+G02 X85.171 Y85.782 I75.534 J-90.657
+G01 Y95.
+G01 Z-5. F60 (AIR)
+G01 Y85.782 Z-5.5 (RAMP 0.5 MM ON LEAD-IN, 0.5 OVERLAP WITH S1 Z-19)
+G02 X147.404 Y68.037 I0 J-118. F150
+G02 X108.063 Y15.347 I-17.404 J-28.037
+G03 X38.384 Y20.079 I-37.892 J-42.582
+G02 X9.637 Y58.439 I-13.384 J19.921
+G02 X85.171 Y85.782 I75.534 J-90.657
+G01 Y95.
+G00 Z10.
+(=== OP130 FINISH WINDOW Z0 TO Z-5.5 - OFFSET 3, R8 CORNERS, CCW CLIMB, ENTRY IN WINDOW AIR ===)
+G00 X75. Y57.
+G00 Z1.
+G01 Z-2. F60
+G01 Y71.284 F150
+G03 X44.917 Y63.676 I10.171 J-103.502
+G03 X43.084 Y55.778 I1.935 J-4.611
+G02 X48.323 Y45.662 I-18.084 J-15.778
+G03 X54.299 Y41.968 I4.858 J1.18
+G02 X90.93 Y40.663 I15.872 J-69.203
+G03 X97.34 Y44.728 I1.462 J4.781
+G02 X105.446 Y62.048 I32.66 J-4.728
+G03 X102.562 Y70.318 I-3.72 J3.34
+G03 X75. Y71.284 I-17.391 J-102.536
+G01 Y57.
+G01 Z-4. F60
+G01 Y71.284 F150
+G03 X44.917 Y63.676 I10.171 J-103.502
+G03 X43.084 Y55.778 I1.935 J-4.611
+G02 X48.323 Y45.662 I-18.084 J-15.778
+G03 X54.299 Y41.968 I4.858 J1.18
+G02 X90.93 Y40.663 I15.872 J-69.203
+G03 X97.34 Y44.728 I1.462 J4.781
+G02 X105.446 Y62.048 I32.66 J-4.728
+G03 X102.562 Y70.318 I-3.72 J3.34
+G03 X75. Y71.284 I-17.391 J-102.536
+G01 Y57.
+G01 Z-5. F60 (AIR)
+G01 Y71.284 Z-5.5 (RAMP 0.5 MM ON LEAD-IN)
+G03 X44.917 Y63.676 I10.171 J-103.502 F150
+G03 X43.084 Y55.778 I1.935 J-4.611
+G02 X48.323 Y45.662 I-18.084 J-15.778
+G03 X54.299 Y41.968 I4.858 J1.18
+G02 X90.93 Y40.663 I15.872 J-69.203
+G03 X97.34 Y44.728 I1.462 J4.781
+G02 X105.446 Y62.048 I32.66 J-4.728
+G03 X102.562 Y70.318 I-3.72 J3.34
+G03 X75. Y71.284 I-17.391 J-102.536
+G01 Y57.
+G00 Z10.
+(=== END S2 - PART IS FREE OF THE FRAME AFTER OP130 ===)
+M05
+G49
+M30
+```
+
+## Open points
+
+**G1 – geometry (team or CAD needed)**
+- **Arm inner edges: UNKNOWN.** The drawing gives one "8" per arm. I kept the assumption of concentric edges, R107 about C115 and R68 about C60. All window, arm-strip and spine coordinates depend on this. Please confirm, or give the inner-edge radii and centres.
+- **Window ends: UNKNOWN.** C-C reads as the boss walls closing the window, with four R8 blends tangent to wall and arm edge. If the window ends are separate arcs or flats, P1–P4 and both window loops change.
+- **R2 fillet run-out: UNKNOWN.** I don't know how the R2 fillet ends at the R115/R60 tangent points and at the R8 window corners. T10 leaves whatever its corner produces there. A CAD check of the fillet edges is needed.
+- **Pins: UNKNOWN.** Pin count and angles, the meaning of B-B dimensions 23 and 18, and whether the pins are integral or inserted are still assumptions (6 × 60°, one on +Y).
+- **Keyway: UNKNOWN.** The corners are left R3, and OP45 is not simulated. Its width tolerance is also missing. Is OP45 required?
+- **Title-block data: UNKNOWN.** Tolerances, surface finish and material are not given on the drawing. Al 6061 comes from the configuration.
+
+**G2 – process**
+- **S2 workholding at separation: UNKNOWN.** The part comes free from the frame during OP130, at the last contour level. The support-fixture design is not given, for example clamping through the bores. If the fixture cannot hold the part, the team must decide whether to leave tabs. Their position and width are UNKNOWN and need a decision.
+- **Setup seams.** These three seams depend on how well S2 is re-registered:
+  - Ø30, Ø20 and keyway: S1 cuts to Z-23 and S2 cuts from Z0 to Z-1.5.
+  - Arm and boss side walls: S1 cuts to Z-19 and S2 to Z-5.5, with 0.5 mm overlap.
+  - Arm faces: S1 at Z-9, S2 at Z-5.
+
+  A mismatch leaves a step. The re-registration method is UNKNOWN.
+- **Ramp feed.** All ramps run at the approved plunge feed F60. They are slow but approved. A higher ramp feed would need team approval.
+- **T03 engagement and finish.** T03 takes 2 mm radial × 2 mm axial at F150 at the final offset. There is no separate spring pass. Surface quality on the walls is unverified, and the finish requirement is UNKNOWN.
+- **Roughing coverage.** OP50 and OP110 cover the region between the bosses with arcs and loops that I checked by hand, not by CAM. Look in the simulation for leftover islands near the four window corners at Z-4 to Z-9 (S1) and Z0 to Z-5 (S2).
+
+**G3 – code / MillLab**
+- **MillLab shows only part of S2.** S2 runs from a raw block, so it shows only the S2 cuts. The Z-5.5 levels of OP130 cut a 0.5 mm groove into the raw stock in the simulation; on the real part they cut S1 air.
+- **Arc handling to test:**
+  - I/J values are rounded to 0.001.
+  - The R1 corner arcs (T02 window loop) have endpoint radius errors of up to about 0.002 mm.
+  - Arcs longer than 180° (I/J format) and full circles need checking.
+
+  MillLab's arc tolerance is UNKNOWN.
+- **Travel outside the block.** Tool centres reach about X-9 to X179 and Y-3 to Y101 (outside the block, in air). The MillLab travel limits are UNKNOWN; check for limit alarms.
+- **Tool lengths and depths.** Test G43 H02, H03 and H10 against the tool table. T10 is used for the first time.
+  - The deepest T02 and T03 cuts are 19 mm below the boss tops (Z-23 in S1). With 25 mm flutes, nothing above the flutes enters the material.
+  - The T02 band at Z-19 passes 5 mm above the vise jaws, assuming the whole block sits above the jaws as configured.
+- **Individual op_xx files.** These are not delivered. The 2026-11-28 files for OP20 and OP40 cut to Z-24.5 and must not be used.
